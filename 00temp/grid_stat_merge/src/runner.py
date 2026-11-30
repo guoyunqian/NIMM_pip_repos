@@ -9,7 +9,7 @@
     from runner import process
     process(grid_path=..., sta_path=..., output_path=...)
 
-    python -m cli --grid=... --sta=... --output=...
+    python -m cli grid_path=... sta_path=... output_path=...
     python src/runner.py
 """
 from __future__ import annotations

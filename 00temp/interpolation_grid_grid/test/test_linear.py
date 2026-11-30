@@ -1,5 +1,5 @@
 # 命令行（在本包目录执行）：
-# python -m cli --module linear --grid ... --domain 20,50,70,140,0.1,0.1 --outer-value 0
+# python -m cli method=linear grid=... domain=20,50,70,140,0.1,0.1 outer_value=0
 
 if __name__ == "__main__":
     import meteva_base as meb

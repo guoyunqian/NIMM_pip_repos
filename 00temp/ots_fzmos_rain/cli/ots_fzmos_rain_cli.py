@@ -29,7 +29,7 @@ for _p in (_ROOT_DIR, _SRC_DIR):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from _util_plugin import LEAD_HOURS
+from ots_fzmos_rain_util_plugin import LEAD_HOURS
 from ots_fzmos_rain_plugin import OtsForecastPlugin, OtsThresholdPlugin
 from utils.merge_params import merge_params
 from utils.ots_io import read_input_data, read_thresholds, write_thresholds

@@ -32,10 +32,10 @@
 | 核心源码 | `src/wind_downscaling.py` | 风速粗糙度订正与高度订正（`RoughnessCorrection` 等） |
 | 辅助源码 | `utils/base_plugin.py` | 插件基类与后处理插件基类 |
 | 辅助源码 | `utils/utils.py` | `meteva_base` 网格数据校验与输出封装工具 |
-| CLI | `cli/roughness_cli.py` | `AncRoughnessCli`：粗糙度辅料计算调度 |
-| CLI | `cli/dsc_wind_downscaling.py` | `DscWindDownscalingCli`：风速降尺度调度 |
+| CLI | `cli/roughness_cli.py` | `process`：粗糙度辅料计算调度（`@merge_params`） |
+| CLI | `cli/orographic_wind_downscaling_cli.py` | `process`：风速降尺度调度 |
 | CLI | `cli/preprocess_test_data.py` | 官方样例预处理（投影维重命名 / 经纬重网格） |
-| 文档 | `docs/orographic_wind_downscaling.md` | 粗糙度计算（`RoughnessCalculation` / `AncRoughnessCli`）与风速订正说明 |
+| 文档 | `docs/orographic_wind_downscaling.md` | 粗糙度计算（`RoughnessCalculation` / `roughness_cli`）与风速订正说明 |
 | notebook | `nbs/orographic_wind_downscaling.ipynb` | 投影与经纬路径验证 |
 | notebook | `nbs/batch_cli.ipynb` | 批量调度与检验示例 |
 | 测试 | `test/test_RoughnessCorrection.py` | 粗糙度订正主流程测试 |
@@ -84,7 +84,7 @@
 - 2026-07-06 完成 NIMM 标准化；2026-08-14 从 `D:\workspace\improver\wind_calculations` 增量同步。
 - 导入路径已统一为中间目录模块名 `orographic_wind_downscaling`。
 - 2026-08-21：说明文档与 CLI 提示对齐原目录，验证 notebook 统一为 `nbs/orographic_wind_downscaling.ipynb`；删除包内 `00log/`、`00temp/`、`NIMM_list.md`。
-- 新增 `RoughnessCalculation` / `AncRoughnessCli`；`RoughnessCorrection.process` 固定返回 `(订正风速, hc_add)`；说明见 `docs/orographic_wind_downscaling.md`。
+- 新增 `RoughnessCalculation` / `roughness_cli`；`RoughnessCorrection.process` 固定返回 `(订正风速, hc_add)`；说明见 `docs/orographic_wind_downscaling.md`。
 
 待处理：
 

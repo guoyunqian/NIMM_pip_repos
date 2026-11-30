@@ -10,7 +10,7 @@
 
 - **`Threshold`**：主插件类（`threshold_probability_conversion/src/threshold.py`）
 - **`comparison_operator_dict`** / **`rescale`**：比较符与线性重标定（`threshold_probability_conversion/src/utils/`）
-- **CLI**：`threshold_probability_conversion/cli/prb_threshold.py`（``process`` 入口）、`threshold_probability_conversion/cli/preprocess_test_data.py`（测试/meb 预处理）
+- **CLI**：`threshold_probability_conversion/cli/threshold_probability_conversion_cli.py`（``process`` 入口）、`threshold_probability_conversion/cli/preprocess_test_data.py`（测试/meb 预处理）
 
 ## 2. 核心计算
 
@@ -174,12 +174,12 @@ Threshold(threshold_config=cfg, vicinity=10000.0).process(
 )
 ```
 
-### 5.2 CLI ``prb_threshold.process``
+### 5.2 CLI ``threshold_probability_conversion_cli.process``
 
 CLI 读 meb 六维 nc，内部调用 ``Threshold``；指定 ``output_path`` 时写出 NetCDF（``float32`` + zlib）。
 
 ```python
-from threshold_probability_conversion.cli.prb_threshold import process
+from threshold_probability_conversion.cli.threshold_probability_conversion_cli import process
 
 # 硬阈值（与 test_data/basic 一致）
 process(
@@ -220,13 +220,13 @@ process(
 
 ```text
 python threshold_probability_conversion/cli/preprocess_test_data.py   # 可选：生成/更新 meb 与 latlon 样例
-python threshold_probability_conversion/cli/prb_threshold.py
+python threshold_probability_conversion/cli/threshold_probability_conversion_cli.py
 ```
 
-包根目录子命令（等价调用 `prb_threshold.main`）：
+包根目录入口（等价调用 `threshold_probability_conversion_cli.process`，参数写成 `key=value`）：
 
 ```text
-python -m cli threshold
+python -m cli
 ```
 
 ### 5.3 CLI 参数说明

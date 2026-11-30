@@ -152,7 +152,7 @@ src.processor.run_segment()
 | int8 索引全程传递 | 避免 `dtype=object` 字符串比较 |
 | 互斥/伴有/间候选预计算矩阵 | 模块 import 时一次性构建 |
 | 时段间 + 文件级线程池 | `src/main.py`：`max_seg_workers` × `max_workers` |
-| NumExpr 线程上限 | `--numexpr-threads`，降低高并发 CPU 争用 |
+| NumExpr 线程上限 | `numexpr_threads`，降低高并发 CPU 争用 |
 
 验证脚本见 `nbs/run_bench.py`（分阶段计时）、`nbs/weather_phenom_grid_12h_test.ipynb`（Plugin/集成/pytest）。
 
@@ -252,15 +252,15 @@ src.processor.run_segment()
 | 参数 | 默认 | 说明 |
 |------|------|------|
 | `init_times` | 必填 | 起报时次 `YYYYMMDDHH`，可多个 |
-| `--output-dir` | `./PHENOM` | 输出根目录 |
-| `--seg-range START END` | 1~20 | 处理的 12h 时段范围（含端点） |
-| `--data-root` | 环境变量 / config | 覆盖 `SCMOC_DATA_ROOT` |
-| `--max-seg-workers` | 3 | 时段间并行数（推荐 3~5） |
-| `--max-workers` | 4 | 单时段文件并发读（推荐 4~8） |
-| `--numexpr-threads` | 不设 | 限制 NumExpr 占用核数 |
-| `--stats-only` | off | 只算统计不写盘 |
+| `output_dir` | `./PHENOM` | 输出根目录 |
+| `seg_range`（`START,END`） | 1~20 | 处理的 12h 时段范围（含端点） |
+| `data_root` | 环境变量 / config | 覆盖 `SCMOC_DATA_ROOT` |
+| `max_seg_workers` | 3 | 时段间并行数（推荐 3~5） |
+| `max_workers` | 4 | 单时段文件并发读（推荐 4~8） |
+| `numexpr_threads` | 不设 | 限制 NumExpr 占用核数 |
+| `stats_only` | off | 只算统计不写盘 |
 
-数据根目录优先级：`--data-root` > 环境变量 `SCMOC_DATA_ROOT` > `resource/config.py` 默认值。
+数据根目录优先级：`data_root` > 环境变量 `SCMOC_DATA_ROOT` > `resource/config.py` 默认值。
 
 ### 4.6 输出路径与字段
 
@@ -280,23 +280,23 @@ src.processor.run_segment()
 
 ```powershell
 # 单起报，全部 20 段（003~240h）
-python -m cli 2026030100
+python -m cli init_times=2026030100
 # 等价：python src/main.py 2026030100
 
 # 多起报
-python -m cli 2026030100 2026030112
+python -m cli init_times=2026030100,2026030112
 
 # 只跑 0~72h（第 1~6 段）
-python -m cli 2026030100 --seg-range 1 6
+python -m cli init_times=2026030100 seg_range=1,6
 
 # 指定数据与输出，并调并行
-python -m cli 2026030100 `
-  --data-root \\server\share\SCMOC `
-  --output-dir D:/output `
-  --max-seg-workers 5 --max-workers 8
+python -m cli init_times=2026030100 `
+  data_root=\\server\share\SCMOC `
+  output_dir=D:/output `
+  max_seg_workers=5 max_workers=8
 
 # 仅统计不落盘
-python -m cli 2026030100 --stats-only
+python -m cli init_times=2026030100 stats_only=true
 ```
 
 **退出码**：`0` 全部成功；`1` 数据缺失（非致命）；`2` 计算错误（致命）。

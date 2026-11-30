@@ -10,7 +10,7 @@
 
 | 算法种类 | 算法代号 | 算法功能 | 更新时间 | 贡献人 | 源码与配置位置 | CLI 入口 | 仍存在问题 |
 |----------|----------|----------|----------|--------|----------------|----------|------------|
-| 诊断相关 · 天气现象 | **weather_phenom_grid_12h** | 读取网格预报 NC，按 QX/T 740-2024 判识 31 种天气现象，选取 A/B、判断逻辑关系（单一/转/间/伴有），输出 12h 时段 5 位综合电码网格（meteva 6D NetCDF）；多起报支持 `is_multi` 多进程 | 2026-07-23 | 待补充 | 见下表「weather_phenom_grid_12h 目录明细」 | `python -m cli <YYYYMMDDHH> [...] [--is-multi --pro-count N]`<br>`from src.main import process`<br>`python src/main.py`（`__main__` 内直接传参） | 见下表「weather_phenom_grid_12h 待办」 |
+| 诊断相关 · 天气现象 | **weather_phenom_grid_12h** | 读取网格预报 NC，按 QX/T 740-2024 判识 31 种天气现象，选取 A/B、判断逻辑关系（单一/转/间/伴有），输出 12h 时段 5 位综合电码网格（meteva 6D NetCDF）；多起报支持 `is_multi` 多进程 | 2026-07-23 | 待补充 | 见下表「weather_phenom_grid_12h 目录明细」 | `python -m cli init_times=<YYYYMMDDHH>[,<YYYYMMDDHH>...] [pro_count=N]`<br>`from src.main import process`<br>`python src/main.py`（`__main__` 内直接传参） | 见下表「weather_phenom_grid_12h 待办」 |
 
 ---
 
@@ -52,11 +52,11 @@
 | 1 | 贡献人、原始代码来源未登记 | 补全本表与整理日志 |
 | 2 | docs / nbs 仍有旧 `cli/main.py`、`cli/runner`、`cli/data_loader` 文案 | 改为 `python -m cli` / `src.main.process` / `src.utils.data_loader` |
 | 3 | docs 多份算法文档并存 | 明确 `weather_phenom_grid_12h.md` / `weather_phenom_grid_12h_overview.md` / `weather_phenom_grid_12h_guide.md` 主从 |
-| 4 | 输入依赖外部 SCMOC 网络盘 | 部署设 `SCMOC_DATA_ROOT` 或 `--data-root`；本地以 pytest/mock 为主 |
+| 4 | 输入依赖外部 SCMOC 网络盘 | 部署设 `SCMOC_DATA_ROOT` 或 `data_root`；本地以 pytest/mock 为主 |
 | 5 | `PHENOM/` 运行输出是否入库 | 建议加入 `.gitignore`，勿与 `00temp/` 混淆 |
 | 6 | 根目录空 `utils/`、汇报 PPT 大文件 | 确认删除/移出或补充说明 |
 | 7 | `nbs/weather_phenom_grid_12h.ipynb` 未本机执行验证 | 打开跑通路径与 mock 流程 |
-| 8 | 多起报 `--is-multi` 真实数据端到端未复跑 | 有 SCMOC 权限后验证多进程 |
+| 8 | 多起报 `is_multi` 真实数据端到端未复跑 | 有 SCMOC 权限后验证多进程 |
 | 9 | 正式入库中央仓库路径/编号 | 补充 NIMM 目标路径与种类编号 |
 | 10 | `00temp/weather_phenom_grid_12h/` 仅占位 | 有对照中间文件时放入并记入日志 |
 

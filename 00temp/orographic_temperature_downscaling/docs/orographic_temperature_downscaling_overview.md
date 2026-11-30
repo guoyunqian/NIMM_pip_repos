@@ -22,8 +22,8 @@
 | 核心源码 | `src/lapse_rate.py` | 层结递减率估计与气温地形订正核心算法 |
 | 辅助源码 | `utils/base_plugin.py` | 插件基类与后处理插件基类 |
 | 辅助源码 | `utils/utils.py` | `meteva_base` 网格数据单位换算与结果封装工具 |
-| CLI | `cli/dsc_temp_lapse_rate.py` | 从温度、地形和陆海掩膜计算层结递减率 |
-| CLI | `cli/anc_lapse_rate.py` | 应用层结递减率进行温度地形订正 |
+| CLI | `cli/orographic_temperature_downscaling_cli.py` | 从温度、地形和陆海掩膜计算层结递减率 |
+| CLI | `cli/apply_cli.py` | 应用层结递减率进行温度地形订正 |
 | CLI | `cli/preprocess_test_data.py` | 官方投影样例预处理为 meb 六维及经纬重网格 |
 | 测试 | `test/test_lapse_rate.py` | 核心函数与插件单元测试 |
 | 测试 | `test/test_official_lapse_rate_actual_orog.py` | 官方样例数据对照测试 |

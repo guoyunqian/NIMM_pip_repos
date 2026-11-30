@@ -407,18 +407,18 @@ raut_cls = conv_strat_raut(refl, cappi_level=0)
 
 |脚本|算法|
 |---|---|
-|`radar_echo_classification/cli/steiner_conv_strat_main.py`|Steiner 对流/层状分类|
-|`radar_echo_classification/cli/feature_detection_main.py`|自适应特征识别|
-|`radar_echo_classification/cli/conv_strat_raut_main.py`|Raut 小波对流/层状分类|
-|`radar_echo_classification/cli/hydroclass_semisupervised_main.py`|半监督水凝物分类|
+|`radar_echo_classification/cli/radar_echo_classification_cli.py`|Steiner 对流/层状分类|
+|`radar_echo_classification/cli/feature_detection_cli.py`|自适应特征识别|
+|`radar_echo_classification/cli/conv_strat_raut_cli.py`|Raut 小波对流/层状分类|
+|`radar_echo_classification/cli/hydroclass_semisupervised_cli.py`|半监督水凝物分类|
 
 也可直接运行示例脚本（需先修改脚本底部路径与参数）：
 
 ```powershell
-python radar_echo_classification/cli/steiner_conv_strat_main.py
-python radar_echo_classification/cli/feature_detection_main.py
-python radar_echo_classification/cli/conv_strat_raut_main.py
-python radar_echo_classification/cli/hydroclass_semisupervised_main.py
+python radar_echo_classification/cli/radar_echo_classification_cli.py
+python radar_echo_classification/cli/feature_detection_cli.py
+python radar_echo_classification/cli/conv_strat_raut_cli.py
+python radar_echo_classification/cli/hydroclass_semisupervised_cli.py
 ```
 
 查看可用脚本列表：
@@ -430,7 +430,7 @@ python -m radar_echo_classification.cli
 ### 7.1 steiner_conv_strat 示例
 
 ```python
-from radar_echo_classification.cli.steiner_conv_strat_main import process
+from radar_echo_classification.cli.radar_echo_classification_cli import process
 
 process(
     "radar_echo_classification/test_data/radar_echo_classification/cli_input/ACHN_CREF000_20240612_070000_small.nc",
@@ -442,7 +442,7 @@ process(
 ### 7.2 feature_detection 示例
 
 ```python
-from radar_echo_classification.cli.feature_detection_main import process
+from radar_echo_classification.cli.feature_detection_cli import process
 
 process(
     "radar_echo_classification/test_data/radar_echo_classification/cli_input/ACHN_CREF000_20240612_070000_small.nc",
@@ -455,7 +455,7 @@ process(
 ### 7.3 conv_strat_raut 示例
 
 ```python
-from radar_echo_classification.cli.conv_strat_raut_main import process
+from radar_echo_classification.cli.conv_strat_raut_cli import process
 
 process(
     "radar_echo_classification/test_data/radar_echo_classification/cli_input/ACHN_CREF000_20240612_070000_small.nc",
@@ -467,7 +467,7 @@ process(
 ### 7.4 hydroclass_semisupervised（5 变量）示例
 
 ```python
-from radar_echo_classification.cli.hydroclass_semisupervised_main import process
+from radar_echo_classification.cli.hydroclass_semisupervised_cli import process
 
 process(
     refl_path="radar_echo_classification/test_data/radar_echo_classification/cli_input/hydro_corrected_reflectivity.nc",
@@ -485,10 +485,10 @@ process(
 
 |脚本 `process`|必需输入参数|关键可选参数|
 |---|---|---|
-|`steiner_conv_strat_main`|`refl_path`|`dx` `dy` `intense` `work_level` `peak_relation` `area_relation` `bkg_rad` `use_intense`|
-|`feature_detection_main`|`field_data_path`|`result_key` `dx` `dy` `level_m` `remove_small_objects` `binary_close` 等|
-|`conv_strat_raut_main`|`refl_path`|`cappi_level` 及各阈值参数|
-|`hydroclass_semisupervised_main`|多变量输入（至少与 `var_names` 对齐）|`var_names` `weights` `mass_centers_path` `radar_freq` `vectorize` `result_key`|
+|`radar_echo_classification_cli`|`refl_path`|`dx` `dy` `intense` `work_level` `peak_relation` `area_relation` `bkg_rad` `use_intense`|
+|`feature_detection_cli`|`field_data_path`|`result_key` `dx` `dy` `level_m` `remove_small_objects` `binary_close` 等|
+|`conv_strat_raut_cli`|`refl_path`|`cappi_level` 及各阈值参数|
+|`hydroclass_semisupervised_cli`|多变量输入（至少与 `var_names` 对齐）|`var_names` `weights` `mass_centers_path` `radar_freq` `vectorize` `result_key`|
 
 说明：
 
@@ -499,7 +499,7 @@ process(
 
 ### 7.6 CLI 参数详表
 
-#### a) `steiner_conv_strat_main.process`
+#### a) `radar_echo_classification_cli.process`
 
 |参数|类型|必填|默认值|说明|
 |---|---|---|---|---|
@@ -514,7 +514,7 @@ process(
 |`use_intense`|`bool`|否|`True`|是否启用强对流快速判别。|
 |`output_path`|文件路径|否|-|输出 nc 路径。|
 
-#### b) `feature_detection_main.process`
+#### b) `feature_detection_cli.process`
 
 |参数|类型|必填|默认值|说明|
 |---|---|---|---|---|
@@ -526,7 +526,7 @@ process(
 |`binary_close`|`bool`|否|`False`|是否执行闭运算。|
 |`output_path`|文件路径|否|-|输出 nc 路径。|
 
-#### c) `hydroclass_semisupervised_main.process`
+#### c) `hydroclass_semisupervised_cli.process`
 
 |参数|类型|必填|默认值|说明|
 |---|---|---|---|---|
@@ -538,7 +538,7 @@ process(
 |`result_key`|`str`|否|`None`|指定后仅输出单字段。|
 |`output_path`|文件路径|否|-|输出 nc 路径。|
 
-#### d) `conv_strat_raut_main.process`
+#### d) `conv_strat_raut_cli.process`
 
 |参数|类型|必填|默认值|说明|
 |---|---|---|---|---|

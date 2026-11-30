@@ -31,7 +31,7 @@
 | GAM 适配 | `src/gam_grid.py` | 气候统计、异常变换、静态因子并入 |
 | GAM 模型 | `src/gam_models.py` | pyGAM 拟合/预测 |
 | EMOS 依赖 | 兄弟包 `emos_probability_calibration/src/emos_*.py` | `train_emos` / `apply_emos` / `create_prob_template` |
-| CLI | `cli/run_samos.py` | `process`：读入 → GAM+EMOS → 可选写出 |
+| CLI | `cli/samos_probability_calibration_cli.py` | `process`：读入 → GAM+EMOS → 可选写出 |
 | 示例 Notebook | `nbs/samos_probability_calibration.ipynb` | 站点 SAMOS：0/1/2 static 对比 |
 | 结果演示 | `tests/samos_probability_calibration_main.py` | 打印输入/输出结构 |
 | 测试数据 | `test_data/spot/`、`test_data/grid/` | 站点 CSV / 格点 NetCDF 样例 |
@@ -185,16 +185,16 @@ probability = apply_samos(
 在包根目录 `samos_probability_calibration/` 下（需同级存在 `emos_probability_calibration/`）：
 
 ```bash
-# 包根目录子命令
-python -m cli samos
-
-# 或直接运行 CLI 脚本
-python cli/run_samos.py
+# 在包目录下运行
+python -m cli historic_forecast_path=PATH truth_path=PATH
+python -m cli historic_forecast_path=PATH truth_path=PATH static_paths=a.nc,b.nc gam_features=orog,land thresholds=280,285 percentiles=0.1,0.5,0.9
 
 # 查看输入/输出结构（spot/grid，0/1/2 static）
 python tests/samos_probability_calibration_main.py
 python tests/samos_probability_calibration_main.py --domain spot --static 1
 ```
+
+`static_paths` / `gam_features` / `thresholds` / `percentiles` 在命令行用逗号分隔多个值，由装饰器转成列表。
 
 ## 当前整理状态
 

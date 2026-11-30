@@ -23,7 +23,7 @@ for _p in (_SRC_DIR, _ROOT_DIR):
         sys.path.insert(0, _p)
 
 import warnings
-import util_plugin as fft_util
+import wind_fft_blending_util_plugin as fft_util
 from utils.base_plugin import BasePlugin
 
 warnings.filterwarnings('ignore')

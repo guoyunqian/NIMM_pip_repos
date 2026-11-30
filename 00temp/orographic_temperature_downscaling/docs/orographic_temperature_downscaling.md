@@ -263,8 +263,8 @@ print(result_np.shape, result_np.dtype)
 
 | 脚本 | 对应插件 | 说明 |
 | --- | --- | --- |
-| `orographic_temperature_downscaling/cli/anc_lapse_rate.py` | `ApplyGriddedLapseRate` | 应用已计算的层结递减率 |
-| `orographic_temperature_downscaling/cli/dsc_temp_lapse_rate.py` | `LapseRate` | 从温度、地形和海陆掩膜计算层结递减率 |
+| `orographic_temperature_downscaling/cli/apply_cli.py` | `ApplyGriddedLapseRate` | 应用已计算的层结递减率 |
+| `orographic_temperature_downscaling/cli/orographic_temperature_downscaling_cli.py` | `LapseRate` | 从温度、地形和海陆掩膜计算层结递减率 |
 
 ### 7.1 运行方式
 
@@ -272,18 +272,18 @@ print(result_np.shape, result_np.dtype)
 
 ```bash
 # 子命令（无参列出用法）
-python -m cli lapse-rate      # 计算层结递减率（dsc_temp_lapse_rate）
-python -m cli apply-lapse     # 应用层结递减率（anc_lapse_rate）
+python -m cli lapse      # 计算层结递减率（orographic_temperature_downscaling_cli）
+python -m cli apply-lapse     # 应用层结递减率（apply_cli）
 
 # 或模块方式
-python -m orographic_temperature_downscaling.cli.dsc_temp_lapse_rate
-python -m orographic_temperature_downscaling.cli.anc_lapse_rate
+python -m orographic_temperature_downscaling.cli.orographic_temperature_downscaling_cli
+python -m orographic_temperature_downscaling.cli.apply_cli
 ```
 
 **方式 2：在代码中调用 `process()`**
 
 ```python
-from temperature.cli.anc_lapse_rate import process
+from temperature.cli.apply_cli import process
 
 result = process(
     temperature_path=".../ukvx_temperature.nc",
@@ -294,7 +294,7 @@ result = process(
 )
 ```
 
-### 7.2 ApplyGriddedLapseRate（`anc_lapse_rate.py`）
+### 7.2 ApplyGriddedLapseRate（`apply_cli.py`）
 
 `process()` 参数说明：
 
@@ -308,7 +308,7 @@ result = process(
 
 脚本内置测试数据目录：输入 `orographic_temperature_downscaling/test_data/apply_lapse_rate_data/cli_input/`，CLI 输出 `cli_output/`。
 
-### 7.3 LapseRate（`dsc_temp_lapse_rate.py`）
+### 7.3 LapseRate（`orographic_temperature_downscaling_cli.py`）
 
 `process()` 参数说明：
 

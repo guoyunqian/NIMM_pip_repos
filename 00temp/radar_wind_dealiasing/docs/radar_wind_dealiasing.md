@@ -155,7 +155,7 @@ attributes:
 
 ### 2.7 转换与校验工具
 
-`radar_wind_dealiasing.cli.polar_volume_main` 提供以下输入准备工具：
+`radar_wind_dealiasing.cli.polar_volume_cli` 提供以下输入准备工具：
 
 - `pyart_radar_to_polar_volume(...)`：将 Py-ART `Radar` 中的一个字段转换为约定的六维极坐标体扫。
 - `validate_polar_volume(...)`：校验内存中的 `DataArray` 并返回 sweep 布局信息。
@@ -165,7 +165,7 @@ attributes:
 ```python
 import pyart
 
-from radar_wind_dealiasing.cli.polar_volume_main import (
+from radar_wind_dealiasing.cli.polar_volume_cli import (
     pyart_radar_to_polar_volume,
     validate_polar_volume,
 )
@@ -182,7 +182,7 @@ velocity.to_dataset(name="velocity").to_netcdf(
 ```
 
 该工具是 CLI 层的数据预处理入口，不属于核心退模糊算法。
-仓库样例由 `polar_volume_main.py` 的 `__main__`（或 notebook）生成：
+仓库样例由 `polar_volume_cli.py` 的 `__main__`（或 notebook）生成：
 优先复用固定 CfRadial，再 `extract_sweeps([0])` 转换并写出单层
 `cli_input/velocity_sweep0.nc`，避免完整体扫占用过大空间。
 反射率等辅助场可在内存中现转现用，不必单独写出。
@@ -462,10 +462,10 @@ corrected_geo = plugin.process(
 
 ## 8. CLI 应用
 
-CLI 入口位于 `radar_wind_dealiasing/cli/region_dealias.py` 的 `process()` 函数。
+CLI 入口位于 `radar_wind_dealiasing/cli/radar_wind_dealiasing_cli.py` 的 `process()` 函数。
 
 ```python
-from radar_wind_dealiasing.cli.region_dealias import process
+from radar_wind_dealiasing.cli.radar_wind_dealiasing_cli import process
 
 process(
     "radar_wind_dealiasing/test_data/radar_wind_dealiasing/cli_input/velocity_sweep0.nc",
@@ -484,7 +484,7 @@ process(
 也可直接运行示例脚本：
 
 ```powershell
-python radar_wind_dealiasing/cli/region_dealias.py
+python radar_wind_dealiasing/cli/radar_wind_dealiasing_cli.py
 ```
 
 示例 `__main__` 默认读取 `cli_input/velocity_sweep0.nc` 与
@@ -527,7 +527,7 @@ python radar_wind_dealiasing/cli/region_dealias.py
 极坐标拓扑输出：
 
 ```python
-from radar_wind_dealiasing.cli.region_dealias import process
+from radar_wind_dealiasing.cli.radar_wind_dealiasing_cli import process
 
 process(
     "radar_wind_dealiasing/test_data/radar_wind_dealiasing/cli_input/velocity_sweep0.nc",

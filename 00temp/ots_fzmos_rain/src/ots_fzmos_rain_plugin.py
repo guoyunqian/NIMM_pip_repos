@@ -18,7 +18,7 @@ for _p in (_SRC_DIR, _ROOT_DIR):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from _util_plugin import (
+from ots_fzmos_rain_util_plugin import (
     LEAD_HOURS,
     build_interpolation_plan,
     calculate_lead_threshold,

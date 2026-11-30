@@ -142,16 +142,15 @@ probability = apply_emos(forecast=apply_fc, coefficients=coeffs, prob_template=p
 ## 测试脚本
 
 ```bash
-# 包根目录子命令
-python -m cli emos
-
-# 查看输入/输出结构（spot，0/1/2 static；若仍保留旧脚本）
-python test_data/run_emos.py
-python test_data/run_emos.py --domain spot --static 1
+# 在包目录下运行
+python -m cli historic_forecast_path=PATH truth_path=PATH
+python -m cli historic_forecast_path=PATH truth_path=PATH static_paths=a.nc,b.nc thresholds=280,285 percentiles=0.1,0.5,0.9
 
 # 可选：与 IMPROVER 对照（需 improver + iris）
 python test_data/compare_improver.py
 ```
+
+`static_paths` / `thresholds` / `percentiles` 在命令行用逗号分隔多个值，由装饰器转成列表。
 
 ## 当前整理状态
 

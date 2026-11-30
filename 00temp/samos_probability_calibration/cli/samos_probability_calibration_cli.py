@@ -4,13 +4,16 @@
 
 在本包目录执行::
 
-    python -m cli samos --historic-forecast-path PATH --truth-path PATH
-    python cli/run_samos.py --historic-forecast-path PATH --truth-path PATH
+    python -m cli historic_forecast_path=PATH truth_path=PATH
+    python -m cli historic_forecast_path=PATH truth_path=PATH static_paths=a.nc,b.nc thresholds=280,285
 
 Python::
 
-    from cli.run_samos import RunSamosCli
-    RunSamosCli.call(historic_forecast_path="PATH", truth_path="PATH")
+    from cli.samos_probability_calibration_cli import process
+    process(historic_forecast_path="PATH", truth_path="PATH")
+
+``static_paths`` / ``gam_features`` / ``thresholds`` / ``percentiles`` 在命令行用逗号
+分隔多个值，由装饰器的 ``casters`` 转成列表；Python 调用直接传列表。
 
 数据约定
 --------
@@ -180,7 +183,19 @@ def _infer_gam_features(
     return features
 
 
-@merge_params()
+def _float_list(text) -> List[float]:
+    """命令行逗号串转浮点列表；单个值也返回列表。"""
+    return [float(item) for item in str(text).split(",") if item.strip()]
+
+
+@merge_params(
+    casters={
+        "static_paths": "list_keep",
+        "gam_features": "list_keep",
+        "thresholds": _float_list,
+        "percentiles": _float_list,
+    }
+)
 def process(
     historic_forecast_path: str,
     truth_path: str,

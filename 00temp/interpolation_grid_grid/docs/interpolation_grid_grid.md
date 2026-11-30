@@ -363,5 +363,3 @@ result = tran_regrid(
 4. 等距经纬、域内：`method="linear"` 与 LandSea `bilinear` 通常接近；最近邻在格心附近可能有格点级差。
 5. 输入宜已规范化为六维 meb 场；`*-2` 源场仅支持经纬规则网；Conservative 仅正交规则经纬网。
 6. 依赖：`meteva_base`、`numpy`、`scipy`（LandSea / Conservative）、包内 / 共享 `utils.base_plugin`。
-
-说明与对比 Notebook：`nbs/interpolation_grid_grid_说明.ipynb`、`nbs/cmp_gg_vs_regrid.ipynb`。

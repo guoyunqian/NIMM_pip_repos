@@ -33,7 +33,7 @@
 ## 目录说明
 
 - `src/`：加权融合。
-- `cli/weight_blending_cli.py`：在本包目录执行 `python -m cli.weight_blending_cli`。
+- `cli/00_blend_cli.py`：在 `00temp` 目录执行 `python -m utils.nimm_cli 00_blend`。
 - `resource/blend.ini`：命令行未显式传入的参数先读此文件，再没有则用预设。
 - `utils/util_env.py`：读取 `resource/blend.ini`。
 - `test/`：命令行缺省参数测试。
@@ -42,18 +42,18 @@
 
 ## CLI 示例
 
-在本包目录下执行。没写的参数先读 `resource/blend.ini`，配置里也没有再用代码预设。这条命令只确认权重指数，不读取预报文件。
+在 `00temp` 目录下执行（包名以数字开头，经 `utils.nimm_cli` 启动）。没写的参数先读 `resource/blend.ini`，配置里也没有再用代码预设。这条命令只确认权重指数，不读取预报文件。
 
 ```bash
-python -m cli.weight_blending_cli
+python -m utils.nimm_cli 00_blend
 ```
 
 ```bash
-python -m cli.weight_blending_cli --weight-power -2
+python -m utils.nimm_cli 00_blend weight_power=-2
 ```
 
 ```bash
-python -m cli.weight_blending_cli --tolerate-period-mismatch
+python -m utils.nimm_cli 00_blend tolerate_period_mismatch=true
 ```
 
 Python 调用：

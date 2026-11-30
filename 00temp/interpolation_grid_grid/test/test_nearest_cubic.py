@@ -1,6 +1,6 @@
 # 命令行（在本包目录执行）：
-# python -m cli --module nearest --grid ... --domain 20,50,70,140,0.1,0.1 --outer-value 0
-# python -m cli --module cubic --grid ... --domain 20,50,70,140,0.1,0.1 --outer-value 0
+# python -m cli method=nearest grid=... domain=20,50,70,140,0.1,0.1 outer_value=0
+# python -m cli method=cubic grid=... domain=20,50,70,140,0.1,0.1 outer_value=0
 
 if __name__ == "__main__":
     import meteva_base as meb

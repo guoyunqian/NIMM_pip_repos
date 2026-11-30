@@ -221,8 +221,8 @@ def _process(
 
 @merge_params(anchor=__file__)
 def process(
-    main_uv_path=None,
-    ass_uv_path=None,
+    main_uv_path: Optional[List[str]] = None,
+    ass_uv_path: Optional[List[Union[str, List[str]]]] = None,
     output_dir: str = None,
     output_prefix=None,
     feature_border: int = None,

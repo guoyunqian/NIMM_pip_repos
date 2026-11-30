@@ -40,9 +40,9 @@ import core.mdl_obs_path           as Mmop
 # 新增：纯函数入口（无任何parser，完全通过参数调用）
 # =============================================================================
 try:
-    from .util_plugin import _append_optional_pylib, _infer_root_path, _split_model_region
+    from .orographic_nwp_3d_downscaling_util_plugin import _append_optional_pylib, _infer_root_path, _split_model_region
 except ImportError:
-    from util_plugin import _append_optional_pylib, _infer_root_path, _split_model_region
+    from orographic_nwp_3d_downscaling_util_plugin import _append_optional_pylib, _infer_root_path, _split_model_region
 
 
 def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,

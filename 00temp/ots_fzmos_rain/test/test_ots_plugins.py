@@ -12,7 +12,7 @@ for path in (ROOT, SRC):
     if text not in sys.path:
         sys.path.insert(0, text)
 
-from _util_plugin import THRESHOLD_IN, build_threshold_bounds
+from ots_fzmos_rain_util_plugin import THRESHOLD_IN, build_threshold_bounds
 from ots_fzmos_rain_plugin import OtsForecastPlugin, OtsThresholdPlugin
 from utils.grid import GridConfig
 from utils.ots_io import read_station_codes, read_thresholds, write_thresholds

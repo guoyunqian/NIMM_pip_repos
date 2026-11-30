@@ -354,16 +354,16 @@ $$
 ```powershell
 python -m cli --help
 python -m cli                          # 默认模式 + 当前时刻
-python -m cli ecmwf 202604081130         # 指定模式键与起报时刻
-python -m cli ecmwf 202604081130 202604081800   # 起报时次范围（步长 1 h）
-python -m cli --data-key ecmwf --start 202604081130 --end 202604081800
+python -m cli data_key=ecmwf run_times=202604081130         # 指定模式键与起报时刻
+python -m cli data_key=ecmwf run_times=202604081130,202604081800   # 起报时次范围（步长 1 h）
+python -m cli data_key=ecmwf run_times=202604081130,202604081800
 ```
 
 | 参数 | 类型 | 含义 |
 |----------|------|------|
-| `--data-key` / 第 1 个非时间 token | `str` | 模式键（对应 `path.json` → `configs`） |
-| `--start` / `YYYYMMDDHHMM` × 1 | `str` | 单个运行时刻 |
-| `--end` / `YYYYMMDDHHMM` × 2 | `str` | 起止时刻，闭区间，步长 1 小时 |
+| `data_key` | `str` | 模式键（对应 `path.json` → `configs`） |
+| `run_times`（1 个） | `str` | 单个运行时刻 `YYYYMMDDHHMM` |
+| `run_times`（2 个，逗号分隔） | `str` | 起止时刻，闭区间，步长 1 小时 |
 | 缺省时刻 | — | 使用 `datetime.now()` |
 | 模块调用 | — | `from runner import process` → `process(data_key=..., run_times=...)` |
 
@@ -388,7 +388,7 @@ pip install -r requirements.txt
 
 ```powershell
 python -m cli
-python -m cli ecmwf 202604081130
+python -m cli data_key=ecmwf run_times=202604081130
 python src/runner.py          # 直跑：在 __main__ 中修改 process 传参
 ```
 

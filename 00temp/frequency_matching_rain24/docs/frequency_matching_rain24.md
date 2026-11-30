@@ -18,7 +18,7 @@
 |------|------|
 | 中期降水订正 | 对 36～252 h 时效的 24 h 累积降水预报进行订正 |
 | 多模式业务化 | 通过 plugin JSON 切换 ECMWF、CMA-MESO 等不同模式路径 |
-| 实时/回算 | `rpt_list` 留空为实时；填写起报时间可批量回算 |
+| 批量回算 | `rpt_times` 必填（命令行或 `resource/conf.ini`）；填写多个起报时间可批量回算 |
 | 地方考核站部署 | 替换 `resource/sta.m3` 为地方站网模板 |
 
 适用对象：已有模式 24 h 降水格点产品、站点 24 h 降水实况、以及足够长度历史样本的业务环境。
@@ -115,7 +115,7 @@ mainProcess(parafile)                         # src/correct_tp_24h.py
 |------|------|------|
 | `match_mode` | `str` | 订正实现：`aligned` / `original`；默认 `aligned` |
 | `plugin` | `path` | 模式路径 JSON（`tp_model` / `tp_obs` / `correct_tp_outpath`）；默认 `resource/ecmwf_aligned.json` |
-| `rpt_times` | `list[str]` | 起报列表；空则实时；默认见 conf |
+| `rpt_times` | `list[str]` | 起报列表，命令行逗号分隔；必填（命令行或 `resource/conf.ini` 提供），默认见 conf |
 | `log_file` | `str` | 日志文件路径模板；默认 `log/YYYYMMDD.txt` |
 | `station_info` | `path` | 站点模板（MICAPS3）；默认 `resource/sta.m3` |
 | `mask_nc` | `path` | 陆地掩码；默认 `resource/mask010.nc` |
@@ -216,7 +216,7 @@ mainProcess(parafile)                         # src/correct_tp_24h.py
 
 ### 7.3 命令行
 
-站点订正与格点写出示例（本包根目录；起报也可写在 conf 的 `rpt_list`）：
+站点订正与格点写出示例（本包根目录；起报也可写在 conf 的 `rpt_times`）：
 
 ```bash
 python -m cli match_mode=aligned plugin=resource/ecmwf.json \

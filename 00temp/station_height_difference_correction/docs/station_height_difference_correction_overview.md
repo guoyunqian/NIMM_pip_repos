@@ -17,15 +17,15 @@
 | --- | --- |
 | `EstimateDzRescaling` | 由历史预报、实况与邻点高差拟合斜率，估计 `scaled_vertical_displacement` |
 | `ApplyDzRescaling` | 将订正因子乘到待订正站点预报 |
-| `cli/dsc_estimate_dz_rescaling.py` | 估计因子 CLI 示例 |
-| `cli/dsc_apply_dz_rescaling.py` | 应用订正 CLI 示例 |
+| `cli/station_height_difference_correction_cli.py` | 估计因子 CLI 示例 |
+| `cli/apply_cli.py` | 应用订正 CLI 示例 |
 
 ## 目录说明
 
 | 内容 | 路径 | 说明 |
 | --- | --- | --- |
 | 核心源码 | `src/dz_rescaling.py` | 主插件 |
-| 模块工具 | `src/utils/_sta.py` | 站点表列校验与对齐 |
+| 模块工具 | `src/station_height_difference_correction_util_plugin.py` | 站点表列校验与对齐 |
 | CLI | `cli/dsc_*.py` | 示例入口 |
 | 测试 | `test/` | 单元与 CLI 冒烟 |
 | 文档 | `docs/station_height_difference_correction.md`、`docs/station_height_difference_correction_overview.md` | 详细说明与简要说明 |

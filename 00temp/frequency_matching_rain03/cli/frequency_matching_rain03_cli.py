@@ -53,7 +53,9 @@ from utils.io_meb import expand_data_path
 from utils.log import Log
 from utils.merge_params import merge_params
 from utils.multipro_plugin import SimpleParallelTool
-from utils.types import FileFlag, LineData, ScatterData
+from utils.file_flag import FileFlag
+from utils.line_data import LineData
+from utils.scatter_data import ScatterData
 
 
 def _abs_path(path):

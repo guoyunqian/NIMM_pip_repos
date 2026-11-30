@@ -199,9 +199,9 @@ run(init_time)
 
 | 参数 | 推荐值 | 说明 |
 |------|--------|------|
-| `--max-seg-workers` | 3~5 | 时段间并行；受网络/NFS带宽限制 |
-| `--max-workers` | 4~8 | 单时段内文件并发读取线程数 |
-| `--numexpr-threads` | CPU核数 | 限制 NumExpr 占用核数，避免超线程争用 |
+| `max_seg_workers` | 3~5 | 时段间并行；受网络/NFS带宽限制 |
+| `max_workers` | 4~8 | 单时段内文件并发读取线程数 |
+| `numexpr_threads` | CPU核数 | 限制 NumExpr 占用核数，避免超线程争用 |
 
 ---
 

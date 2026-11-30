@@ -29,25 +29,25 @@
 时间拆分：
 
 ```bash
-python -m linear_scd_multi_time_fusion.cli.split_qpf
-python -m linear_scd_multi_time_fusion.cli.split_qpf 202608080810 202608080840
+python -m cli split_qpf
+python -m cli split_qpf history_range=202608080810,202608080840
 ```
 
 SCD 融合：
 
 ```bash
-python -m linear_scd_multi_time_fusion.cli.run_scd_fusion
-python -m linear_scd_multi_time_fusion.cli.run_scd_fusion 202608080810 202608080840
+python -m cli run_scd_fusion
+python -m cli run_scd_fusion history_range=202608080810,202608080840
 ```
 
 融合结果补齐：
 
 ```bash
-python -m linear_scd_multi_time_fusion.cli.pad_fusion_output
-python -m linear_scd_multi_time_fusion.cli.pad_fusion_output 202608080810 202608080840
+python -m cli pad_fusion_output
+python -m cli pad_fusion_output history_range=202608080810,202608080840
 ```
 
-上述入口均支持 `--config` 指定外部配置文件。
+上述入口均支持 `config=路径` 指定外部配置文件。
 
 ## 注意事项
 

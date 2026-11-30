@@ -111,7 +111,7 @@ flowchart TD
 
 ### 3.5 类内部常量
 
-下列量不作为 `process` / CLI 参数。`FFTMergePlugin` 启动时先读 `resource/fft_merge.ini`，缺项再用下表预设：
+下列量也是 `process` / CLI 参数（与路径参数一样写在命令行或 `resource/conf.ini`）。未传时先读 `conf.ini`，再没有用下表预设；直接构造 `FFTMergePlugin` 且未显式传参时同样走这条路径：
 
 | 属性 | 预设 | 说明 |
 |------|------|------|
@@ -129,8 +129,9 @@ flowchart TD
 | `src/fft_merge.py` | 核心算法，`FFTMergePlugin` 类 |
 | `src/main.py` | 可调度 `process`；未传参数先读 ini |
 | `cli/__main__.py` | `python -m cli` 入口，转发至 `src/main.process` |
-| `resource/fft_merge.ini` | 路径、可调参数与算法常量 |
-| `src/utils/util_env.py` | 读 ini，并按「显式参数 > ini > 预设」补齐 |
+| `resource/conf.ini` | `process` / `python -m cli` 的运行配置（路径、可调参数与算法常量） |
+| `resource/fft_merge.ini` | 旧运行配置副本，当前代码不再读取 |
+| `src/utils/util_env.py` | 读 `conf.ini`，并按「显式参数 > ini > 预设」补齐 |
 | `NIMM_pip_testdata/multi_wind_fft_blending/test_data/sample_*_uv.m11` | 与仓库同级的 Micaps11 示例 UV 风场 |
 | `docs/wind_fft_blending.md` | 程序说明文档 |
 | `nbs/wind_fft_blending.ipynb` | 算法说明 Notebook |
@@ -153,25 +154,25 @@ flowchart TD
 
 ### 5.2 CLI 参数
 
-未在命令行给出的项先读 `resource/fft_merge.ini`，ini 无该项再用预设。`weight_value`、`power_model`、`l_scale`、`reflect_pad` 只在 ini 中配置。
+未在命令行给出的项先读 `resource/conf.ini`，ini 无该项再用预设。`weight_value`、`power_model`、`l_scale`、`reflect_pad` 也可在命令行传入。
 
 | 选项 | 预设 | 说明 |
 |------|------|------|
-| `--main-uv` | ini `main_uv`（空则必须传入） | 主风场 Micaps11，可多个 |
-| `--ass-uv` | ini `ass_uv`（空则必须传入） | 辅助风场 Micaps11 |
-| `--output-dir` | `resource/output` | 输出目录 |
-| `--output-prefix` | `fft_merge` | 输出文件名前缀 |
-| `--feature-border` | 128 | 特征匹配网格边长 |
-| `--max-iterations` | 1024 | 最大迭代次数 |
-| `--move-percent` | 1.0 | 移动比例 `(0, 1]` |
-| `--write-linear-compare` / `--no-write-linear-compare` | 开启 | 是否写出线性平均对比 |
-| `--is-multi` / `--no-is-multi` | 关闭 | 多任务是否多进程 |
-| `--pro-count` | 4 | 多进程并行数 |
+| `main_uv_path` | ini `main_uv_path`（空则必须传入） | 主风场 Micaps11，可多个，逗号分隔（`a.m11,b.m11`） |
+| `ass_uv_path` | ini `ass_uv_path`（空则必须传入） | 辅助风场 Micaps11；单主场可逗号分隔多个，多主场时与主场等长 |
+| `output_dir` | `resource/output` | 输出目录 |
+| `output_prefix` | `fft_merge` | 输出文件名前缀 |
+| `feature_border` | 128 | 特征匹配网格边长 |
+| `max_iterations` | 1024 | 最大迭代次数 |
+| `move_percent` | 1.0 | 移动比例 `(0, 1]` |
+| `write_linear_compare`（`true` / `false`） | 开启 | 是否写出线性平均对比 |
+| `is_multi`（`true` / `false`） | 关闭 | 多任务是否多进程 |
+| `pro_count` | 4 | 多进程并行数 |
 
 命令行调用示例（在本包根目录执行）：
 
 ```bash
-python -m cli --main-uv <主风场.m11> --ass-uv <辅助风场.m11> --output-dir resource/output --output-prefix sample_a
+python -m cli main_uv_path=<主风场.m11> ass_uv_path=<辅助风场.m11> output_dir=resource/output output_prefix=sample_a
 ```
 
 ### 5.3 代码调用示例
@@ -205,10 +206,10 @@ pip install -r requirements.txt
 
 ### 6.2 命令行示例
 
-在本包根目录执行。下面这条即可跑通单任务；没写上的 `--feature-border` 等先读 `resource/fft_merge.ini`，再没有则用预设。
+在本包根目录执行。下面这条即可跑通单任务；没写上的 `feature_border` 等先读 `resource/conf.ini`，再没有则用预设。
 
 ```bash
-python -m cli --main-uv <主风场.m11> --ass-uv <辅助风场.m11> --output-dir resource/output --output-prefix sample_a
+python -m cli main_uv_path=<主风场.m11> ass_uv_path=<辅助风场.m11> output_dir=resource/output output_prefix=sample_a
 ```
 
 样例数据位于与 `NIMM_pip_repos` **同级**目录：
@@ -224,18 +225,12 @@ python -m cli --help
 
 # 单任务（请将 TEST_DATA 换为本机绝对路径）
 python -m cli \
-  --main-uv %TEST_DATA%/sample_a1_uv.m11 \
-  --ass-uv %TEST_DATA%/sample_a2_uv.m11 \
-  --output-dir %TEST_DATA% \
-  --output-prefix sample_a
+  main_uv_path=%TEST_DATA%/sample_a1_uv.m11 \
+  ass_uv_path=%TEST_DATA%/sample_a2_uv.m11 \
+  output_dir=%TEST_DATA% \
+  output_prefix=sample_a
 
-# 多任务 + 多进程（路径列表 + --is-multi）
-python -m cli \
-  --main-uv %TEST_DATA%/sample_a1_uv.m11 %TEST_DATA%/sample_b1_uv.m11 \
-  --ass-uv %TEST_DATA%/sample_a2_uv.m11 %TEST_DATA%/sample_b2_uv.m11 \
-  --output-prefix sample_a sample_b \
-  --output-dir %TEST_DATA% \
-  --is-multi --pro-count 2
+# 多任务 + 多进程：命令行 key=value 只支持单个任务；多任务请用下面的 Python 调用（pro_count 大于 1 时并行）
 ```
 
 模块调度（``is_multi`` 控制是否多进程）::
@@ -254,7 +249,7 @@ process(
 
 ### 6.3 示例输出
 
-将 `--output-dir` 指向 `test_data`（或其它目录）时，可生成：
+将 `output_dir` 指向 `test_data`（或其它目录）时，可生成：
 
 | 文件 | 内容 |
 |------|------|

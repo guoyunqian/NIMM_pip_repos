@@ -23,7 +23,7 @@
 | 核心源码 | `src/fft_merge.py` | `FFTMergePlugin` 核心算法 |
 | 执行入口 | `src/main.py` | `process(..., is_multi=..., pro_count=...)`；命令行可直接运行 |
 | CLI入口 | `cli/__main__.py` | `python -m cli` → `src/main.py` |
-| 运行配置 | `resource/fft_merge.ini` | 未显式传入的参数先读此文件，再没有则用代码预设 |
+| 运行配置 | `resource/conf.ini` | 未显式传入的参数先读此文件，再没有则用代码预设；旧 `fft_merge.ini` 不再被读取 |
 | 共享多进程 | `../../utils/multipro_plugin.py` | `SimpleParallelTool` |
 | 文档 | `docs/wind_fft_blending.md` | 原始程序说明 |
 | 测试 | `test/test_fft_merge.py` | 核心算法测试 |
@@ -34,16 +34,16 @@
 | 中间数据 | `00temp/fft_merge/` | 整理过程临时数据 |
 
 > **已废弃**：`cli/fft_merge_cli.py`。命令行用 `python -m cli`；直跑用 `python src/main.py`（在 `__main__` 中改 `process` 传参）。  
-> **数据位置**：样例仍从同级 `NIMM_pip_testdata/.../test_data` 读取。`resource/` 只放 `fft_merge.ini`。
+> **数据位置**：样例仍从同级 `NIMM_pip_testdata/.../test_data` 读取。`process` / CLI 读 `resource/conf.ini`。
 
 ## 命令行调用示例
 
-在本包根目录执行。命令行没写的参数先读 `resource/fft_merge.ini`，ini 里也没有再用代码预设。
+在本包根目录执行。命令行没写的参数先读 `resource/conf.ini`，ini 里也没有再用代码预设。
 
 ```bash
 python -m cli --help
 
-python -m cli --main-uv <主风场.m11> --ass-uv <辅助风场.m11> --output-dir resource/output --output-prefix sample_a
+python -m cli main_uv_path=<主风场.m11> ass_uv_path=<辅助风场.m11> output_dir=resource/output output_prefix=sample_a
 ```
 
 ## 输入输出

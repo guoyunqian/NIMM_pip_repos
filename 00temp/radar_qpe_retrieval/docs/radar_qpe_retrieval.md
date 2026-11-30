@@ -13,7 +13,7 @@ QPE 模块用于根据雷达反射率、KDP、比衰减和水凝物分类等网�
 |算法函数|直接调用某一个 QPE 算法，适合调试、验证和细粒度集成。|
 |`EstimateRainRate*` / `EstimateZtoR`|与算法函数一一对应的独立插件类，供 Python 或 CLI 封装调用。|
 |`QPEPlugin`|通过 `method` 统一分发到不同 QPE 算法（兼容旧用法）。|
-|CLI 应用|通过 `radar_qpe_retrieval/cli/qpe.py` 中的 Python 函数读取网格文件并输出 nc。|
+|CLI 应用|通过 `radar_qpe_retrieval/cli/radar_qpe_retrieval_cli.py` 中的 Python 函数读取网格文件并输出 nc。|
 
 ## 2. 输入输出约定
 
@@ -454,13 +454,13 @@ rain_rate_kdp = est_rain_rate_kdp(kdp)
 
 ## 7. CLI 应用
 
-CLI 入口位于 `radar_qpe_retrieval/cli/qpe.py`，当前仅保留统一函数 `process()`。
+CLI 入口位于 `radar_qpe_retrieval/cli/radar_qpe_retrieval_cli.py`，统一函数为 `process()`。
 `process()` 内部会构造 `QPEPlugin(method=...)` 并完成参数转发、结果写盘。
 
-也可直接运行示例脚本（需先修改脚本底部路径与参数）：
+也可在包目录下以 `key=value` 形式运行命令行：
 
 ```powershell
-python radar_qpe_retrieval/cli/qpe.py
+python -m cli method=z refl_path=<NetCDF路径> output_path=<输出路径>
 ```
 
 查看可用脚本列表：
@@ -472,7 +472,7 @@ python -m radar_qpe_retrieval.cli
 ### 7.1 统一入口签名
 
 ```python
-from radar_qpe_retrieval.cli.qpe import process
+from radar_qpe_retrieval.cli.radar_qpe_retrieval_cli import process
 
 result = process(
     method,
@@ -522,7 +522,7 @@ result = process(
 ### 7.4 使用示例（`cli_input`）
 
 ```python
-from radar_qpe_retrieval.cli.qpe import process
+from radar_qpe_retrieval.cli.radar_qpe_retrieval_cli import process
 
 # z
 process(

@@ -15,7 +15,7 @@
 --------
 - 模块调用：``from mait_1h import process`` → ``process(time_inputs=[...], ...)``
 - 直接运行：``python src/mait_1h.py``（在 ``__main__`` 中改传参）
-- 命令行：``python -m cli --time-inputs=...``（项目根目录）
+- 命令行：``python -m cli time_inputs=...``（项目根目录）
 """
 import sys
 from pathlib import Path

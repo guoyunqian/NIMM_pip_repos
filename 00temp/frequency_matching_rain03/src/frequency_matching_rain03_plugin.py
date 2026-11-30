@@ -22,7 +22,11 @@ from proc import (
     StringProcess,
 )
 from utils.io_meb import expand_data_path, find_grid_file, find_sta_file
-from utils.types import FileFlag, GridData, LineData, PointData, ScatterData
+from utils.file_flag import FileFlag
+from utils.grid_data import GridData
+from utils.line_data import LineData
+from utils.point_data import PointData
+from utils.scatter_data import ScatterData
 
 from frequency_matching_rain03_plugin_util import describe_task_io
 

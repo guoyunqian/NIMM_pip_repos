@@ -143,18 +143,16 @@ python -m cli data_key=ecmwf run_times=2026052208
 
 ```bash
 python -m cli --help
-python -m cli ecmwf 202605220800
-python -m cli ecmwf 202605220000 202605221200
-python -m cli --data-key ecmwf --start 202605220800
-python -m cli --data-key ecmwf --start 202605220000 --end 202605221200
+python -m cli data_key=ecmwf run_times=202605220800
+python -m cli data_key=ecmwf run_times=202605220000,202605221200
+python -m cli data_key=ecmwf run_times=202605220800
+python -m cli data_key=ecmwf run_times=202605220000,202605221200
 ```
 
 | 参数 | 说明 |
 |------|------|
-| 位置 `ARG` | 兼容旧写法：模式键 + 起报 `YYYYMMDDHH` 或 `YYYYMMDDHHMM` |
-| `--data-key` | 模式键，对应 `path.json` 的 `configs` |
-| `--start` | 起报起始；与 `--end` 组成闭区间（步长 1 小时） |
-| `--end` | 结束时刻（需同时给 `--start`） |
+| `data_key` | 模式键，对应 `path.json` 的 `configs` |
+| `run_times` | 1 或 2 个起报 `YYYYMMDDHH` / `YYYYMMDDHHMM`，逗号分隔；2 个时为闭区间（步长 1 小时） |
 
 省略模式键时用 `path.json` 的 `default`；省略时刻用当前系统时间。
 

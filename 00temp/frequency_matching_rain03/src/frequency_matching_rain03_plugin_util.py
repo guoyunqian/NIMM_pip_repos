@@ -10,7 +10,8 @@ from pathlib import Path
 from proc import StringProcess
 from utils.io_meb import expand_data_path, find_grid_file
 from utils.log import Log
-from utils.types import ConfigureData, GridData
+from utils.configure_data import ConfigureData
+from utils.grid_data import GridData
 from utils.util_env import get_resolved_paths
 
 

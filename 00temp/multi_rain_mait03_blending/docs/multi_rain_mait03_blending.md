@@ -106,7 +106,7 @@ $$
 | `station_info` | `path` | 站点表；默认 `resource/station_info.txt` |
 | `mask_dat` | `path` | 陆地掩膜（境外填背景伪站）；默认 `resource/mask010.dat` |
 
-默认读 `para_3.ini` / `para_3_background.ini`（Linux 挂载路径）。Windows 本机用 UNC 时，把 `mait_3.ini` 改成 `para_3_local.ini` / `para_3_background_local.ini`，或 CLI `--para-path` / `--background-path`。  
+默认读 `para_3.ini` / `para_3_background.ini`（Linux 挂载路径）。Windows 本机用 UNC 时，把 `mait_3.ini` 改成 `para_3_local.ini` / `para_3_background_local.ini`，或 CLI `para_path` / `background_path`。  
 `para_3*.ini`：`modelNum`、各模式 **站点** Micaps3、`fact`（R03 实况）、`staoutputPath`。默认模式键：`ecModel`、`ncepModel`、`grapesgfsModel`、`japanModel`、`shanghaiModel`、`grapes3kmModel`、`beijingModel`、`guangzhouModel`。  
 `para_3_background*.ini`：与模式键同名的 **格点** Micaps4 背景模板；缺键时回退为同模式 Micaps3 改 `.m4`。站点表 / 陆地掩膜见上表 `station_info`、`mask_dat`。未在 CLI 给出的项回落 `resource/mait_3.ini` / `conf.ini`。
 
@@ -118,7 +118,7 @@ $$
 
 **步骤**
 
-1. 默认读 `resource/para_3.ini` 与 `para_3_background.ini`；本机 Windows 改 `mait_3.ini` 指向 `*_local.ini` 或用 `--para-path`。  
+1. 默认读 `resource/para_3.ini` 与 `para_3_background.ini`；本机 Windows 改 `mait_3.ini` 指向 `*_local.ini` 或用 `para_path`。  
 2. 确认 `resource/station_info.txt`、`resource/mask010.dat`；需要历史权重时对齐 `beta_3h/`。  
 3. 任选 CLI / 模块 / 直跑。  
 4. 查看 `staoutputPath` 下对应时效的 `.m3` / `.m4`。

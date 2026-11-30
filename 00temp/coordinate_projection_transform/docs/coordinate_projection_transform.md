@@ -2,7 +2,7 @@
 
 ## 算法功能
 
-等经纬度网格与 Lambert 等距投影网格互转（iris Cube）。库内 `util_plugin` 另提供 meteva ↔ Cube、KDTree 数组投影等辅助，不作为 CLI 主入口。
+等经纬度网格与 Lambert 等距投影网格互转（iris Cube）。库内 `coordinate_projection_transform_util_plugin` 另提供 meteva ↔ Cube、KDTree 数组投影等辅助，不作为 CLI 主入口。
 
 ## 算法原理
 
@@ -93,7 +93,7 @@
 - `src/cube_lonlat_to_equal_cartopy.py` / `cube_equal_to_lonlat_cartopy.py`：cartopy 实现（CLI 默认 `backend=cartopy`）
 - `src/cube_lonlat_to_equal.py` / `cube_equal_to_lonlat.py`：iris regridder（`backend=iris`）
 - `src/utils/cpt_utils.py`：公共工具（网格元数据、维坐标组装、目标网格构造、cartopy 重采样）
-- `src/util_plugin.py`：meteva ↔ Cube、KDTree 数组投影等辅助
+- `src/coordinate_projection_transform_util_plugin.py`：meteva ↔ Cube、KDTree 数组投影等辅助
 - `cli/coordinate_projection_transform_cli.py`：主入口（`backend=cartopy|iris`，默认 cartopy）
 - `cli/coordinate_projection_transform_cartopy_cli.py`：兼容入口（等同 `backend=cartopy`）
 
@@ -189,7 +189,7 @@ python test/compare_iris_cartopy_m4.py
 
 ## 目录说明
 
-- `src/`：投影主算法（iris / cartopy 两套 Cube plugin）+ `util_plugin` + `utils/cpt_utils`
+- `src/`：投影主算法（iris / cartopy 两套 Cube plugin）+ `coordinate_projection_transform_util_plugin` + `utils/cpt_utils`
 - `cli/`：主 CLI（`backend` 选实现）
 - `resource/conf.ini`：运行参数；`resource/sample/`：对比用 m4 样例
 - `test/` / `nbs/` / `docs/`

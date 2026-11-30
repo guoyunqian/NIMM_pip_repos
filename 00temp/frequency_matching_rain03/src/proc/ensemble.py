@@ -3,7 +3,7 @@
 import math
 import random
 import numpy as np
-from utils.types import GridData
+from utils.grid_data import GridData
 from proc import alglib
 
 

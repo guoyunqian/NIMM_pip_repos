@@ -30,7 +30,7 @@ from linear_scd_multi_time_fusion.src import QpfSplitPlugin, ScdFusionPlugin
 | `src/split_workflow.py` | 时间拆分主流程，来自原 `realtime_split_qpf.py`。 |
 | `src/pair_fusion_workflow.py` | SCD 双源配对融合主流程。 |
 | `src/padding_workflow.py` | 融合结果前后时段补齐流程。 |
-| `src/linear_blending.py` | 线性融合和显著性融合核心数值算法。 |
+| `src/linear_scd_multi_time_fusion_util_plugin.py` | 线性融合和显著性融合核心数值算法。 |
 | `src/qpf_split_plugin.py` | 时间拆分插件类。 |
 | `src/scd_fusion_plugin.py` | SCD 融合插件类。 |
 | `cli/` | 命令行入口。 |
@@ -43,25 +43,25 @@ from linear_scd_multi_time_fusion.src import QpfSplitPlugin, ScdFusionPlugin
 时间拆分：
 
 ```bash
-python -m linear_scd_multi_time_fusion.cli.split_qpf
-python -m linear_scd_multi_time_fusion.cli.split_qpf 202608080810 202608080840
+python -m cli split_qpf
+python -m cli split_qpf history_range=202608080810,202608080840
 ```
 
 SCD 融合：
 
 ```bash
-python -m linear_scd_multi_time_fusion.cli.run_scd_fusion
-python -m linear_scd_multi_time_fusion.cli.run_scd_fusion 202608080810 202608080840
+python -m cli run_scd_fusion
+python -m cli run_scd_fusion history_range=202608080810,202608080840
 ```
 
 融合结果补齐：
 
 ```bash
-python -m linear_scd_multi_time_fusion.cli.pad_fusion_output
-python -m linear_scd_multi_time_fusion.cli.pad_fusion_output 202608080810 202608080840
+python -m cli pad_fusion_output
+python -m cli pad_fusion_output history_range=202608080810,202608080840
 ```
 
-三个入口均支持 `--config` 指定配置文件。
+三个入口均支持 `config=路径` 指定配置文件。
 
 ## 5. 配置文件
 
@@ -70,7 +70,7 @@ python -m linear_scd_multi_time_fusion.cli.pad_fusion_output 202608080810 202608
 | `resource/split_config.ini` | 原 `split_code/config.ini` | 时间拆分配置。 |
 | `resource/scd_pair_fusion_config.ini` | 原 `scd/fuse_code/scd_pair_fusion_config.ini` | 融合和补齐配置。 |
 
-默认配置保留原生产路径。实际部署时可直接修改 `resource/` 中的配置，或通过 `--config` 指向外部配置。
+默认配置保留原生产路径。实际部署时可直接修改 `resource/` 中的配置，或通过 `config=路径` 指向外部配置。
 
 ## 6. 算法流程
 

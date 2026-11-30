@@ -2,7 +2,8 @@
 """降水外推：按光流风场做半拉格朗日平流。"""
 import math
 import numpy as np
-from utils.types import ScatterData, GridData
+from utils.scatter_data import ScatterData
+from utils.grid_data import GridData
 from proc.frequency_match import FrequencyMatch
 
 

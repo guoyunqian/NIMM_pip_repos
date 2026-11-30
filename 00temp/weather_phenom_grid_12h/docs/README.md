@@ -67,11 +67,11 @@ pip install -e ".[dev]"
 
 ```powershell
 # 方式一：CLI 参数（最高优先级，临时覆盖）
-python cli/main.py 2026030100 --data-root \\your_server\share\SCMOC
+python -m cli init_times=2026030100 data_root=\\your_server\share\SCMOC
 
 # 方式二：环境变量（推荐生产部署）
 $env:SCMOC_DATA_ROOT = "\\your_server\share\SCMOC"
-python cli/main.py 2026030100
+python -m cli init_times=2026030100
 
 # 方式三：修改 resource/config.py 中的默认值（仅开发参考）
 ```
@@ -84,19 +84,19 @@ python cli/main.py 2026030100
 
 ```powershell
 # 处理单个起报时次（全部20段，FH 003~240h）
-python cli/main.py 2026030100
+python -m cli init_times=2026030100
 
 # 处理多个起报时次
-python cli/main.py 2026030100 2026030112
+python -m cli init_times=2026030100,2026030112
 
 # 只处理前6个时段（0~72h）
-python cli/main.py 2026030100 --seg-range 1 6
+python -m cli init_times=2026030100 seg_range=1,6
 
 # 指定输出目录 / 数据根目录
-python cli/main.py 2026030100 --output-dir D:/output --data-root \\server\share\SCMOC
+python -m cli init_times=2026030100 output_dir=D:/output data_root=\\server\share\SCMOC
 
 # 仅统计，不保存文件
-python cli/main.py 2026030100 --stats-only
+python -m cli init_times=2026030100 stats_only=true
 ```
 
 **退出码**（POSIX 标准）：
@@ -107,7 +107,7 @@ python cli/main.py 2026030100 --stats-only
 | 1 | 数据缺失（部分时段跳过，非致命） |
 | 2 | 计算错误（致命异常） |
 
-> 并行参数（`--max-seg-workers`/`--max-workers`/`--numexpr-threads`）调优说明详见 [weather_phenom_grid_12h_overview.md](weather_phenom_grid_12h_overview.md)。
+> 并行参数（`max_seg_workers`/`max_workers`/`numexpr_threads`）调优说明详见 [weather_phenom_grid_12h_overview.md](weather_phenom_grid_12h_overview.md)。
 
 ### Python API
 

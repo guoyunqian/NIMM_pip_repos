@@ -138,7 +138,7 @@ resource/
 
 ```
 优先级（高→低）：
-  1. CLI  --data-root 参数        （写入 SCMOC_DATA_ROOT 环境变量）
+  1. CLI  data_root 参数        （写入 SCMOC_DATA_ROOT 环境变量）
   2. 系统环境变量 SCMOC_DATA_ROOT
   3. config.py 中的硬编码默认值   （仅作开发参考）
 ```
@@ -155,10 +155,10 @@ DATA_ROOT = os.environ.get(
 ```powershell
 # Windows
 $env:SCMOC_DATA_ROOT = "\\prod_server\nfs\SCMOC"
-python cli/main.py 2026030100
+python -m cli init_times=2026030100
 
 # 或通过 CLI 参数（一次性覆盖）
-python cli/main.py 2026030100 --data-root \\prod_server\nfs\SCMOC
+python -m cli init_times=2026030100 data_root=\\prod_server\nfs\SCMOC
 ```
 
 ### 4.3 `resource/weather_config.py` — 天气现象业务规则
@@ -293,7 +293,7 @@ _encoder    = DIA_WeatherPhenomEncoder()
 | `config.py` | 每个部署环境不同 | **是** |
 | `weather_config.py` | 业务规则变更时 | 否 |
 
-`DATA_ROOT` 通过环境变量 `SCMOC_DATA_ROOT` 或 CLI `--data-root` 注入，源码本身不绑定具体服务器地址。
+`DATA_ROOT` 通过环境变量 `SCMOC_DATA_ROOT` 或 CLI `data_root` 注入，源码本身不绑定具体服务器地址。
 
 ---
 
@@ -313,10 +313,10 @@ cli.runner.run(init_time)
 
 | 参数 | 推荐值 | 说明 |
 |------|--------|------|
-| `--max-seg-workers` | 3~5 | 时段间并行；受网络/NFS带宽限制 |
-| `--max-workers` | 4~8 | 单时段内文件并发读取线程数 |
-| `--numexpr-threads` | CPU核数 | 限制 NumExpr 占用核数 |
-| `--data-root` | — | 覆盖数据根目录，无需改代码 |
+| `max_seg_workers` | 3~5 | 时段间并行；受网络/NFS带宽限制 |
+| `max_workers` | 4~8 | 单时段内文件并发读取线程数 |
+| `numexpr_threads` | CPU核数 | 限制 NumExpr 占用核数 |
+| `data_root` | — | 覆盖数据根目录，无需改代码 |
 
 ---
 

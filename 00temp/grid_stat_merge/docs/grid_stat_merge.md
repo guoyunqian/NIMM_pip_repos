@@ -67,11 +67,11 @@ $$
 
 | 参数 | ini 键 | CLI | 默认 | 含义 |
 |------|--------|-----|------|------|
-| `R` | `R` | `--R` | 200 | 误差传播半径（索引单位）；水平约 \(R\times0.01^\circ\) |
-| `domain` | `domain` | `--domain` | 空（从格点推断） | `sou,nor,wst,est,dlon,dlat` |
-| `terr_mat` / 地形路径 | `terr_path` | `--terr` | 无 | 地形格点；有则启用 \(\|\Delta h\|<100\) 掩膜 |
-| `b_use_heatflux_equation` | `use_heatflux` | `--use-heatflux` | false | 是否对偏差场做热传导 |
-| `hf_eq_iter_nums` | `hf_eq_iter_nums` | `--hf-iters` | 20 | 热传导迭代次数（开启时有效） |
+| `R` | `R` | `R` | 200 | 误差传播半径（索引单位）；水平约 \(R\times0.01^\circ\) |
+| `domain` | `domain` | `domain` | 空（从格点推断） | `sou,nor,wst,est,dlon,dlat` |
+| `terr_mat` / 地形路径 | `terr_path` | `terr_path` | 无 | 地形格点；有则启用 \(\|\Delta h\|<100\) 掩膜 |
+| `b_use_heatflux_equation` | `use_heatflux` | `b_use_heatflux_equation` | false | 是否对偏差场做热传导 |
+| `hf_eq_iter_nums` | `hf_eq_iter_nums` | `hf_eq_iter_nums` | 20 | 热传导迭代次数（开启时有效） |
 | `sta_val_col` 等 | `sta_val_col` / `sta_lon_col` / `sta_lat_col` | （仅 ini） | `data0` / `lon` / `lat` | 站点列名 |
 
 ### 3.2 路径与格式（ini）
@@ -126,20 +126,20 @@ python src/runner.py
 ```bash
 python -m cli --help
 python -m cli
-python -m cli --grid=a.m4 --sta=b.m3 --output=out.m4
-python -m cli --R=200 --use-heatflux false
-python -m cli --domain=20,50,70,140,0.1,0.1 --terr=terr.m4 --hf-iters=20
+python -m cli grid_path=a.m4 sta_path=b.m3 output_path=out.m4
+python -m cli R=200 b_use_heatflux_equation=false
+python -m cli domain=20,50,70,140,0.1,0.1 terr_path=terr.m4 hf_eq_iter_nums=20
 ```
 
 | 参数 | 说明 |
 |------|------|
-| `--grid` | 输入格点 Micaps4/NC |
-| `--sta` | 输入站点 Micaps3 |
-| `--output` | 输出格点 Micaps4 |
-| `--terr` | 可选地形格点 |
-| `--R` | 误差传播半径 |
-| `--domain` | `sou,nor,wst,est,dlon,dlat` |
-| `--use-heatflux` | `true`/`false`，热传导开关 |
-| `--hf-iters` | 热传导迭代次数 |
+| `grid_path` | 输入格点 Micaps4/NC |
+| `sta_path` | 输入站点 Micaps3 |
+| `output_path` | 输出格点 Micaps4 |
+| `terr_path` | 可选地形格点 |
+| `R` | 误差传播半径 |
+| `domain` | `sou,nor,wst,est,dlon,dlat` |
+| `b_use_heatflux_equation` | `true`/`false`，热传导开关 |
+| `hf_eq_iter_nums` | 热传导迭代次数 |
 
 省略的参数从 `resource/grid_stat_merge.ini` 读取。

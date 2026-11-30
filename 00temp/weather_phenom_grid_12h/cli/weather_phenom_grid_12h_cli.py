@@ -18,9 +18,11 @@ import numpy as np
 
 _ROOT = Path(__file__).resolve().parent.parent
 _SRC = _ROOT / "src"
+# 包根必须排在 src 之前：``utils`` 要先解析到包根的合并包，而不是 ``src/utils``。
 for _path in (str(_SRC), str(_ROOT)):
-    if _path not in sys.path:
-        sys.path.insert(0, _path)
+    if _path in sys.path:
+        sys.path.remove(_path)
+    sys.path.insert(0, _path)
 
 from resource.data_schema import MAX_SEGMENTS
 from src.processor import DEFAULT_OUTPUT_DIR, run_segment as _save_segment
@@ -134,7 +136,7 @@ def _as_times(init_times) -> List[str]:
 
 @merge_params(section="process", casters={"seg_range": "int_tuple"}, anchor=__file__)
 def process(
-    init_times=None,
+    init_times: Optional[List[str]] = None,
     output_dir: str = "./PHENOM",
     seg_range: tuple = None,
     max_seg_workers: int = 3,

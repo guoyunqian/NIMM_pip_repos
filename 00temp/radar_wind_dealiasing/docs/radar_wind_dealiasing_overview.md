@@ -18,8 +18,8 @@
 | `dealias_region_based` | 基于区域连通关系的核心退模糊 |
 | `RegionDealiasPlugin` | 插件封装，含地理后处理 |
 | `GridGateFilter` | 门点过滤掩码构造 |
-| `cli/region_dealias.process` | 文件式 CLI 调用 |
-| `cli/polar_volume_main` | 极坐标体扫准备与校验 |
+| `cli/radar_wind_dealiasing_cli.process` | 文件式 CLI 调用 |
+| `cli/polar_volume_cli` | 极坐标体扫准备与校验 |
 
 ## 目录说明
 
@@ -28,7 +28,7 @@
 | 核心源码 | `src/region_dealias.py`、`src/grid_gate_filter.py` | 插件类、核心算法与门控过滤 |
 | 内部工具 | `src/utils/` | 区域求解、地理重映射、体扫辅助 |
 | 插件基类 | `utils/base_plugin.py` | 本地 BasePlugin |
-| CLI | `cli/region_dealias.py`、`cli/polar_volume_main.py` | 示例入口 |
+| CLI | `cli/radar_wind_dealiasing_cli.py`、`cli/polar_volume_cli.py` | 示例入口 |
 | 测试 | `test/` | 单元测试与 CLI 测试 |
 | 文档 | `docs/radar_wind_dealiasing.md` | 详细算法说明 |
 | notebook | `nbs/radar_wind_dealiasing.ipynb` | 示例 |

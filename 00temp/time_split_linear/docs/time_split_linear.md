@@ -30,9 +30,8 @@
 
 - `src/cal_griddata_TimeSplit_plugin.py`
   - `TimeSplit.process(fcst: xr.DataArray, uv: xr.DataArray | None = None)`
-- `cli/cal_griddata_TimeSplit_plugin_cli.py`
-  - `process(...)`：CLI 核心，补齐参数、读数拼接并调用 `TimeSplit`
-  - `CalGriddataTimeSplitPluginCli.run` 转调 `process`
+- `cli/time_split_linear_cli.py`
+  - `process(...)`：由 `@merge_params` 装饰的 CLI 核心，补齐参数、读数拼接并调用 `TimeSplit`
 
 通用读拼在共享目录 `00temp/utils/grid_combine.py` 的 `read_multi_griddata`。`TimeSplit` CLI 的 `process` 内：`index=dtime` 时 `is_ob=False`（一报多时效）；`index=time` 时 `is_ob=True`（多钟点沿 `time` 拼，`dtime=0`）。单个起报时间不会被扩成 12 小时。风速由 `meteva_base.u_v_to_speed_angle` 计算。插件基类来自 `utils.base_plugin.PostProcessingPlugin`。
 
@@ -51,9 +50,9 @@
 在本包目录下执行。没写的参数先读 `resource/conf.ini`，配置里也没有再用代码预设。路径和时效列表两边都为空时会报错。`TimeSplit` 的 CLI 会进入模块级 `process`：读数、拼接后调用插件。
 
 ```bash
-python -m cli.cal_griddata_TimeSplit_plugin_cli --input-fh 0,72,3 --output-fh 0,72,1 --input-fmt <预报模板> --time 2023070100
-python -m cli.cal_griddata_TimeSplit_plugin_cli --input-fh 0,6,1 --output-fh 0,360,10 --is-min --input-fmt <预报模板> --time 2023070100
-python -m cli.cal_griddata_TimeSplit_plugin_cli --index time --input-fh 0,0,1 --output-fh 0,120,30 --is-min --input-fmt <预报模板> --time 2023070100,2023070101,2023070102
+python -m cli input_fh=0,72,3 output_fh=0,72,1 input_fmt=<预报模板> time=2023070100
+python -m cli input_fh=0,6,1 output_fh=0,360,10 is_min=true input_fmt=<预报模板> time=2023070100
+python -m cli index=time input_fh=0,0,1 output_fh=0,120,30 is_min=true input_fmt=<预报模板> time=2023070100,2023070101,2023070102
 ```
 
 插值方法预设 `slinear`，分钟输出预设关闭，插值轴预设 `dtime`。

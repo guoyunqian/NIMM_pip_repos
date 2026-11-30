@@ -6,13 +6,12 @@
 
 在本包目录执行::
 
-    python cli/qpe.py --method z --refl-path PATH [--output-path PATH]
-    python -m cli.qpe --method z --refl-path PATH
+    python -m cli method=z refl_path=PATH [output_path=PATH]
 
 Python::
 
-    from cli.qpe import QpeCli
-    QpeCli.call(method="z", refl_path="PATH")
+    from cli.radar_qpe_retrieval_cli import process
+    process("z", refl_path="PATH")
 """
 
 from __future__ import annotations

@@ -30,7 +30,7 @@
 | 内部工具 | `src/utils/_freq.py`、`src/utils/_grid.py` | 频率系数与网格重组装 |
 | 模块工具 | `utils/grid_gate_filter.py` | 门控过滤 |
 | 插件基类 | `utils/base_plugin.py` | PostProcessingPlugin |
-| CLI | `cli/qpe.py` | QPE 统一入口 |
+| CLI | `cli/radar_qpe_retrieval_cli.py` | QPE 统一入口 |
 | CLI 辅助 | `cli/cinrad_meb.py`、`cli/cinrad_pyart_prep.py` | CINRAD 读数与预处理 |
 | 测试 | `test/` | 单元测试、插件、CLI、门控过滤 |
 | 文档 | `docs/radar_qpe_retrieval.md` | 原始算法说明 |

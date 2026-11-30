@@ -33,8 +33,8 @@ gust_factor/
 ```bash
 python -m cli --help
 python -m cli
-python -m cli --mode=calc
-python -m cli --mode=correct --fore-hour=24
+python -m cli mode=calc
+python -m cli mode=correct fore_hour=24
 
 # 模块
 # from gust_factor import process

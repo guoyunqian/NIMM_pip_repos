@@ -18,7 +18,7 @@
 | `src/kalman_fix_plugin.py` | `KalmanFix` 插件，用于基于误差场订正预报场。 |
 | `src/data_transfer.py` | `SWVL/STL` 源数据复制流程。 |
 | `utils/grid_utils.py` | `meteva_base` 网格数据校验、坐标匹配和 Kalman 数值计算工具。 |
-| `cli/` | 在本包目录执行 `python -m cli`，用 `--module` 选择订正或拷贝。 |
+| `cli/` | 在本包目录执行 `python -m cli`，用 `module` 选择订正或拷贝。 |
 | `resource/kalman.ini` | 未显式传入的参数先读此文件，再没有则用预设。 |
 | `test/` | 非文件 I/O 部分的最小单元测试。 |
 | `docs/` | 算法说明文档。 |
@@ -50,24 +50,24 @@ member, level, time, dtime, lat, lon
 
 ## 5. 运行方式
 
-在本包目录下执行 `python -m cli`。`--module kalman` 做订正，`--module trans` 拷贝源数据。没写的参数先读 `resource/kalman.ini`，再没有则用预设。日期留空时处理前一天。
+在本包目录下执行 `python -m cli`。`module=kalman` 做订正，`module=trans` 拷贝源数据。没写的参数先读 `resource/kalman.ini`，再没有则用预设。日期留空时处理前一天。
 
 订正指定日期范围：
 
 ```bash
-python -m cli --module kalman --start-date 20260401 --end-date 20260405
+python -m cli module=kalman start_date=20260401 end_date=20260405
 ```
 
 只订正某一个变量：
 
 ```bash
-python -m cli --module kalman --start-date 20260401 --end-date 20260401 --variables SWVL
+python -m cli module=kalman start_date=20260401 end_date=20260401 variables=SWVL
 ```
 
 复制指定日期源数据：
 
 ```bash
-python -m cli --module trans --date 20260401
+python -m cli module=trans date=20260401
 ```
 
 也可以继续使用包装脚本 `kalman_data.sh`、`trans_data.sh`。
@@ -89,8 +89,8 @@ python -m cli --module trans --date 20260401
 示例：
 
 ```bash
-python -m cli --module kalman --base-dir /data234/GUO_data/Kalman_data
-python -m cli --module trans --target-base /data234/GUO_data/Kalman_data/process_data
+python -m cli module=kalman base_dir=/data234/GUO_data/Kalman_data
+python -m cli module=trans target_base=/data234/GUO_data/Kalman_data/process_data
 ```
 
 ## 7. 主要处理逻辑
@@ -115,7 +115,7 @@ python -m cli --module trans --target-base /data234/GUO_data/Kalman_data/process
 
 - 生产运行依赖 `meteva_base`、`numpy`、`xarray` 等科学计算库。
 - 当前本机 `pytorch` conda 环境中已确认存在 `meteva_base`。
-- `kalman_data` 默认不限制最新可用观测时间；若实时业务需要避免使用晚于某一时刻的实况，可通过 `--obs-end-time YYYYMMDDHH` 显式指定。
+- `kalman_data` 默认不限制最新可用观测时间；若实时业务需要避免使用晚于某一时刻的实况，可通过 `obs_end_time=YYYYMMDDHH` 显式指定。
 - 预报场有效值中位数大于 `150` 时，会按开尔文自动转换为摄氏度。
 - 默认处理变量为 `SWVL` 和 `STL`。
 - 默认订正层级为 `5`、`10`、`40`，与原生产脚本保持一致。

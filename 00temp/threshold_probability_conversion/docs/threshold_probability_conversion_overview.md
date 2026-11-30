@@ -23,7 +23,7 @@
 | 核心源码 | `src/threshold.py` | `Threshold` 主插件 |
 | 辅助源码 | `src/utils/` | 比较符、线性重标定、格距与 vicinity |
 | 辅助源码 | `utils/base_plugin.py` | 插件基类 |
-| CLI | `cli/prb_threshold.py` | 阈值概率转换调度脚本 |
+| CLI | `cli/threshold_probability_conversion_cli.py` | 阈值概率转换调度脚本 |
 | CLI | `cli/preprocess_test_data.py` | 官方样例预处理（Iris/投影 → meb） |
 | 文档 | `docs/threshold_probability_conversion.md` | 算法与 CLI 参数说明 |
 | 测试 | `test/` | 合成单测与官方 KGO 对照 |
@@ -51,7 +51,7 @@
 - 导入路径已统一为中间目录模块名 `threshold_probability_conversion`。
 - 未同步 `test_data/`（约 5.88MB、32 文件）；CLI / 预处理缺样例时中文提示后退出。
 - 原目录 pytest：41 passed；中间目录：27 passed / 14 skipped（缺 test_data 时官方对照 skip）。
-- 包根目录可用子命令入口：`python -m cli threshold`（无参列出用法）。
+- 包根目录入口：`python -m cli key=value ...`。
 
 待处理：
 

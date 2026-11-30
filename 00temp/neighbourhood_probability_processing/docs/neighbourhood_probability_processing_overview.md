@@ -26,9 +26,9 @@
 | 辅助源码 | `src/utils/` | 可变半径、角度复数转换、halo 裁剪、网格与重网格等内部工具 |
 | 辅助源码 | `utils/base_plugin.py` | 插件基类 |
 | 辅助源码 | `utils/utils.py` | `meb.checkout_griddata` 与输出重组装 |
-| CLI | `cli/ens_nbhood.py` | 普通邻域概率和百分位生成调度脚本 |
-| CLI | `cli/ens_nbhood_iterate_with_mask.py` | 按分层掩码迭代邻域处理调度脚本 |
-| CLI | `cli/ens_nbhood_land_and_sea.py` | 陆海/地形带分区邻域处理调度脚本 |
+| CLI | `cli/neighbourhood_probability_processing_cli.py` | 普通邻域概率和百分位生成调度脚本 |
+| CLI | `cli/ens_nbhood_iterate_with_mask_cli.py` | 按分层掩码迭代邻域处理调度脚本 |
+| CLI | `cli/ens_nbhood_land_and_sea_cli.py` | 陆海/地形带分区邻域处理调度脚本 |
 | CLI | `cli/preprocess_test_data.py` | 官方投影样例预处理（threshold → level） |
 | 文档 | `docs/neighbourhood_probability_processing.md` | 邻域概率和百分位算法说明 |
 | 文档 | `docs/neighbourhood_probability_processing_mask.md` | 掩码分层邻域处理说明 |

@@ -8,10 +8,10 @@
 调用::
 
 from mait_3h import process
-    process(time_inputs=["202608200000", "202608201200"], is_multi=False, pro_count=3)
+    process(time_inputs=["202608200000", "202608201200"], pro_count=3)
 
-    python -m cli --time-inputs=202608200000
-    python -m cli --time-inputs=202608200000,202608201200 --is-multi=true --pro-count=4
+    python -m cli time_inputs=202608200000
+    python -m cli time_inputs=202608200000,202608201200 pro_count=4
     python src/mait_3h.py
 """
 from __future__ import annotations

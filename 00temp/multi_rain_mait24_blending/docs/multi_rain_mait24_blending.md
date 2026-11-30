@@ -478,20 +478,19 @@ python -m cli [选项...]
 python -m cli --help
 ```
 
-**命令行参数与 `process` 的对应关系（Clize 将 Python 形参转为 `--kebab-case`）：**
+**命令行 `key=value` 参数（键名即 `process` 形参名）：**
 
 | 参数 | 类型 | 含义 |
 | ------------ | ------ | ------ |
-| `--time-inputs` | `list[str]` | 起报时刻列表，如 `202507010800,202507012000`；对应 `time_inputs`；**必选**、不可为空 |
-| `--predict-valid-list` | `list[int]` | 预报时效（小时），如 `36,60,84,...,252`；对应 `predict_valid_list`；省略则 `36..252`、步长 **24** |
-| `--para-path` | `path` | `para_24.ini` 路径（相对/绝对均可）；对应 `para_path`；省略为 `None` → `resource/mait_24.ini` 的 `para_ini` |
-| `--beta-path` | `str` | beta 目录模板（可含 `YYYYMMDDHH`）；对应 `beta_path`；省略为 `None` → `resource/mait_24.ini` 的 `bate_file` |
-| `--is-obs-bjt` | `bool` | 实况是否按北京时间；对应 `is_obs_bjt`；默认 **True** |
-| `--is-multi` | `bool` | 是否对多个 `time_input` 多进程；对应 `is_multi`；默认关闭，需多进程时加上 `--is-multi` |
-| `--clip-coords` | `list[float]` | 裁剪：`slon,elon,slat,elat,dlon,dlat`；对应 `clip_coords`；省略为 `None` |
-| `--pro-count` | `int` | 多进程 worker 数量；对应 `pro_count`；默认 **4** |
-| `--split-lat` | `int` | 纬度方向分区数；对应 `split_lat`；默认 **1** |
-| `--split-lon` | `int` | 经度方向分区数；对应 `split_lon`；默认 **1** |
+| `time_inputs` | `list[str]` | 起报时刻列表，如 `202507010800,202507012000`；对应 `time_inputs`；**必选**、不可为空 |
+| `predict_valid_list` | `list[int]` | 预报时效（小时），如 `36,60,84,...,252`；对应 `predict_valid_list`；省略则 `36..252`、步长 **24** |
+| `para_path` | `path` | `para_24.ini` 路径（相对/绝对均可）；对应 `para_path`；省略为 `None` → `resource/mait_24.ini` 的 `para_ini` |
+| `beta_path` | `str` | beta 目录模板（可含 `YYYYMMDDHH`）；对应 `beta_path`；省略为 `None` → `resource/mait_24.ini` 的 `bate_file` |
+| `is_obs_bjt` | `bool` | 实况是否按北京时间；对应 `is_obs_bjt`；默认 **True** |
+| `clip_coords` | `list[float]` | 裁剪：`slon,elon,slat,elat,dlon,dlat`；对应 `clip_coords`；省略为 `None` |
+| `pro_count` | `int` | 多进程 worker 数量，大于 1 时并行处理多个起报；对应 `pro_count`；默认 **1** |
+| `split_lat` | `int` | 纬度方向分区数；对应 `split_lat`；默认 **1** |
+| `split_lon` | `int` | 经度方向分区数；对应 `split_lon`；默认 **1** |
 
 **说明：**
 
@@ -501,13 +500,13 @@ python -m cli --help
 **全参数示例（与 §7.5 取值一致，一行可复制）：**
 
 ```text
-python -m cli --time-inputs=202507010800,202507012000 --predict-valid-list=36,60,84,108,132,156,180,204,228,252 --is-obs-bjt=True --is-multi --clip-coords=70.0,140.0,0.0,60.0,0.1,0.1 --pro-count=8 --split-lat=2 --split-lon=2
+python -m cli time_inputs=202507010800,202507012000 predict_valid_list=36,60,84,108,132,156,180,204,228,252 is_obs_bjt=True clip_coords=70.0,140.0,0.0,60.0,0.1,0.1 pro_count=8 split_lat=2 split_lon=2
 ```
 
 （多行时：**cmd** 行尾可用 `^` 换行；**PowerShell** 可用反引号 `` ` ``。）**仅必选参数、其余默认**：
 
 ```text
-python -m cli --time-inputs=202507010800
+python -m cli time_inputs=202507010800
 ```
 
 ---

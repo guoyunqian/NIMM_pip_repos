@@ -43,7 +43,7 @@ def _bootstrap_paths() -> None:
 _bootstrap_paths()
 
 from utils.base_plugin import BasePlugin
-from util_plugin import gust_from_wind, least_squares, origin_scale, percent_values
+from gust_factor_util_plugin import gust_from_wind, least_squares, origin_scale, percent_values
 
 
 # ---------------------------------------------------------------------------

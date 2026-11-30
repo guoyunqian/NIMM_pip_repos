@@ -440,26 +440,29 @@ flowchart TD
 
 | 示例脚本 | 插件 |
 | ---------- | ------ |
-| `cli/prb_construct_reliability_tables.py` | Construct |
-| `cli/prb_aggregate_reliability_tables.py` | Aggregate |
-| `cli/prb_manipulate_reliability_table.py` | Manipulate |
-| `cli/prb_apply_reliability_calibration.py` | Apply |
+| `cli/prb_construct_reliability_tables_cli.py` | Construct |
+| `cli/prb_aggregate_reliability_tables_cli.py` | Aggregate |
+| `cli/prb_manipulate_reliability_table_cli.py` | Manipulate |
+| `cli/probability_reliability_correction_cli.py` | Apply |
 
 用法：在包根目录用子命令，或修改脚本底部路径后直接执行，例如：
 
 ```text
-python -m cli construct
-python -m cli aggregate
-python -m cli manipulate
-python -m cli apply
+python -m cli construct forecast_path=fcst.nc truth_path=truth.nc
+python -m cli construct forecast_path=fcst.nc truth_path=truth.nc aggregate_coords=latitude,longitude
+python -m cli aggregate reliability_table_paths=a.nc,b.nc coordinates=latitude,longitude
+python -m cli manipulate reliability_table_path=table.nc
+python -m cli apply forecast_path=fcst.nc reliability_table_paths=table.nc
 
-python probability_reliability_correction/cli/prb_construct_reliability_tables.py
+python probability_reliability_correction/cli/prb_construct_reliability_tables_cli.py
 ```
+
+`reliability_table_paths` / `aggregate_coords` / `coordinates` 在命令行用逗号分隔多个值，由装饰器转成列表。
 
 也可：
 
 ```python
-from probability_reliability_correction.cli.prb_construct_reliability_tables import process
+from probability_reliability_correction.cli.prb_construct_reliability_tables_cli import process
 ds = process(forecast_path, truth_path, output_path="out.nc")
 ```
 

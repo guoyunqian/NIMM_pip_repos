@@ -46,15 +46,15 @@ def read_environment(case):
         sys.path.insert(0, core_path)
     # =====================================================================================================
 
-    import core.module_my_function      as MMyfun
-    import core.module_arguments       as MArg
-    import core.module_global_variable as MGV
-    import core.module_station         as MSite
-    import core.module_obs_data_base    as MObsDB
-    import core.module_model_info      as MModel
-    import core.module_3_preprocess     as M3PrePro
-    import core.module_interp_dem5     as MInterp3d
-    import core.module_diagnosis       as MDiag
+    import core.Module_MyFunction      as MMyfun
+    import core.Module_Arguments       as MArg
+    import core.Module_Global_Variable as MGV
+    import core.Module_Station         as MSite
+    import core.Module_Obs_DataBase    as MObsDB
+    import core.Module_Model_Info      as MModel
+    import core.Module_3PreProcess     as M3PrePro
+    import core.Module_Interp_dem5     as MInterp3d
+    import core.Module_Diagnosis       as MDiag
     #import core.Module_Micaps_RW       as MMICPS
     import core.mdl_obs_path           as Mmop
     from core.forecast_config import forecast_hour_range

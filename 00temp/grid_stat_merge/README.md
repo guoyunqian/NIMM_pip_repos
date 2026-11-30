@@ -33,7 +33,7 @@ grid_stat_merge/
 ```bash
 python -m cli --help
 python -m cli
-python -m cli --grid=a.m4 --sta=b.m3 --output=out.m4 --R=200
+python -m cli grid_path=a.m4 sta_path=b.m3 output_path=out.m4 R=200
 
 # 模块
 # from runner import process

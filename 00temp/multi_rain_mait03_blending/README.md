@@ -28,16 +28,16 @@ multi_rain_mait03_blending/
 
 ## 快速开始
 
-1. 默认读 `resource/para_3.ini` / `para_3_background.ini`；本机 Windows 改 `mait_3.ini` 指向 `*_local.ini` 或用 `--para-path`  
+1. 默认读 `resource/para_3.ini` / `para_3_background.ini`；本机 Windows 改 `mait_3.ini` 指向 `*_local.ini` 或用 `para_path`  
 2. 项目根执行：
 
 ```bash
 python -m cli --help
-python -m cli --time-inputs=202503092000
-python -m cli --time-inputs=202503092000,202503100800 --is-multi=true --pro-count=4
+python -m cli time_inputs=202503092000
+python -m cli time_inputs=202503092000,202503100800 pro_count=4
 
 # from mait_3h import process
-# process(time_inputs=["202503092000"], is_multi=True, pro_count=4)
+# process(time_inputs=["202503092000"], pro_count=4)
 
 python src/mait_3h.py
 ```

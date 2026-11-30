@@ -37,8 +37,7 @@ def test_cli_help():
     )
     assert r.returncode == 0, r.stderr
     out = r.stdout + r.stderr
-    assert "time-inputs" in out or "time-input" in out
-    assert "is-multi" in out
+    assert "key=value" in out
 
 
 def test_import_mait_3h_process():

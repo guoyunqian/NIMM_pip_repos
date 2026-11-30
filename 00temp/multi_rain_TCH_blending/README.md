@@ -23,16 +23,15 @@ pre_fcst_tch_realtime/
 
 ```text
 python -m cli --help
-python cli/pre_fcst_tch_realtime_cli.py --help
 python -m cli
-python cli/pre_fcst_tch_realtime_cli.py
+python -m cli initial_time=20260901120000
 ```
 
-Python：
+Python（统一入口 `cli/multi_rain_TCH_blending_cli.py`，由 `@merge_params` 装饰的 `process`）：
 
 ```python
-from cli.pre_fcst_tch_realtime_cli import PreFcstTchRealtimeCli
-PreFcstTchRealtimeCli.call()
+from cli.multi_rain_TCH_blending_cli import process
+process()
 ```
 
 或：

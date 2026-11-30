@@ -39,9 +39,12 @@ def _bootstrap_paths():
 
 _bootstrap_paths()
 
-from utils.types import (
-    ConfigureData, ScatterData, GridData, PointData, LineData, FileFlag
-)
+from utils.configure_data import ConfigureData
+from utils.scatter_data import ScatterData
+from utils.grid_data import GridData
+from utils.point_data import PointData
+from utils.line_data import LineData
+from utils.file_flag import FileFlag
 from proc import (
     StringProcess, FrequencyMatch, Ensemble, SpatialAnalisis,
     OpticalFlow, RainExtrapolation

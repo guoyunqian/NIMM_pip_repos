@@ -19,7 +19,7 @@
 
 说明：
 
-- 算法层未迁移 `MetaNeighbourhood` 类；原编排逻辑在 CLI 层实现（`neighbourhood_probability_processing/cli/ens_nbhood.py`）。
+- 算法层未迁移 `MetaNeighbourhood` 类；原编排逻辑在 CLI 层实现（`neighbourhood_probability_processing/cli/neighbourhood_probability_processing_cli.py`）。
 - **xarray 输入**按最后两维空间坐标的 `units` 属性分为两条路径：
   - **投影坐标**：两维均带有可换算到米的距离单位（如 `m`、`km`，且不含 `degree`）。直接读取坐标间距、将半径换算为格点数，在现有米制坐标轴上执行邻域统计；输出保持输入的投影坐标与 `units`。
   - **经纬坐标**：除上述投影情形外的 xarray 输入（典型为坐标无 `units`，或标注为 `degree_`*）。计算前：以域中心构造兰勃特等积方位投影 (Lambert Azimuthal Equal-Area)，将* `lat`*/*`lon` *坐标轴数值换算为米制并改写* `units`*（场数据与格点索引不变）；计算中：与投影路径相同的核心邻域统计；输出前：将结果空间坐标恢复为*输入时保存的经纬模板*（坐标数值与 `units` 有无均与输入一致），并去掉适配阶段临时写入的 `grid_mapping_attrs`。
@@ -422,7 +422,7 @@ print(result.shape)  # (3, 4, 50, 60)
 
 ## 9. CLI 用法
 
-示例脚本：`neighbourhood_probability_processing/cli/ens_nbhood.py`
+示例脚本：`neighbourhood_probability_processing/cli/neighbourhood_probability_processing_cli.py`
 
 ### 9.0 官方样例预处理
 
@@ -445,13 +445,13 @@ python neighbourhood_probability_processing/cli/preprocess_test_data.py
 ### 9.1 运行方式
 
 ```bash
-python -m neighbourhood_probability_processing.cli.ens_nbhood
+python -m neighbourhood_probability_processing.cli.neighbourhood_probability_processing_cli
 ```
 
 在代码中调用（方形邻域概率示例）：
 
 ```python
-from neighbourhood_probability_processing.cli.ens_nbhood import process
+from neighbourhood_probability_processing.cli.neighbourhood_probability_processing_cli import process
 
 # 预处理输入与 CLI 示例输出目录
 input_base = "./neighbourhood_probability_processing/test_data/official_test_nbhood/cli_input/basic"
@@ -488,7 +488,7 @@ result = process(
 PowerShell 直接运行内置方形邻域示例：
 
 ```powershell
-python -m neighbourhood_probability_processing.cli.ens_nbhood
+python -m neighbourhood_probability_processing.cli.neighbourhood_probability_processing_cli
 ```
 
 ## 10. 注意事项

@@ -22,7 +22,7 @@
 - `RoughnessCorrectionUtilities`：提供粗糙度订正和高度订正的核心功能
 - `RoughnessCorrection`：高级接口；固定返回 `(订正风速, hc_add)`
 
-## 2. RoughnessCalculation 与 AncRoughnessCli
+## 2. RoughnessCalculation 与粗糙度 CLI
 
 ### 2.1 功能描述
 
@@ -31,7 +31,7 @@
 - `sigma`：模式格点中心窗口内高度总体标准差（米）
 - `a_over_s`（轮廓粗糙度）：窗口内东西 / 南北截面上升段高度增量除以截面长度后的平均（无量纲）
 
-输出与高分辨率 DEM **同网格**，供 `RoughnessCorrection` 使用。命令行见 `cli/roughness_cli.py`（`AncRoughnessCli`）。
+输出与高分辨率 DEM **同网格**，供 `RoughnessCorrection` 使用。命令行见 `cli/roughness_cli.py`（`process`，第 2.7 节）。
 
 **约束**：`model_orography` 必须仍是模式分辨率网格（只用其 `lat`/`lon` 定义格点），不能是已插到细网格的场。
 
@@ -106,22 +106,23 @@ sigma, a_over_s = RoughnessCalculation().process(orography, model_orography)
 print(sigma.name, a_over_s.name)
 ```
 
-### 2.7 CLI：`AncRoughnessCli`
+### 2.7 CLI：`roughness_cli`
 
-脚本：`cli/roughness_cli.py`
+入口：`cli/roughness_cli.py`，由 `@merge_params` 装饰的 `process`。
 
 ```bash
-python cli/roughness_cli.py \
-  --orography-path PATH \
-  --model-orography-path MODEL.nc \
-  [--sigma-output-path SIGMA.nc] \
-  [--silhouette-output-path AOS.nc]
+# 在本包目录；roughness 为包内子命令，后接 key=value
+python -m cli roughness \
+  orography_path=PATH \
+  model_orography_path=MODEL.nc \
+  [sigma_output_path=SIGMA.nc] \
+  [silhouette_output_path=AOS.nc]
 ```
 
 ```python
-from cli.roughness_cli import AncRoughnessCli
+from cli.roughness_cli import process
 
-AncRoughnessCli.call(
+sigma, silhouette = process(
     orography_path="PATH",
     model_orography_path="MODEL.nc",
     sigma_output_path="SIGMA.nc",
@@ -129,7 +130,7 @@ AncRoughnessCli.call(
 )
 ```
 
-`AncRoughnessCli.call` 返回退出码 `0`；需要场对象时读输出 nc，或调用模块内 `process(...)`（返回 `(sigma, silhouette)`）。
+`process` 返回 `(sigma, silhouette)`；同时按 `sigma_output_path` / `silhouette_output_path` 写出 nc，省略对应路径则不写。
 
 | 参数 | 必填 | 说明 |
 | --- | --- | --- |
@@ -492,24 +493,24 @@ print(corrected_da.shape, hc_da.shape)  # (1, 9, 1, 1, 101, 101)
 - 当 `wind_speed` 为 `numpy.ndarray` 时，二者均为同结构 `ndarray`。
 - 当 `wind_speed` 为 `xarray.DataArray` 时，二者均为 meteva_base 六维 `DataArray`；`hc_add.name='height_correction'`。
 - 辅助场 `a_over_s / sigma / pporo / modoro / z0` 均支持 `numpy.ndarray` 与 `xarray.DataArray`；其中 `xarray` 输入会先进行网格格式校验。
-- CLI `dsc_wind_downscaling` 写盘时仅使用订正风速，忽略 `hc_add`。
+- CLI `orographic_wind_downscaling_cli` 写盘时仅使用订正风速，忽略 `hc_add`。
 
 ## 9. CLI 应用
 
-粗糙度辅料 CLI 见第 2.7 节 `AncRoughnessCli`。风速订正示例脚本：`orographic_wind_downscaling/cli/dsc_wind_downscaling.py`。
+粗糙度辅料 CLI 见第 2.7 节 `roughness_cli`。风速订正示例脚本：`orographic_wind_downscaling/cli/orographic_wind_downscaling_cli.py`。
 
 ### 9.1 运行方式
 
 PowerShell 示例：
 
 ```powershell
-python -m orographic_wind_downscaling.cli.dsc_wind_downscaling
+python -m orographic_wind_downscaling.cli.orographic_wind_downscaling_cli
 ```
 
 在代码中调用：
 
 ```python
-from orographic_wind_downscaling.cli.dsc_wind_downscaling import process
+from orographic_wind_downscaling.cli.orographic_wind_downscaling_cli import process
 
 result = process(
     wind_speed_path="orographic_wind_downscaling/test_data/wind_calculations_data/cli_input/input.nc",
@@ -576,8 +577,8 @@ pytest orographic_wind_downscaling/test/test_official_wind_downscaling.py
 
 1. 本 CLI 当前仅支持 meteva_base 网格数据格式输入：`member, level, time, dtime, lat, lon`。
 2. 若输入不是 meteva_base 网格数据格式，请先运行 `python orographic_wind_downscaling/cli/preprocess_test_data.py`（写出方案一 `cli_input/` 与方案二 `cli_input/latlon/`）。
-3. `--output-height-level` 与 `--output-height-level-units` 建议配套使用；只给单位不指定高度时，单位参数不会生效。
+3. `output_height_level` 与 `output_height_level_units` 建议配套使用；只给单位不指定高度时，单位参数不会生效。
 
 ## 10. 总结
 
-先用 `RoughnessCalculation` / `AncRoughnessCli` 从细网格 DEM 与模式网格地形得到 `sigma`、`a_over_s`；再用 `RoughnessCorrection` 做风速订正：RC 替换近地廓线，HC 叠加 `hc_add`，再非负截断，固定返回 `(订正风速, hc_add)`。
+先用 `RoughnessCalculation` / `roughness_cli` 从细网格 DEM 与模式网格地形得到 `sigma`、`a_over_s`；再用 `RoughnessCorrection` 做风速订正：RC 替换近地廓线，HC 叠加 `hc_add`，再非负截断，固定返回 `(订正风速, hc_add)`。

@@ -45,7 +45,7 @@ try:
 except ImportError:
   print(__name__+':no install rasterio')
 
-import module_my_function      as MMyfun
+import Module_MyFunction      as MMyfun
 
 
 class Class_Interp_dem(object):

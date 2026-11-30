@@ -192,21 +192,21 @@ rescaled = plugin.process(forecast_sta, scaled_dz_sta)
 
 示例脚本路径：
 
-- `station_height_difference_correction/cli/dsc_estimate_dz_rescaling.py`
-- `station_height_difference_correction/cli/dsc_apply_dz_rescaling.py`
+- `station_height_difference_correction/cli/station_height_difference_correction_cli.py`
+- `station_height_difference_correction/cli/apply_cli.py`
 
 在仓库根目录直接运行（脚本内会把仓库根加入 `sys.path`，并用 `__file__` 定位测试数据）：
 
 ```text
-python station_height_difference_correction/cli/dsc_estimate_dz_rescaling.py
-python station_height_difference_correction/cli/dsc_apply_dz_rescaling.py
+python station_height_difference_correction/cli/station_height_difference_correction_cli.py
+python station_height_difference_correction/cli/apply_cli.py
 ```
 
 ### 5.1 估计：调用 `process`
 
 ```python
 from pathlib import Path
-from station_height_difference_correction.cli.dsc_estimate_dz_rescaling import process
+from station_height_difference_correction.cli.station_height_difference_correction_cli import process
 
 data_root = Path("station_height_difference_correction/test_data/estimate-dz-rescaling")
 result = process(
@@ -226,7 +226,7 @@ result = process(
 
 ```python
 from pathlib import Path
-from station_height_difference_correction.cli.dsc_apply_dz_rescaling import process
+from station_height_difference_correction.cli.apply_cli import process
 
 data_root = Path("station_height_difference_correction/test_data/apply-dz-rescaling")
 result = process(
@@ -273,4 +273,4 @@ pytest station_height_difference_correction/test
 - 预报/实况要素列名须由 `forecast_data_name` / `truth_data_name` 显式指定。
 - 方法输出列 dtype 按 meb 规范规范化（`dtime`/`id` 为 `int32` 等）。
 - 邻点高差列固定为 `vertical_displacement`；订正因子列固定为 `scaled_vertical_displacement`。
-- 插件基类：`utils/base_plugin.py`；站点表工具：`src/utils/_sta.py`
+- 插件基类：`utils/base_plugin.py`；站点表工具：`src/station_height_difference_correction_util_plugin.py`

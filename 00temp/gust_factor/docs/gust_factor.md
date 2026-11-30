@@ -104,14 +104,14 @@ $$
 
 | 参数 | ini 键 | CLI | 默认 | 含义 |
 |------|--------|-----|------|------|
-| `mode` | `mode` | `--mode` | `all` | `calc` / `correct` / `all` |
-| 站点目录 | `station_csv_dir` | `--station-dir` | `resource/test_data` | 训练 CSV 目录 |
-| `fore_hours` | `fore_hours` | `--fore-hours` | `24,48,72` | 统计时效 |
-| 系数路径 | `factor_path` | `--factor` | `resource/output/gust_factor.json` | JSON |
-| U/V | `u_path` / `v_path` | `--u` / `--v` | sample NC | 订正输入 |
-| `fore_hour` | `fore_hour` | `--fore-hour` | `24` | 订正时效 |
-| 输出 | `output_path` | `--output` | `resource/output/...nc` | 阵风 NC |
-| 出图 | `make_png` 等 | `--make-png` / `--ws` / `--png` | 见 ini | 可选对比图 |
+| `mode` | `mode` | `mode` | `all` | `calc` / `correct` / `all` |
+| 站点目录 | `station_csv_dir` | `station_csv_dir` | `resource/test_data` | 训练 CSV 目录 |
+| `fore_hours` | `fore_hours` | `fore_hours` | `24,48,72` | 统计时效 |
+| 系数路径 | `factor_path` | `factor_path` | `resource/output/gust_factor.json` | JSON |
+| U/V | `u_path` / `v_path` | `u_path` / `v_path` | sample NC | 订正输入 |
+| `fore_hour` | `fore_hour` | `fore_hour` | `24` | 订正时效 |
+| 输出 | `output_path` | `output_path` | `resource/output/...nc` | 阵风 NC |
+| 出图 | `make_png` 等 | `make_png` / `ws_path` / `png_path` | 见 ini | 可选对比图 |
 
 ### 5.2 CLI
 
@@ -119,9 +119,9 @@ $$
 cd gust_factor
 python -m cli --help
 python -m cli
-python -m cli --mode=calc --station-dir=resource/test_data
-python -m cli --mode=correct --fore-hour=24
-python -m cli --mode=all --fore-hours=24,48,72 --make-png=true
+python -m cli mode=calc station_csv_dir=resource/test_data
+python -m cli mode=correct fore_hour=24
+python -m cli mode=all fore_hours=24,48,72 make_png=true
 ```
 
 ### 5.3 模块调用

@@ -123,7 +123,7 @@ class FrictionVelocity(BasePlugin):
         return ustar
 
 
-from orographic_wind_downscaling.src.util_plugin import RoughnessCorrectionUtilities
+from orographic_wind_downscaling.src.orographic_wind_downscaling_util_plugin import RoughnessCorrectionUtilities
 
 
 class RoughnessCorrection(PostProcessingPlugin):
