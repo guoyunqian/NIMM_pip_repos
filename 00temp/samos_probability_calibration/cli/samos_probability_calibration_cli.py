@@ -127,7 +127,7 @@ def _apply_slice(hf):
 
 
 def _percentile_forecast(fc) -> xr.DataArray:
-    from emos_grid import normalize_grid_input
+    from emos_probability_calibration.src.emos_grid import normalize_grid_input
 
     if isinstance(fc, pd.DataFrame):
         fc = normalize_grid_input(fc)
@@ -188,6 +188,14 @@ def _float_list(text) -> List[float]:
     return [float(item) for item in str(text).split(",") if item.strip()]
 
 
+# 带包名导入需要 00temp 在 sys.path 上
+import sys as _sys
+from pathlib import Path as _Path
+
+_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+if _PKG_PARENT not in _sys.path:
+    _sys.path.append(_PKG_PARENT)
+
 @merge_params(
     casters={
         "static_paths": "list_keep",
@@ -244,9 +252,9 @@ def process(
     dict
         ``coefficients`` / ``ensemble`` / ``probability`` / ``percentiles``。
     """
-    from emos_calibration import create_prob_template
-    from gam_calibration import train_gams
-    from samos_calibration import apply_samos, train_samos
+    from emos_probability_calibration.src.emos_calibration import create_prob_template
+    from samos_probability_calibration.src.gam_calibration import train_gams
+    from samos_probability_calibration.src.samos_calibration import apply_samos, train_samos
 
     hf = _read_field(historic_forecast_path)
     truth = _read_field(truth_path)

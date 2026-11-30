@@ -340,10 +340,10 @@ pytest test/test_identifier.py -v
 ### 10.1 Plugin API（纯内存计算，src 层）
 
 ```python
-from src.identifier  import DIA_WeatherPhenomIdentifier
-from src.selector    import DIA_WeatherPhenomSelector
-from src.logic_judger import DIA_WeatherPhenomLogicJudger
-from src.encoder     import DIA_WeatherPhenomEncoder
+from weather_phenom_grid_12h.src.identifier  import DIA_WeatherPhenomIdentifier
+from weather_phenom_grid_12h.src.selector    import DIA_WeatherPhenomSelector
+from weather_phenom_grid_12h.src.logic_judger import DIA_WeatherPhenomLogicJudger
+from weather_phenom_grid_12h.src.encoder     import DIA_WeatherPhenomEncoder
 
 # 初始化 Plugin（单例使用，构造一次即可）
 identifier = DIA_WeatherPhenomIdentifier()
@@ -363,7 +363,7 @@ result                       = encoder.process(idx_fa, idx_fb, logic)
 
 ```python
 from cli.data_loader import load_segment
-from src.processor import run_segment
+from weather_phenom_grid_12h.src.processor import run_segment
 
 # Step 1: cli 层加载单个12h时段数据（唯一文件I/O入口）
 data_dict, shape, lat_arr, lon_arr = load_segment("2026030100", seg_idx=1)

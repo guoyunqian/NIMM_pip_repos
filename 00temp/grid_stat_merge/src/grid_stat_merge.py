@@ -420,7 +420,7 @@ class GridStatMergePlugin(BasePlugin):
         ----
         订正后的 meteva 格点场
         """
-        import grid_stat_merge_util_plugin
+        import grid_stat_merge.src.grid_stat_merge_util_plugin as grid_stat_merge_util_plugin
 
         # 站点偏差按高斯权重订正格点
         return grid_stat_merge_util_plugin.do_gs_merge(

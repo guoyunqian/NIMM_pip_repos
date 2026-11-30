@@ -9,8 +9,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from utils.grid import GridConfig
-from utils.threshold_time import renew_day_730
+from ots_fzmos_rain.src.utils.grid import GridConfig
+from ots_fzmos_rain.src.utils.threshold_time import renew_day_730
 
 
 # 20 个时效：012, 024, …, 240。

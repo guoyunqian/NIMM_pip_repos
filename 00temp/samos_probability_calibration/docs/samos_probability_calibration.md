@@ -138,9 +138,9 @@
 最小调用示例：
 
 ```python
-from emos_calibration import create_prob_template
-from gam_calibration import train_gams
-from samos_calibration import train_samos, apply_samos
+from emos_probability_calibration.src.emos_calibration import create_prob_template
+from samos_probability_calibration.src.gam_calibration import train_gams
+from samos_probability_calibration.src.samos_calibration import train_samos, apply_samos
 
 features = ["lat", "lon", "altitude"]
 model_spec = [["linear", [i], {}] for i in range(len(features))]

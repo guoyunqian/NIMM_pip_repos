@@ -131,7 +131,7 @@
 最小调用示例：
 
 ```python
-from src.emos_calibration import train_emos, apply_emos, create_prob_template
+from emos_probability_calibration.src.emos_calibration import train_emos, apply_emos, create_prob_template
 
 coeffs = train_emos(hf, truth, additional_fields=static_fields, distribution="norm", predictor="mean", point_by_point=True)
 ensemble = apply_emos(forecast=apply_fc, coefficients=coeffs, additional_fields=static_fields)

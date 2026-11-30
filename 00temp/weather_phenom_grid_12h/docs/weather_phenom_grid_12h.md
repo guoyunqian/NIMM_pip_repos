@@ -304,7 +304,7 @@ python -m cli init_times=2026030100 stats_only=true
 ### 5.2 Python 主程序（`src.main.process`）
 
 ```python
-from src.main import process
+from weather_phenom_grid_12h.src.main import process
 
 process(
     "2026030100",
@@ -318,8 +318,8 @@ process(
 ### 5.3 单时段：加载 + 计算
 
 ```python
-from src.utils.data_loader import load_segment
-from src.processor import run_segment
+from weather_phenom_grid_12h.src.utils.data_loader import load_segment
+from weather_phenom_grid_12h.src.processor import run_segment
 
 data_dict, shape, lat_arr, lon_arr = load_segment("2026030100", seg_idx=1)
 result = run_segment(
@@ -333,10 +333,10 @@ result = run_segment(
 ### 5.4 Plugin API（纯内存，便于嵌入与单测）
 
 ```python
-from src.identifier import DIA_WeatherPhenomIdentifier
-from src.selector import DIA_WeatherPhenomSelector
-from src.logic_judger import DIA_WeatherPhenomLogicJudger
-from src.encoder import DIA_WeatherPhenomEncoder, decode
+from weather_phenom_grid_12h.src.identifier import DIA_WeatherPhenomIdentifier
+from weather_phenom_grid_12h.src.selector import DIA_WeatherPhenomSelector
+from weather_phenom_grid_12h.src.logic_judger import DIA_WeatherPhenomLogicJudger
+from weather_phenom_grid_12h.src.encoder import DIA_WeatherPhenomEncoder, decode
 
 identifier = DIA_WeatherPhenomIdentifier()
 selector   = DIA_WeatherPhenomSelector()

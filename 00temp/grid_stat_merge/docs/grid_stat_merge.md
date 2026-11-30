@@ -101,11 +101,11 @@ $$
 **模块调用**
 
 ```python
-from runner import process
+from grid_stat_merge.src.runner import process
 process(grid_path="a.m4", sta_path="b.m3", output_path="out.m4", R=200)
 
 # 或直接调算法核（已有 meteva 对象时）
-from grid_stat_merge import do_gs_merge, GridStatMergePlugin
+from grid_stat_merge.src.grid_stat_merge import do_gs_merge, GridStatMergePlugin
 grd_out = do_gs_merge(grd, sta_df, R=200)
 ```
 

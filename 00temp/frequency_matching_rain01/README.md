@@ -20,7 +20,7 @@ python -m cli data_key=ecmwf run_times=202604081130
 python -m cli data_key=ecmwf run_times=202604081130,202604081800 pro_count=4
 
 # 模块调用
-# from runner import process
+# from frequency_matching_rain01.src.runner import process
 # process(data_key="ecmwf", run_times=["202604081130"], pro_count=4)
 
 # 直接运行（改 src/runner.py 的 __main__ 传参）

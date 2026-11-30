@@ -1,5 +1,13 @@
 # -*- coding: utf-8 -*-
 """读入和写出。数值插值不在这里。"""
+# 带包名导入需要 00temp 在 sys.path 上
+import sys as _sys
+from pathlib import Path as _Path
+
+_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+if _PKG_PARENT not in _sys.path:
+    _sys.path.append(_PKG_PARENT)
+
 def read_environment(case):
     """读运行目录、参数文件、模式和实况配置。"""
     if "begin_date" in case:
@@ -46,20 +54,20 @@ def read_environment(case):
         sys.path.insert(0, core_path)
     # =====================================================================================================
 
-    import core.Module_MyFunction      as MMyfun
-    import core.Module_Arguments       as MArg
-    import core.Module_Global_Variable as MGV
-    import core.Module_Station         as MSite
-    import core.Module_Obs_DataBase    as MObsDB
-    import core.Module_Model_Info      as MModel
-    import core.Module_3PreProcess     as M3PrePro
-    import core.Module_Interp_dem5     as MInterp3d
-    import core.Module_Diagnosis       as MDiag
+    import orographic_nwp_3d_downscaling.src.core.Module_MyFunction as MMyfun
+    import orographic_nwp_3d_downscaling.src.core.Module_Arguments as MArg
+    import orographic_nwp_3d_downscaling.src.core.Module_Global_Variable as MGV
+    import orographic_nwp_3d_downscaling.src.core.Module_Station as MSite
+    import orographic_nwp_3d_downscaling.src.core.Module_Obs_DataBase as MObsDB
+    import orographic_nwp_3d_downscaling.src.core.Module_Model_Info as MModel
+    import orographic_nwp_3d_downscaling.src.core.Module_3PreProcess as M3PrePro
+    import orographic_nwp_3d_downscaling.src.core.Module_Interp_dem5 as MInterp3d
+    import orographic_nwp_3d_downscaling.src.core.Module_Diagnosis as MDiag
     #import core.Module_Micaps_RW       as MMICPS
-    import core.mdl_obs_path           as Mmop
-    from core.forecast_config import forecast_hour_range
-    from core.grid_netcdf import export_grid_file
-    from core.resource_paths import resolve_resources
+    import orographic_nwp_3d_downscaling.src.core.mdl_obs_path as Mmop
+    from orographic_nwp_3d_downscaling.src.core.forecast_config import forecast_hour_range
+    from orographic_nwp_3d_downscaling.src.core.grid_netcdf import export_grid_file
+    from orographic_nwp_3d_downscaling.src.core.resource_paths import resolve_resources
 
 
     # =============================================================================

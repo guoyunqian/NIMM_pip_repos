@@ -2,8 +2,8 @@
 """分位频率匹配：排序参考/模式样本，按实况级插出模式阈值并分段线性订正。"""
 import math
 import numpy as np
-from utils.grid_data import GridData
-from utils.scatter_data import ScatterData
+from frequency_matching_rain03.src.utils.grid_data import GridData
+from frequency_matching_rain03.src.utils.scatter_data import ScatterData
 
 
 class FrequencyMatch:

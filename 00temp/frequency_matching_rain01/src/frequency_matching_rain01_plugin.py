@@ -25,8 +25,16 @@ _base = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_base)
 BasePlugin = _base.BasePlugin
 
+# 带包名导入需要 00temp 在 sys.path 上
+import sys as _sys
+from pathlib import Path as _Path
+
+_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+if _PKG_PARENT not in _sys.path:
+    _sys.path.append(_PKG_PARENT)
+
 try:
-    from proc.frequency_match import FrequencyMatch
+    from frequency_matching_rain01.src.proc.frequency_match import FrequencyMatch
 except ImportError:
     from frequency_matching_rain01.src.proc.frequency_match import FrequencyMatch
 

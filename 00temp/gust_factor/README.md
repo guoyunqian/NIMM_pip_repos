@@ -37,7 +37,7 @@ python -m cli mode=calc
 python -m cli mode=correct fore_hour=24
 
 # 模块
-# from gust_factor import process
+# from gust_factor.cli.gust_factor_cli import process
 # process(mode="all")
 
 # 直跑

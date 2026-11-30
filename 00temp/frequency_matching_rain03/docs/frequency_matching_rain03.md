@@ -163,8 +163,8 @@ python -m cli data_key=ecmwf run_times=202605220000,202605221200
 不依赖业务路径：构造两场降水，演示 `Ensemble.similarity_score_by_ts_and_bias` 与 `FrequencyMatch` 分位订正（对应 `src/proc/`）。完整订正需 `process(...)` 与 `path.json` 中的 Micaps 路径。
 
 ```python
-from proc.ensemble import Ensemble
-from proc.frequency_match import FrequencyMatch
+from frequency_matching_rain03.src.proc.ensemble import Ensemble
+from frequency_matching_rain03.src.proc.frequency_match import FrequencyMatch
 # 合成 GridData → similarity_score_by_ts_and_bias
 # 合成列 → get_model_level / correct_model_data
 ```

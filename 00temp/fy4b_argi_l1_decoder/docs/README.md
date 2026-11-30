@@ -42,7 +42,7 @@ python -m cli module=single input_hdf=D:/testdata/FY4/input.HDF output_dir=D:/te
 ## Batch Plugin Usage
 
 ```python
-from fy4_batch_latlon_channel_plugin import FY4BatchLatLonChannelPlugin
+from fy4b_argi_l1_decoder.src.fy4_batch_latlon_channel_plugin import FY4BatchLatLonChannelPlugin
 
 plugin = FY4BatchLatLonChannelPlugin(
     input_root="/mnt/data_229/SatelliteData/fy4b_l1",
@@ -77,7 +77,7 @@ The batch plugin scans existing HDF files and skips missing dates/times automati
 ## Single File Plugin Usage
 
 ```python
-from fy4_latlon_channel_plugin import FY4LatLonChannelPlugin
+from fy4b_argi_l1_decoder.src.fy4_latlon_channel_plugin import FY4LatLonChannelPlugin
 
 plugin = FY4LatLonChannelPlugin(
     resolution=0.04,

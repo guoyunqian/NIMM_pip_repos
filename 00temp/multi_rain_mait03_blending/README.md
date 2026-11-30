@@ -36,7 +36,7 @@ python -m cli --help
 python -m cli time_inputs=202503092000
 python -m cli time_inputs=202503092000,202503100800 pro_count=4
 
-# from mait_3h import process
+# from multi_rain_mait03_blending.src.mait_3h import process
 # process(time_inputs=["202503092000"], pro_count=4)
 
 python src/mait_3h.py

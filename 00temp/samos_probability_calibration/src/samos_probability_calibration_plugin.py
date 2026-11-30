@@ -12,7 +12,15 @@ for _path in (str(_TEMP), str(_SRC)):
         sys.path.insert(0, _path)
 
 from utils.base_plugin import BasePlugin
-from samos_calibration import apply_samos, train_samos
+# 带包名导入需要 00temp 在 sys.path 上
+import sys as _sys
+from pathlib import Path as _Path
+
+_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+if _PKG_PARENT not in _sys.path:
+    _sys.path.append(_PKG_PARENT)
+
+from samos_probability_calibration.src.samos_calibration import apply_samos, train_samos
 
 
 class SamosProbabilityCalibrationPlugin(BasePlugin):

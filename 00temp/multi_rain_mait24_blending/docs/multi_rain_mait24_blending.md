@@ -95,7 +95,7 @@ flowchart TB
 | `cli/__main__.py`（`python -m cli`） | Clize 命令行，转调 `mait_24h.process` |
 | `requirements-cli.txt` | 命令行额外依赖：**clize**（≥5） |
 
-运行期约定：`src` 为工作目录（程序内 `os.chdir` 到 `mait_24h.py` 所在目录），并需能将 `utils` 作为包导入。除使用下文 **§7.6 命令行** 外，**建议将项目根目录与 `src` 均加入 `PYTHONPATH`（或直接 `import` 前等价设置）**。
+运行期约定：`src` 为工作目录（程序内 `os.chdir` 到 `mait_24h.py` 所在目录），并需能将 `utils` 作为包导入。除使用下文 **§7.6 命令行** 外，**建议将项目根目录与其上级 `00temp` 均加入 `PYTHONPATH`（或直接 `import` 前等价设置）**。
 
 ---
 
@@ -436,7 +436,7 @@ staoutputPath=/path/.../YYYYMMDD/YYYYMMDDHH.VVV
 批处理脚本见 `test/test_mait_24h.py`。按第 2 章场景复核时：先确认 `para_24.ini` 模式/实况、`para_24_background.ini` 背景格点、站点表与 `mask010.nc` 可读；跑完后核对 `staoutputPath` 下 **站点 Micaps3** 与 **格点 Micaps4/NC**，以及 `beta_path` 分区评分文件。
 
 ```python
-import mait_24h
+import multi_rain_mait24_blending.src.mait_24h as mait_24h
 
 mait_24h.process(
     time_inputs=["2026052400", "2026052412"],
@@ -458,7 +458,7 @@ python -m cli time_inputs=2026052400,2026052412 \
   clip_coords=70,140,0,60,0.1,0.1 pro_count=4
 ```
 
-起报、时效、`split_lat`/`split_lon`、beta 记忆与背景场含义见第 2、4、6 节。若不用 CLI，需将项目根与 `src` 加入 `PYTHONPATH`。
+起报、时效、`split_lat`/`split_lon`、beta 记忆与背景场含义见第 2、4、6 节。若不用 CLI，需将项目根与其上级 `00temp` 加入 `PYTHONPATH`。
 
 ### 7.6 命令行调用（Clize：`cli`）
 

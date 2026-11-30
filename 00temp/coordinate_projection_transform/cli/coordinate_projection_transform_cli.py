@@ -102,13 +102,21 @@ def _save_cube(result, output):
     return result
 
 
+# 带包名导入需要 00temp 在 sys.path 上
+import sys as _sys
+from pathlib import Path as _Path
+
+_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+if _PKG_PARENT not in _sys.path:
+    _sys.path.append(_PKG_PARENT)
+
 def _process_lonlat_to_equal(cfg):
     import iris
 
     if cfg["backend"] == "iris":
-        from cube_lonlat_to_equal import CubeLonlatToEqual as Plugin
+        from coordinate_projection_transform.src.cube_lonlat_to_equal import CubeLonlatToEqual as Plugin
     else:
-        from cube_lonlat_to_equal_cartopy import CubeLonlatToEqualCartopy as Plugin
+        from coordinate_projection_transform.src.cube_lonlat_to_equal_cartopy import CubeLonlatToEqualCartopy as Plugin
 
     cube_in = iris.load_cube(cfg["source_cube"])
     result = Plugin(
@@ -125,9 +133,9 @@ def _process_equal_to_lonlat(cfg):
     import iris
 
     if cfg["backend"] == "iris":
-        from cube_equal_to_lonlat import CubeEqualToLonlat as Plugin
+        from coordinate_projection_transform.src.cube_equal_to_lonlat import CubeEqualToLonlat as Plugin
     else:
-        from cube_equal_to_lonlat_cartopy import CubeEqualToLonlatCartopy as Plugin
+        from coordinate_projection_transform.src.cube_equal_to_lonlat_cartopy import CubeEqualToLonlatCartopy as Plugin
 
     cube_in = iris.load_cube(cfg["source_cube"])
     result = Plugin(

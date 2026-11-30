@@ -36,7 +36,7 @@ python -m cli
 python -m cli grid_path=a.m4 sta_path=b.m3 output_path=out.m4 R=200
 
 # 模块
-# from runner import process
+# from grid_stat_merge.src.runner import process
 # process(grid_path=..., sta_path=..., output_path=...)
 
 # 直跑

@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.para_ini import _load_fast_refine_sections
+from orographic_nwp_3d_downscaling.src.para_ini import _load_fast_refine_sections
 
 
 class _Args:

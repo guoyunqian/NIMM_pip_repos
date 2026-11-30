@@ -5,8 +5,16 @@ import datetime
 import meteva_base as meb
 # from nimm import PostProcessingPlugin
 from utils.base_plugin import PostProcessingPlugin
-from utils.util_context import RunContext
-from utils.util_new import copy_data, MetevaFrequencyMatch, data0_str, get_ts, StationDataArray, \
+# 带包名导入需要 00temp 在 sys.path 上
+import sys as _sys
+from pathlib import Path as _Path
+
+_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+if _PKG_PARENT not in _sys.path:
+    _sys.path.append(_PKG_PARENT)
+
+from multi_rain_mait24_blending.src.utils.util_context import RunContext
+from multi_rain_mait24_blending.src.utils.util_new import copy_data, MetevaFrequencyMatch, data0_str, get_ts, StationDataArray, \
     MetevaSpatialAnalisis, bilinear_interpolation_from_grid_data
 
 

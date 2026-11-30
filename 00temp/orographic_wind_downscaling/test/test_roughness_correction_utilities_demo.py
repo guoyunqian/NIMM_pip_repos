@@ -1,6 +1,6 @@
 import numpy as np
 
-from orographic_wind_downscaling.src.wind_downscaling import RoughnessCorrectionUtilities
+from orographic_wind_downscaling.src.orographic_wind_downscaling_util_plugin import RoughnessCorrectionUtilities
 
 
 def test_roughness_correction_utilities_demo_smoke():
@@ -31,9 +31,10 @@ def test_roughness_correction_utilities_demo_smoke():
         modres=4000.0,
     )
 
-    result = rc_utils.do_rc_hc_all(height_1d, wind_speed)
+    result, hc_add = rc_utils.do_rc_hc_all(height_1d, wind_speed)
 
     assert result.shape == wind_speed.shape
+    assert hc_add.shape == wind_speed.shape
     assert np.isfinite(result).all()
     assert (result >= 0.0).all()
 

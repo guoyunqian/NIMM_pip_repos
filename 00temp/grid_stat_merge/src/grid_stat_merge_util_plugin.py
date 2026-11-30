@@ -4,7 +4,7 @@ from __future__ import annotations
 
 
 def __getattr__(name: str):
-    from grid_stat_merge import diffuse_values, do_gs_merge, gaussian_2d, interp_sg_diffuse
+    from grid_stat_merge.src.grid_stat_merge import diffuse_values, do_gs_merge, gaussian_2d, interp_sg_diffuse
 
     mapping = {
         "diffuse_values": diffuse_values,

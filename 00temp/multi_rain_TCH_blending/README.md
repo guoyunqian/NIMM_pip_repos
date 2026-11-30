@@ -37,7 +37,7 @@ process()
 或：
 
 ```python
-from pre_fcst_tch_realtime import process
+from multi_rain_TCH_blending.cli.multi_rain_TCH_blending_cli import process
 process()
 ```
 
