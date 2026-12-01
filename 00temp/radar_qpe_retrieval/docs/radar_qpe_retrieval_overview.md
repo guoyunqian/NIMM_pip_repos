@@ -9,7 +9,7 @@
 
 ## 算法实现原理
 
-该算法从 Py-ART 的定量降水估算逻辑迁移而来，面向雷达网格数据执行 QPE 降水率反演。算法以 `meteva_base.grid_data` 风格的 `xarray.DataArray` 为输入输出，支持反射率、KDP、比衰减和水凝物分类等多种雷达变量，输出降水率网格，通常单位为 `mm/h`。
+该算法从 Py-ART 的定量降水估算逻辑迁移而来，面向雷达网格数据执行 QPE 降水率反演；同包提供基数据解析、极坐标质控和六维经纬网格化（不依赖 cinrad / Py-ART），前处理输出直接作为 QPE 的输入。算法以 `meteva_base.grid_data` 风格的 `xarray.DataArray` 为输入输出，支持反射率、KDP、比衰减和水凝物分类等多种雷达变量，输出降水率网格，通常单位为 `mm/h`。
 
 ## 主要方法
 
@@ -26,20 +26,31 @@
 
 | 类型 | 路径 | 说明 |
 | --- | --- | --- |
-| 核心源码 | `src/qpe.py` | QPE 插件与算法函数 |
+| 核心源码 | `src/qpe.py` | QPE 插件与算法函数（**meteva `grid_data` 网格**） |
 | 内部工具 | `src/utils/_freq.py`、`src/utils/_grid.py` | 频率系数与网格重组装 |
-| 模块工具 | `utils/grid_gate_filter.py` | 门控过滤 |
-| 插件基类 | `utils/base_plugin.py` | PostProcessingPlugin |
-| CLI | `cli/radar_qpe_retrieval_cli.py` | QPE 统一入口 |
-| CLI 辅助 | `cli/cinrad_meb.py`、`cli/cinrad_pyart_prep.py` | CINRAD 读数与预处理 |
-| 测试 | `test/` | 单元测试、插件、CLI、门控过滤 |
-| 文档 | `docs/radar_qpe_retrieval.md` | 原始算法说明 |
+| 插件基类 | `utils/base_plugin.py` | BasePlugin / PostProcessingPlugin |
+| CLI（主） | `cli/radar_qpe_retrieval_cli.py` | QPE 统一入口（网格进、网格出） |
+| CLI（次） | `cli/radar_qpe_retrieval_qc_cli.py`、`cli/radar_qpe_retrieval_grid_cli.py` | `cli=qc` 质控、`cli=grid` 无质控网格化 |
+| 插件 | `src/radar_qc.py`、`src/radar_grid.py` | `PolarRadarQCPlugin`、`RadarGridPlugin` |
+| 解析与网格工具 | `src/utils/standard_data.py`、`polar_grid.py`、`grid_2d.py` | 基数据解析、极坐标转经纬网格 |
+| 网格落盘 | `utils/grid_io.py` | `save_meteva_grid_to_netcdf` |
+| 测试 | `test/` | 单元测试、插件、CLI |
+| 文档 | `docs/radar_qpe_retrieval.md`、`docs/基数据质控与网格化.md` | QPE 原始算法说明；质控与网格化说明 |
 | notebook | `nbs/radar_qpe_retrieval.ipynb` | 示例 |
-| 资源 | `resource/` | 仅说明；样例在独立 testdata / 原目录 |
+| 资源 | `resource/` | `conf.ini`；`sample/` 为 ShowDoc 示例用数据目录（Z9010 基数据、DEM、CMPAS 实况，示例输出也写在此），数据不入库，见 `resource/README.md` |
 
 ## 插件入口
 
-统一插件类 `QPEPlugin`（`src/qpe.py`），通过 `method` 参数选择 `z`、`zpoly`、`kdp`、`a`、`zkdp`、`za`、`hydro`、`ztor` 等方法。
+| 插件 | 模块 | 输入 | 输出 |
+| --- | --- | --- | --- |
+| `QPEPlugin` | `src/qpe.py` | meteva 风格网格（REF/KDP 等） | 降水率网格 |
+| `PolarRadarQCPlugin` | `src/radar_qc.py` | 基数据文件路径（可选 DEM） | 质控后 refl / kdp / att 六维网格 |
+| `RadarGridPlugin` | `src/radar_grid.py` | 基数据文件路径 | 无质控六维经纬网格 |
+
+质控与网格化的说明见 `docs/基数据质控与网格化.md`。命令行：`python -m radar_qpe_retrieval`（QPE）、`cli=qc`（质控）、`cli=grid`（网格化）。
+
+
+`QPEPlugin` 通过 `method` 选择 `z`、`zpoly`、`kdp`、`a`、`zkdp`、`za`、`hydro`、`ztor` 等方法。
 
 ## 当前整理状态
 
@@ -56,18 +67,18 @@
 
 - 补充至 NIMM/01obs_adustment/ 时需将导入路径调整为仓库正式包路径。
 - test_data 体量较大，正式入库前建议筛选必要小样例。
-- resource/ 当前为空，正式补充时确认是否保留。
+- resource/sample/ 的示例数据（约 200 MB）未入库，放在 `NIMM_pip_testdata`；正式补充时确认是否保留。
 
 ## 算法调用示例
 
-在本包目录：
+在 `00temp` 目录：
 
 ```text
-python -m cli method=z refl_path=refl.nc output_path=rain.nc
+python -m radar_qpe_retrieval method=z refl_path=refl.nc output_path=rain.nc
 ```
 
 ```python
-from cli.radar_qpe_retrieval_cli import process
+from radar_qpe_retrieval.cli.radar_qpe_retrieval_cli import process
 
 process(method="z", refl_path="refl.nc", output_path="rain.nc")
 ```

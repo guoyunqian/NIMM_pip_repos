@@ -8,7 +8,7 @@
 | 中文名称 | 雷达降水定量反演QPE |
 | 原始路径 | `D:\workspace\pyart_nimm\qpe`（原包名 `qpe`） |
 | 路径说明 | 原目录曾含回波分类，已拆分为独立模块 `radar_echo_classification` |
-| 整理日期 | 2026-06-29（初整）；2026-07-13（NIMM 标准化）；2026-07-17（文档路径再同步）；2026-10-13（增量同步） |
+| 整理日期 | 2026-06-29（初整）；2026-07-13（NIMM 标准化）；2026-07-17（文档路径再同步）；2026-10-13（增量同步）；2026-11-30（并入基数据解析、质控与网格化） |
 | 算法贡献人 | 郭云谦、王亭波 |
 | 算法分类 | `01obs_adustment` |
 | 当前状态 | 已整理至中间目录；导入已统一为模块名；待正式入库 |
@@ -20,19 +20,29 @@
 核心能力包括：
 
 - `QPEPlugin` 与多类 `EstimateRainRate*` / `est_rain_rate_*` 入口。
-- CLI `cli/qpe.py` 统一调度；`cinrad_*` 辅助读数与预处理。
-- `utils/grid_gate_filter.py`：面向 meb 网格的门控过滤。
+- CLI `cli/radar_qpe_retrieval_cli.py` 为主入口（QPE）；`cli=qc`、`cli=grid` 为次入口（质控、无质控网格化）。
+- `PolarRadarQCPlugin`、`RadarGridPlugin`：基数据 → 极坐标质控 / 六维经纬网格，自带基数据解析，不依赖 cinrad / Py-ART。
 
 ## 目录对应关系
 
 | 中间目录 | 内容说明 |
 | --- | --- |
 | `00temp/radar_qpe_retrieval/src/qpe.py` | QPE 核心算法与插件 |
-| `00temp/radar_qpe_retrieval/src/utils/` | 频率关系与网格重组装 |
-| `00temp/radar_qpe_retrieval/cli/` | QPE CLI 与 CINRAD 辅助 |
-| `00temp/radar_qpe_retrieval/utils/` | 门控过滤与本地插件基类 |
+| `00temp/radar_qpe_retrieval/src/radar_qc.py`、`src/radar_grid.py` | 质控插件、无质控网格化插件 |
+| `00temp/radar_qpe_retrieval/src/utils/` | 频率关系、网格重组装、基数据解析与极坐标网格化 |
+| `00temp/radar_qpe_retrieval/cli/` | QPE 主 CLI 与 `cli=qc`、`cli=grid` 次 CLI |
+| `00temp/radar_qpe_retrieval/utils/` | 本地插件基类与网格落盘 `grid_io.py` |
 | `00temp/radar_qpe_retrieval/test/`、`docs/`、`nbs/` | 测试、文档与 notebook |
-| `00temp/radar_qpe_retrieval/resource/` | 仅说明；样例未同步 |
+| `00temp/radar_qpe_retrieval/resource/` | `conf.ini` 与说明；`sample/` 数据不入库 |
+
+## 2026-11-30 更新
+
+- 自本地工作目录（`D:\workspace\test\00temp\radar_qpe_retrieval`）同步：基数据解析、极坐标质控、经纬网格化并入本包，原独立 `radar` 包已删除。
+- 新增：`src/radar_qc.py`、`src/radar_grid.py`、`src/utils/{standard_data,polar_grid,grid_2d}.py`、`utils/grid_io.py`、`cli/radar_qpe_retrieval_qc_cli.py`（`cli=qc`）、`cli/radar_qpe_retrieval_grid_cli.py`（`cli=grid`）、`docs/基数据质控与网格化.md`，以及对应测试。
+- 修改：`cli/__init__.py`、`cli/radar_qpe_retrieval_cli.py`、`src/__init__.py`、`src/qpe.py`、`resource/conf.ini`（新增 `[qc]`、`[grid]`）、`resource/README.md`、`utils/__init__.py`、`docs/radar_qpe_retrieval.md`、`docs/radar_qpe_retrieval_overview.md`、`nbs/radar_qpe_retrieval.ipynb`（沿用本地版本）。
+- 删除：`cli/cinrad_meb.py`、`cli/cinrad_pyart_prep.py`、`utils/grid_gate_filter.py`、`test/test_grid_gate_filter.py`（无引用，且不再依赖 cinrad / Py-ART）。
+- 算法仓库中此前的变更（文档/notebook 改名为 `radar_qpe_retrieval*`、`radar_qpe_retrieval_plugin.py`、`cli` 导入路径）已保留。
+- 样例数据（Z9010 基数据、DEM、CMPAS 实况，约 200 MB）未同步，仍放 `NIMM_pip_testdata`；测试数据统一放 `test_data/qpe/`（不入库，需含 Z9010 基数据与 `HGT_M_1KM_CHINA.nc`），缺数据时相关测试自动跳过；`test_qpe_cli.py` 的 Z9010 体扫输入（`cli_input/Z9010_*_volume.nc`）已换成当前质控生成的数据，缺失时由 `test/conftest.py` 从基数据生成。
 
 ## 2026-10-13 更新
 
@@ -64,4 +74,5 @@
 1. 补充至正式 `NIMM/01obs_adustment/` 时需调整为仓库正式包路径。
 2. `PostProcessingPlugin` / 基类正式入库时评估是否改为仓库统一基类。
 3. 测试样例在原目录 / `NIMM_pip_testdata`（体量较大），中间目录未同步；正式入库前筛选必要样例。
-4. `resource/` 仅有说明文件，无雷达样例。
+4. `resource/` 仅有 `conf.ini` 与说明文件，无雷达样例；`resource/sample/` 的数据来源见 `NIMM_pip_testdata`。
+5. `nbs/radar_qpe_retrieval.ipynb`（约 6 MB，含执行输出）的 Z9010 小节已改用本包 `cli=qc` 做预处理，并在本地完整执行通过；仍依赖 `pyart`（原方法对比必需）和 `cinrad`（仅绘图色标与字体），数据取自 `test_data/qpe` 与 `resource/sample`。
