@@ -294,7 +294,6 @@ flowchart LR
 ```python
 QPEPlugin(
     method,
-    model_id_attr=None,
     z_alpha=0.0376,
     z_beta=0.6112,
     kdp_alpha=None,
@@ -316,7 +315,6 @@ QPEPlugin(
 |参数|类型|说明|
 |---|---|---|
 |`method`|`str`|算法名称。支持 `z`、`zpoly`、`kdp`、`a`、`zkdp`、`za`、`hydro`、`ztor`。|
-|`model_id_attr`|`str` 或 `None`|预留的模式标识属性名，当前 QPE 计算中不直接使用。|
 |`z_alpha`, `z_beta`|`float`|Z-R 关系系数，用于 `z`、`zkdp`、`za` 和 `hydro` 中的液态降水部分。默认值为 `0.0376` 和 `0.6112`。|
 |`kdp_alpha`, `kdp_beta`|`float` 或 `None`|KDP-R 关系系数，用于 `kdp` 和 `zkdp`。|
 |`a_alpha`, `a_beta`|`float` 或 `None`|A-R 关系系数，用于 `a`、`za` 和 `hydro`。|
@@ -454,13 +452,13 @@ rain_rate_kdp = est_rain_rate_kdp(kdp)
 
 ## 7. CLI 应用
 
-CLI 入口位于 `radar_qpe_retrieval/cli/radar_qpe_retrieval_cli.py`，统一函数为 `process()`。
+CLI 入口位于 `radar_qpe_retrieval/cli/radar_qpe_retrieval_cli.py`，当前仅保留统一函数 `process()`。
 `process()` 内部会构造 `QPEPlugin(method=...)` 并完成参数转发、结果写盘。
 
-也可在包目录下以 `key=value` 形式运行命令行：
+也可直接运行示例脚本（需先修改脚本底部路径与参数）：
 
 ```powershell
-python -m radar_qpe_retrieval method=z refl_path=<NetCDF路径> output_path=<输出路径>
+python radar_qpe_retrieval/cli/radar_qpe_retrieval_cli.py
 ```
 
 查看可用脚本列表：
