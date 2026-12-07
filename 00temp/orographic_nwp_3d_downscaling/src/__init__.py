@@ -1,11 +1,11 @@
-"""Public plugin exports for orographic_nwp_3d_downscaling."""
+"""Public plugin exports for nimm_g_interp."""
 
-__all__ = ["BestEtaPlugin", "MaxMinPlugin", "SpatialInterpPlugin", "TimeInterpPlugin"]
+__all__ = ["FastRefineInterpPlugin"]
 
 
 def __getattr__(name):
-    if name in __all__:
-        from . import fast_refine_interp_plugin
+    if name == "FastRefineInterpPlugin":
+        from .fast_refine_interp_plugin import FastRefineInterpPlugin
 
-        return getattr(fast_refine_interp_plugin, name)
+        return FastRefineInterpPlugin
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

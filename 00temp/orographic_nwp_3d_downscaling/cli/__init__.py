@@ -1,2 +1,2 @@
-"""Command line entry points for orographic_nwp_3d_downscaling."""
+"""Command line entry points for nimm_g_interp."""
 

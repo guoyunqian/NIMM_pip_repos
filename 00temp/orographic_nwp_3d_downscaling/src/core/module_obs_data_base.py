@@ -15,7 +15,7 @@ try:
 except ImportError:
   pass
   #print(__name__+':run in windows or no install pygrib')
-import orographic_nwp_3d_downscaling.src.core.Module_MyFunction as MMyfun
+import module_my_function as MMyfun
 import collections
 from configparser import ConfigParser
 
@@ -291,7 +291,7 @@ class Class_Obs_DataBase(object):
       idiff_hour = iend_fhour-ibegin_fhour
       if(idiff_hour!=24):
         print("forecast hour error:",ibegin_fhour,iend_fhour)
-        print("Module_Obs_DataBase:dObs_date_file")
+        print("module_obs_data_base:dObs_date_file")
         sys.exit()
       #预报未来几天的预报, 业务运行的话 需要推迟12h
       ifrst_day,rema = divmod(iend_fhour,24)     
@@ -305,7 +305,7 @@ class Class_Obs_DataBase(object):
             ifrst_day=ifrst_day+1
         else:
           print("forecast hour error:",iend_fhour)
-          print("Module_Obs_DataBase:dObs_date_file")
+          print("module_obs_data_base:dObs_date_file")
           sys.exit()
       else:
         itype=1

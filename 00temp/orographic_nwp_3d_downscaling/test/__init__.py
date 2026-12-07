@@ -1,2 +1,2 @@
-"""Tests for orographic_nwp_3d_downscaling."""
+"""Tests for nimm_g_interp."""
 

@@ -1,0 +1,6 @@
+{
+  "description": "Synthetic output-grid fixture for format tests only, not real model observations.",
+  "lon_lat": [70.0, 70.1, 0.0, 0.05, 0.05, 0.05],
+  "2t": [[1.2, 2.3, 3.4], [4.5, 5.6, -32766.0]],
+  "fill_value": -32766.0
+}

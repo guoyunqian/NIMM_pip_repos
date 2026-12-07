@@ -17,51 +17,61 @@ if MODULE_DIR not in sys.path:
     sys.path.insert(0, MODULE_DIR)
 if core_path not in sys.path:
     sys.path.insert(0, core_path)
-# 带包名导入需要 00temp 在 sys.path 上
-import sys as _sys
-from pathlib import Path as _Path
-
-_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
-if _PKG_PARENT not in _sys.path:
-    _sys.path.append(_PKG_PARENT)
-
-try:
-    from .para_ini import _load_fast_refine_sections
-except ImportError:
-    from orographic_nwp_3d_downscaling.src.para_ini import _load_fast_refine_sections
 # =====================================================================================================
 
-import orographic_nwp_3d_downscaling.src.core.Module_MyFunction as MMyfun
-import orographic_nwp_3d_downscaling.src.core.Module_Arguments as MArg
-import orographic_nwp_3d_downscaling.src.core.Module_Global_Variable as MGV
-import orographic_nwp_3d_downscaling.src.core.Module_Station as MSite
-import orographic_nwp_3d_downscaling.src.core.Module_Obs_DataBase as MObsDB
-import orographic_nwp_3d_downscaling.src.core.Module_Model_Info as MModel
-import orographic_nwp_3d_downscaling.src.core.Module_3PreProcess as M3PrePro
-import orographic_nwp_3d_downscaling.src.core.Module_Interp_dem5 as MInterp3d
-import orographic_nwp_3d_downscaling.src.core.Module_Diagnosis as MDiag
+import core.module_my_function      as MMyfun
+import core.module_arguments       as MArg
+import core.module_global_variable as MGV
+import core.module_station         as MSite
+import core.module_obs_data_base    as MObsDB
+import core.module_model_info      as MModel
+import core.module_3_preprocess     as M3PrePro
+import core.module_interp_dem5     as MInterp3d
+import core.module_diagnosis       as MDiag
 #import core.Module_Micaps_RW       as MMICPS
-import orographic_nwp_3d_downscaling.src.core.mdl_obs_path as Mmop
+import core.mdl_obs_path           as Mmop
+from core.forecast_config import forecast_hour_range
+from core.grid_netcdf import export_grid_file
+from core.resource_paths import resolve_resources
 
 
 # =============================================================================
 # 新增：纯函数入口（无任何parser，完全通过参数调用）
 # =============================================================================
-try:
-    from .orographic_nwp_3d_downscaling_util_plugin import _append_optional_pylib, _infer_root_path, _split_model_region
-except ImportError:
-    from orographic_nwp_3d_downscaling.src.orographic_nwp_3d_downscaling_util_plugin import _append_optional_pylib, _infer_root_path, _split_model_region
+def _infer_root_path(work_dir):
+    """????????????? Parameter ???????"""
+    cur = os.path.abspath(work_dir)
+    for _ in range(10):
+        if any(os.path.isdir(os.path.join(cur, name)) for name in ("Parameter", "config", "resource/config")):
+            return cur
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            break
+        cur = parent
+    return os.path.abspath(os.path.dirname(work_dir))
+
+
+def _split_model_region(model_region):
+    parts = model_region.split("_", 1)
+    if len(parts) != 2 or not all(parts):
+        raise ValueError(f"model_region must look like EC_12P5KM, got {model_region!r}")
+    return parts[0], parts[1]
+
+
+def _append_optional_pylib(root_path):
+    pylib_path = os.path.join(root_path, "legacy_pylib")
+    if not os.path.isdir(pylib_path):
+        pylib_path = os.path.join(root_path, "lib", "pylib")
+    if os.path.isdir(pylib_path) and pylib_path not in sys.path:
+        sys.path.append(pylib_path)
 
 
 def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
                     resolution="1km", para_file="Fast_refine_interp_1km.ini",
                     work_dir=None, model_region=None, root_path=None,
-                    s3_method=None, site_name="Station1", overrides=None):
+                    s3_method=None, site_name="Station1"):
     """
     纯Python调用入口（供 runner 使用）
-
-    ``overrides`` 的键是 ``节.键``（如 ``InstantInfo.validate``、``MaxMinInfo.update``、
-    ``threshold.2t``）。值为 ``None`` 的项忽略。不传且 ini 齐全时行为与原来一致。
     """
     class SimpleArgs:
         pass
@@ -78,6 +88,8 @@ def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
     # 当前路径
     scurrent_path = os.path.abspath(work_dir or os.getcwd())
     sRoot_Path = os.path.abspath(root_path or _infer_root_path(scurrent_path))
+    resource_root, parameter_dir, terrain_root = resolve_resources(sRoot_Path)
+    sRoot_Path = str(resource_root)
     _append_optional_pylib(sRoot_Path)
     
     #cpu核数
@@ -107,6 +119,7 @@ def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
     #实例化
     cls_myfun = MMyfun.Class_MyFunction(iDebug=0)
     cls_gv    = MGV.Class_Global_Variable(iDebug=0)
+    cls_gv.Sys_Para_dir = parameter_dir
     cls_site  = MSite.Class_Station_Info(iDebug=0)
     cls_obsdb = MObsDB.Class_Obs_DataBase(iDebug=0)
     cls_model = MModel.ModelInfo()
@@ -120,7 +133,7 @@ def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
     dyglobalInfo = cls_gv.dGlobal_Info(sRoot_Path)
 
     #实况信息
-    cls_obsdb.dRObs_Info_ini(sRoot_Path)
+    cls_obsdb.dRObs_Info_ini(sRoot_Path, smid_folder=parameter_dir)
 
     #模式信息
     sIn_mdl_Para_abs_path = os.path.join(sRoot_Path, cls_gv.Sys_Para_dir, sModel_name, "_".join([sModel_Region, cls_gv.Sys_MInfo_tail]))
@@ -134,12 +147,69 @@ def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
         sfile_name = args.para_file
     spara_abs_path = os.path.join(scurrent_path,sfile_name)
     if os.path.exists(spara_abs_path):
+        dyInstantInfo={};dyMaxMinInfo={};dySiteInfo={};dyPool={};dythreshold={}
         config = configparser.ConfigParser()
         config.read(spara_abs_path)
-        dyInstantInfo, dyMaxMinInfo, dySiteInfo, dyPool, dythreshold = _load_fast_refine_sections(
-            config, args, overrides
-        )
+        netcdf_output_root = None
+        if args.resolution.lower() != "site" and config.getboolean("NetCDFOutput", "enabled", fallback=False):
+            netcdf_output_root = dyglobalInfo["Path"]["result"]
+            dyglobalInfo["Path"]["result"] = os.path.join(netcdf_output_root, ".interp_cache")
+        #瞬时
+        dyInstantInfo["dem_head"]    = config.get('InstantInfo', "dem_head")                                     
+        dyInstantInfo["dem_format"]  = config.get('InstantInfo', "dem_format")                                   
+        dyInstantInfo["recall"]      = config.getboolean('InstantInfo', "recall")                                
+        dyInstantInfo["Interp_Time"] = config.getboolean('InstantInfo', "Interp_Time")                           
+        dyInstantInfo["validate"]    = config.getboolean('InstantInfo', "validate")                              
+        swork                        = config.get('InstantInfo', "validate_area")
+        if swork.upper()!="NONE":
+            dyInstantInfo["Prov_code"] = [int(x) for x in swork.split(",")]
+        else:
+            dyInstantInfo["Prov_code"] = None
+        dyInstantInfo["del_no_eta"]  = config.getboolean('InstantInfo', "del_no_eta")                            
+        dyInstantInfo["out_China"]   = config.getboolean('InstantInfo', "out_China")                             
+        dyInstantInfo["eta_cmn_out"] = config.getboolean('InstantInfo', "eta_cmn_out")                           
+        dyInstantInfo["VR_plot"]     = config.getboolean('InstantInfo', "VR_plot")                               
+        dyInstantInfo["rlt_plot"]    = config.getboolean('InstantInfo', "rlt_plot")                              
+        dyInstantInfo["plot_format"] = config.get('InstantInfo', "plot_format").split(",")                       
+        dyInstantInfo["MICAPS_out"]  = config.getboolean('InstantInfo', "MICAPS_out")                            
+        dyInstantInfo["plot_format"] = config.get('InstantInfo', "plot_format").split(",")
+        dyInstantInfo["PQ_shortname"]= [x.strip() for x in config.get('InstantInfo', "PQ_shortname").split(",")] 
+        #=====================================
+        #最高最低值
+        dyMaxMinInfo["Interp_Maxmin"] = config.getboolean('MaxMinInfo', "Interp_Maxmin")                         
+        if config.has_option('MaxMinInfo', "update"):
+            dyMaxMinInfo["update"]      = config.getboolean('MaxMinInfo', "update")                                
+        else:
+            if args.update>=1:
+                dyMaxMinInfo["update"]    = True
+            else:
+                dyMaxMinInfo["update"]    = False
+        dyMaxMinInfo["validate"]      = config.getboolean('MaxMinInfo', "validate")                             
+        dyMaxMinInfo["forecast_time"] = [x.strip() for x in config.get('MaxMinInfo', "forecast_time").replace('\n','').split(",")]   
+        #=====================================
+        #站点文件信息
+        dySiteInfo["custom_path"]     = config.get('SiteInfo', "custom_path")
+        #=====================================
+        #并行信息
+        dyPool["FH_parallel"]         = config.getboolean('PoolInfo', "FH_parallel")                            
+        dyPool["FH_max_pcount"]       = config.getint('PoolInfo', "FH_max_pcount")                              
+        dyPool["FH_DI_timeout"]       = config.getint('PoolInfo', "FH_DI_timeout")                              
+        dyPool["FH_TI_timeout"]       = config.getint('PoolInfo', "FH_TI_timeout")                              
+        #--------------------------
+        dyPool["BT_parallel"]         = config.getboolean('PoolInfo', "BT_parallel")                            
+        dyPool["BT_max_pcount"]       = config.getint('PoolInfo', "BT_max_pcount")                              
+        dyPool["BT_timeout"]          = config.getint('PoolInfo', "BT_timeout")                                 
+        #--------------------------
+        dyPool["Para_parallel"]       = config.getboolean('PoolInfo', "Para_parallel")                          
+        dyPool["Para_max_pcount"]     = config.getint('PoolInfo', "Para_max_pcount")                            
+        dyPool["Para_timeout"]        = config.getint('PoolInfo', "Para_timeout")                               
+        #检验命中率标准误差阈值
+        ltwork=["2t","2rh","10ws","10u","10v","2t_max","2t_min","2rh_max","2rh_min","10ws_max"]
+        for sPQ in ltwork:
+            dythreshold[sPQ]            = config.getfloat('threshold', sPQ)
 
+        if netcdf_output_root is not None and (dyInstantInfo["Interp_Time"] or dyMaxMinInfo["Interp_Maxmin"]):
+            raise ValueError("NetCDFOutput currently requires Interp_Time=False and Interp_Maxmin=False")
         #打印并行参数信息
         print([skey+":"+str(dyPool[skey]) for skey in dyPool])
         dyPara_ini_info = {"InstantInfo":dyInstantInfo, "MaxMinInfo":dyMaxMinInfo, "Pool":dyPool, "threshold":dythreshold}
@@ -161,21 +231,19 @@ def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
         #2次起报
         if iNum_BFH==2:
             lthour_mdl_begin = ["08","20"]
-            iend_fhour=48
         #4次起报
         else:
             lthour_mdl_begin = ["02","08","14","20"]
-            iend_fhour=42
-        ibegin_fhour=3
     #EC
     elif sModel_Region_upper=="EC_12P5KM":
         lthour_mdl_begin = ["08","20"]
-        ibegin_fhour=6
-        iend_fhour=57 #54 #48  #为什么是36个时效,从2/14点开始起报(0h), 3点/15点是1h, 到8:00和20:00(30h)
     elif sModel_Region_upper in ["GRAPES_3KM","GRAPES_MESO","CMA_MESO"]:
         lthour_mdl_begin = [f"{ih:02d}" for ih in range(2,24,3)]
-        ibegin_fhour=5
-        iend_fhour=36  
+    else:
+        lthour_mdl_begin = cls_model.report_times
+    ibegin_fhour, iend_fhour = forecast_hour_range(
+        config, sModel_Region_upper, cls_model.ltforecast_hours
+    )
     ndyfrst_hours=np.array(cls_model.ltforecast_hours,dtype="int32") #模式预报时效
     mask=np.logical_and(ibegin_fhour<=ndyfrst_hours,ndyfrst_hours<=iend_fhour) #限定
     ndyforecast_hours=ndyfrst_hours[mask]
@@ -218,7 +286,7 @@ def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
     # 获得所需的要素信息
     Spath.get_ltsPQ_ltMPQ_shortname(cls_itp3d.ltPQSN_Intp, cls_itp3d.ltPQSN_mxmn, sModel_Region_upper)
     # 读取路径配置文件 Mdl_Obs_Path_Info.ini
-    Spath.dRead_Mdl_Obs_path_ini(sRoot_Path)
+    Spath.dRead_Mdl_Obs_path_ini(sRoot_Path, subpath=parameter_dir)
     #--------------------------------------------------------------------------
 
     #===============================================================================================================
@@ -331,7 +399,7 @@ def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
     #M4格式
     if sModel_Region_upper in ["GRAPES_3KM","GRAPES_MESO","CMA_MESO"]: #地形文件已经配套好,不用剪裁
         #地形
-        sm4_abs_path  = os.path.join(sRoot_Path,"lib","terrain",sModel_Region_upper,"Terrain_"+sReso_mdl+"."+dyInstantInfo["dem_format"])
+        sm4_abs_path  = os.path.join(terrain_root,sModel_Region_upper,"Terrain_"+sReso_mdl+"."+dyInstantInfo["dem_format"])
         if not os.path.exists(sm4_abs_path):
             print("No:"+sm4_abs_path)
             sys.exit()
@@ -341,7 +409,7 @@ def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
             ndyterrain_mdl[ndyterrain_mdl>=9000.]=9000
             ndyterrain_mdl=np.flipud(ndyterrain_mdl) #变为上-下(南-北) 左-右(西-东)=(1671,2501)=4179171=3km范围
         #分区
-        sm4_abs_path = os.path.join(sRoot_Path,"lib","terrain",sModel_Region_upper,"Zoning_"+sReso_mdl+"."+dyInstantInfo["dem_format"])
+        sm4_abs_path = os.path.join(terrain_root,sModel_Region_upper,"Zoning_"+sReso_mdl+"."+dyInstantInfo["dem_format"])
         if not os.path.exists(sm4_abs_path):
             print("No:"+sm4_abs_path)
             mask_area_mdl=ndyterrain_mdl>0
@@ -354,14 +422,14 @@ def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
     #tif格式(智网全区域)
     else:
         #地形
-        stif_abs_path = os.path.join(sRoot_Path,"lib","terrain",sModel_Region_upper,"Terrain_"+sReso_mdl+"."+dyInstantInfo["dem_format"])  #坐标60-0 70-140= 1201,1401 缺损-2147483647
+        stif_abs_path = os.path.join(terrain_root,sModel_Region_upper,"Terrain_"+sReso_mdl+"."+dyInstantInfo["dem_format"])  #坐标60-0 70-140= 1201,1401 缺损-2147483647
         if not os.path.exists(stif_abs_path):
             print("No:"+stif_abs_path)
             sys.exit()
         else:
             ndyterrain_mdl = cls_itp3d.dRead_Terrain(stif_abs_path) #返回一个numpy n-d数组 上-下(北-南) 左-右(西-东)
         #分区
-        stif_abs_path = os.path.join(sRoot_Path,"lib","terrain",sModel_Region_upper,"Zoning_"+sReso_mdl+"."+dyInstantInfo["dem_format"])
+        stif_abs_path = os.path.join(terrain_root,sModel_Region_upper,"Zoning_"+sReso_mdl+"."+dyInstantInfo["dem_format"])
         if not os.path.exists(stif_abs_path):
             print("No:"+stif_abs_path)
             mask_area_mdl=ndyterrain_mdl>0
@@ -419,9 +487,9 @@ def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
         else:
             if args.site_name is None:
                 args.site_name=cls_obsdb.obs_info["Site"]["site_name"]
-            sIn_Abs_path = os.path.join(sRoot_Path, "Parameter", args.site_name)
+            sIn_Abs_path = os.path.join(sRoot_Path, parameter_dir, args.site_name)
             if not os.path.exists(sIn_Abs_path):
-                sIn_Abs_path = os.path.join(sRoot_Path, "Parameter", args.site_name)
+                sIn_Abs_path = os.path.join(sRoot_Path, parameter_dir, args.site_name)
         if args.debug>=2:print("site_path:"+sIn_Abs_path)
         #读取站点信息
         dtsite = cls_site.dRead_Station_Info(sIn_Abs_path)
@@ -462,13 +530,13 @@ def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
         #插值场地理信息矩阵信息
         dylonlat_rlt = cls_itp3d.dlonlat_info(dylonlat_rlt,slabel="rlt_"+sReso, idebug=args.debug) #字典中2d数组=上-下(南-北) 左-右(西-东)
         #读取中国sReso各省编码Mask文件-插值结果分辨率
-        stif_abs_path = os.path.join(sRoot_Path,"lib","terrain", dyInstantInfo["dem_head"]+"_"+sReso,"Zoning_"+sReso+".tif")  #坐标60-0 70-140 = 1201, 1401
+        stif_abs_path = os.path.join(terrain_root, dyInstantInfo["dem_head"]+"_"+sReso,"Zoning_"+sReso+".tif")  #坐标60-0 70-140 = 1201, 1401
         ndyzoning_rlt, mask_area_rlt = cls_itp3d.dRead_Zoning(stif_abs_path)#返回一个numpy 2-d数组 上-下(南-北) 左-右(西-东) 
         #检验指定省份
         if dyInstantInfo["Prov_code"] is not None:
             mask_selt_prov = cls_itp3d.dSelect_Provinces(ndyzoning_rlt, dyInstantInfo["Prov_code"]) #指定哪些省份= 5km=(1201, 1401)
         #读取中国sReso地形文件-插值结果分辨率
-        stif_abs_path  = os.path.join(sRoot_Path,"lib","terrain",dyInstantInfo["dem_head"]+"_"+sReso,"Terrain_"+sReso+".tif")  #坐标60-0 70-140= 1201,1401 缺损-2147483647
+        stif_abs_path  = os.path.join(terrain_root,dyInstantInfo["dem_head"]+"_"+sReso,"Terrain_"+sReso+".tif")  #坐标60-0 70-140= 1201,1401 缺损-2147483647
         ndyterrain_obs = cls_itp3d.dRead_Terrain(stif_abs_path) #返回一个numpy n-d数组 上-下(南-北) 左-右(西-东) 5km数据在渤海湾海面有点问题
         #剪裁插值地形和掩膜数据和实况
         if sModel_Region_upper in ["GRAPES_12P5KM","GRAPES_GFS","CMA_GFS"]:
@@ -521,6 +589,8 @@ def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
         dyIntp_info["alt"]       = ndyterrain_obs.flatten()
         dyIntp_info["zoning"]    = ndyzoning_rlt
         dyIntp_info["mask_area"] = mask_area_rlt  #全国2d:上-下(南-北)
+        if dyInstantInfo["Prov_code"] is None:
+            mask_selt_prov = mask_area_rlt
         dyIntp_info["mask_prov"] = mask_selt_prov #所选省
         if dyIntp_info["lat"].size != dyIntp_info["alt"].size:
             print("Err Intp lat alt",dyIntp_info["lat"].size, " /=",dyIntp_info["alt"].size)
@@ -612,6 +682,23 @@ def run_fast_refine(debug=0, update=0, operation="i", begin_date=None,
         #===============================================================================================================
 
         #===============================================================================================================
+        if netcdf_output_root is not None:
+            output_mapping = configparser.ConfigParser()
+            output_mapping.read(os.path.join(sRoot_Path, parameter_dir, "Mdl_Obs_Path_Info.ini"), encoding="utf-8")
+            for output_hour in ndyforecast_hours:
+                cache_path = os.path.join(
+                    dyglobalInfo["Path"]["result"], cls_gv.S3_dir, sS3_method,
+                    sModel_Region, sReso_dir, sYMD_mdl_begin[:4], sYMD_mdl_begin,
+                    shour_mdl_begin, f"{output_hour:03d}_{output_hour:03d}.h5"
+                )
+                if os.path.isfile(cache_path):
+                    for product in export_grid_file(
+                        cache_path, netcdf_output_root, sYMDH_mdl_begin_BJ, output_hour,
+                        dict(output_mapping.items("ElementDirGround")),
+                        output_mapping.get("ModelPathInfo", "file_timezone"),
+                        update=args.update != 0, fill_value=cls_itp3d.RGrid_Default
+                    ):
+                        print("nc_out:" + product)
         #12-36日最高最低求取
         if dyMaxMinInfo["Interp_Maxmin"]:
             print("-------------Maxmin Interp----------------------------")
