@@ -173,7 +173,7 @@ flowchart TD
 ```python
 import numpy as np
 
-from orographic_temperature_downscaling.src.lapse_rate import compute_lapse_rate_adjustment
+from downscale.orographic_temperature_downscaling.src.lapse_rate import compute_lapse_rate_adjustment
 
 # 示例1: 使用核心函数
 lapse_rate = np.array([0.01, 0.0065])  # K/m
@@ -187,7 +187,7 @@ print(f"调整量: {adjustment}")  # [1.0, 1.3]
 ```python
 import numpy as np
 import xarray as xr
-from orographic_temperature_downscaling.src.lapse_rate import ApplyGriddedLapseRate
+from downscale.orographic_temperature_downscaling.src.lapse_rate import ApplyGriddedLapseRate
 
 # 示例2: ApplyGriddedLapseRate 类使用
 plugin = ApplyGriddedLapseRate()
@@ -224,7 +224,7 @@ result_np = plugin(temp_np, lapse_np, orog_np, orog_np + 100)
 ```python
 import numpy as np
 import xarray as xr
-from orographic_temperature_downscaling.src.lapse_rate import LapseRate
+from downscale.orographic_temperature_downscaling.src.lapse_rate import LapseRate
 
 # 示例3: LapseRate 类使用
 plugin = LapseRate(max_height_diff=35.0, nbhood_radius=7)

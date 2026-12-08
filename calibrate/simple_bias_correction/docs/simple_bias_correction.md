@@ -186,7 +186,7 @@ flowchart TD
 ## 8. 用法示例
 
 ```python
-from simple_bias_correction.src.simple_bias_correction import (
+from calibrate.simple_bias_correction.src.simple_bias_correction import (
     CalculateForecastBias,
     ApplyBiasCorrection,
 )
@@ -223,7 +223,7 @@ corrected = ApplyBiasCorrection(
 业务代码调用示例（与脚本 `__main__` 等价）：
 
 ```python
-from simple_bias_correction.cli.cal_calculate_forecast_bias_cli import process
+from calibrate.simple_bias_correction.cli.cal_calculate_forecast_bias_cli import process
 
 bias = process(
     historic_forecast_paths=[
@@ -262,7 +262,7 @@ bias = process(
 业务代码调用示例：
 
 ```python
-from simple_bias_correction.cli.simple_bias_correction_cli import process
+from calibrate.simple_bias_correction.cli.simple_bias_correction_cli import process
 
 corrected = process(
     forecast_path="cli_input/20220814T0300Z-PT0003H00M-wind_speed_at_10m.nc",

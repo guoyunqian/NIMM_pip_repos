@@ -60,7 +60,7 @@ python multi_rain_TCH_blending/cli/multi_rain_TCH_blending_cli.py
 ```
 
 ```python
-from multi_rain_TCH_blending.cli.multi_rain_TCH_blending_cli import process
+from multi_blend.multi_rain_TCH_blending.cli.multi_rain_TCH_blending_cli import process
 process()
 ```
 

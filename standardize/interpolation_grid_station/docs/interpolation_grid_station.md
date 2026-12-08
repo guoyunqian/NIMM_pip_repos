@@ -22,7 +22,7 @@
 | 路径 | 内容 |
 | --- | --- |
 | `src/` | 插件与 `gs_helpers`（经度对齐） |
-| `cli/` | `interpolation_grid_station_cli.py`（`@merge_params` `process`）；`python -m interpolation_grid_station` / `python -m cli` |
+| `cli/` | `interpolation_grid_station_cli.py`（`@merge_params` `process`）；`python -m standardize.interpolation_grid_station` / `python -m cli` |
 | `resource/conf.ini` | CLI 缺省 |
 | `utils/` | 包内工具；并入共享 `ancillary/utils`（`merge_params` / `base_plugin`） |
 | `docs/` | 本文档 |
@@ -53,7 +53,7 @@
 | `sta` | `process` | 是 | — | 目标站点 |
 
 ```python
-from interpolation_grid_station.src.interp_gs_plugin import InterpGs
+from standardize.interpolation_grid_station.src.interp_gs_plugin import InterpGs
 import meteva_base as meb
 
 grd = meb.read_griddata_from_nc("source.nc")
@@ -71,7 +71,7 @@ result = InterpGs(method="linear", used_coords="xy").process(grd, sta)
 对索引 `np.round` 取最近源格点赋值（固定水平）。对齐 `meb.interp_gs_nearest`。
 
 ```python
-from interpolation_grid_station.src.interp_gs_nearest_plugin import InterpGsNearest
+from standardize.interpolation_grid_station.src.interp_gs_nearest_plugin import InterpGsNearest
 
 result = InterpGsNearest().process(grd, sta)
 # 等价：InterpGs(method="nearest").process(grd, sta)
@@ -92,7 +92,7 @@ result = InterpGsNearest().process(grd, sta)
 - `"xydt"`：水平双线性后再对站点自身 `dtime` 线性插值（源场 `dtime` 维 ≥ 2）；本包实现为与 `xyz` 同构的可分离线性。
 
 ```python
-from interpolation_grid_station.src.interp_gs_linear_plugin import InterpGsLinear
+from standardize.interpolation_grid_station.src.interp_gs_linear_plugin import InterpGsLinear
 
 result = InterpGsLinear().process(grd, sta)
 result_dt = InterpGsLinear(used_coords="xydt").process(grd, sta)
@@ -104,7 +104,7 @@ result_dt = InterpGsLinear(used_coords="xydt").process(grd, sta)
 水平双三次，邻域 `p,q ∈ {-1,0,1,2}`，边界钳制（固定水平）。对齐 `meb.interp_gs_cubic`。
 
 ```python
-from interpolation_grid_station.src.interp_gs_cubic_plugin import InterpGsCubic
+from standardize.interpolation_grid_station.src.interp_gs_cubic_plugin import InterpGsCubic
 
 result = InterpGsCubic().process(grd, sta)
 # 等价：InterpGs(method="cubic").process(grd, sta)
@@ -119,11 +119,11 @@ result = InterpGsCubic().process(grd, sta)
 `method` 选 `linear` / `nearest` / `cubic`（不用 `module`，避免与 `nimm_cli` 占用键冲突）。`grid` / `sta` 必填；包内相对路径按包根解析。`used_coords` 仅 `linear` 生效（其它 method 忽略）。
 
 ```bash
-# 在所属类别目录执行（或 python -m utils.nimm_cli）（包根入口）
-python -m interpolation_grid_station method=linear grid=resource/2026100900.024.nc sta=resource/2026100900.024_sta.csv
-python -m interpolation_grid_station method=nearest grid=resource/2026100900.024.nc sta=resource/2026100900.024_sta.csv output=out.csv
-python -m interpolation_grid_station method=cubic grid=resource/2026100900.024.nc sta=resource/2026100900.024_sta.csv output=out.m3
-python -m interpolation_grid_station method=linear grid=a.nc sta=sta.csv used_coords=xydt
+# 在仓库根执行（或 python -m ancillary.utils.nimm_cli）（包根入口）
+python -m standardize.interpolation_grid_station method=linear grid=resource/2026100900.024.nc sta=resource/2026100900.024_sta.csv
+python -m standardize.interpolation_grid_station method=nearest grid=resource/2026100900.024.nc sta=resource/2026100900.024_sta.csv output=out.csv
+python -m standardize.interpolation_grid_station method=cubic grid=resource/2026100900.024.nc sta=resource/2026100900.024_sta.csv output=out.m3
+python -m standardize.interpolation_grid_station method=linear grid=a.nc sta=sta.csv used_coords=xydt
 
 # 在本包目录也可用 python -m cli key=value ...
 python -m cli method=linear grid=resource/2026100900.024.nc sta=resource/2026100900.024_sta.csv

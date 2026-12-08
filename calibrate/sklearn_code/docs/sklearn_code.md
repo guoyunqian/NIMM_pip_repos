@@ -43,7 +43,7 @@
 ## 运行示例
 
 ```python
-from sklearn_code.src.sklearn_plugin import SklearnCal
+from calibrate.sklearn_code.src.sklearn_plugin import SklearnCal
 
 # 训练：init 配置算法与参数，process 执行训练
 cal = SklearnCal(
@@ -266,7 +266,7 @@ python -m cli
 ```
 
 ```python
-from cli.sklearn_code_cli import process
+from calibrate.sklearn_code.cli.sklearn_code_cli import process
 
 process()
 ```

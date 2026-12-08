@@ -312,7 +312,7 @@ flowchart LR
 ```python
 import numpy as np
 import xarray as xr
-from neighbourhood_probability_processing.src.nbhood import NeighbourhoodProcessing
+from probability.neighbourhood_probability_processing.src.nbhood import NeighbourhoodProcessing
 
 da = xr.DataArray(
     np.random.rand(1, 1, 1, 1, 50, 60).astype(np.float32),
@@ -347,7 +347,7 @@ print(result.dims, result.shape)
 ```python
 import numpy as np
 import xarray as xr
-from neighbourhood_probability_processing.src.nbhood import NeighbourhoodProcessing
+from probability.neighbourhood_probability_processing.src.nbhood import NeighbourhoodProcessing
 
 da = xr.DataArray(
     np.ones((1, 1, 1, 1, 50, 60), dtype=np.float32),
@@ -372,7 +372,7 @@ result = plugin.process(da)
 
 ```python
 import numpy as np
-from neighbourhood_probability_processing.src.nbhood import NeighbourhoodProcessing
+from probability.neighbourhood_probability_processing.src.nbhood import NeighbourhoodProcessing
 
 arr = np.random.rand(50, 60).astype(np.float32)
 plugin = NeighbourhoodProcessing("circular", radii=3000.0)
@@ -385,7 +385,7 @@ print(type(result), result.shape)
 ```python
 import numpy as np
 import xarray as xr
-from neighbourhood_probability_processing.src.nbhood import GeneratePercentilesFromANeighbourhood
+from probability.neighbourhood_probability_processing.src.nbhood import GeneratePercentilesFromANeighbourhood
 
 da = xr.DataArray(
     np.random.rand(2, 1, 1, 1, 50, 60).astype(np.float32),
@@ -412,7 +412,7 @@ print("level_type:", result.attrs.get("level_type"))
 
 ```python
 import numpy as np
-from neighbourhood_probability_processing.src.nbhood import GeneratePercentilesFromANeighbourhood
+from probability.neighbourhood_probability_processing.src.nbhood import GeneratePercentilesFromANeighbourhood
 
 arr = np.random.rand(4, 50, 60).astype(np.float32)
 plugin = GeneratePercentilesFromANeighbourhood(radii=20000.0, percentiles=[10.0, 50.0, 90.0])
@@ -451,7 +451,7 @@ python -m neighbourhood_probability_processing.cli.neighbourhood_probability_pro
 在代码中调用（方形邻域概率示例）：
 
 ```python
-from neighbourhood_probability_processing.cli.neighbourhood_probability_processing_cli import process
+from probability.neighbourhood_probability_processing.cli.neighbourhood_probability_processing_cli import process
 
 # 预处理输入与 CLI 示例输出目录
 input_base = "./neighbourhood_probability_processing/test_data/official_test_nbhood/cli_input/basic"

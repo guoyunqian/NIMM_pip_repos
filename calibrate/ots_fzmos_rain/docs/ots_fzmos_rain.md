@@ -36,11 +36,11 @@ OTS（Optimal Threshold Scheme，最优阈值方案）用历史站点实况和 E
 
 ## 算法调用示例
 
-在 `00temp`：
+在 `<仓库根>`：
 
 ```text
-python -m ots_fzmos_rain task=forecast initial_time=2026090108
-python -m utils.nimm_cli ots_fzmos_rain ini_path=resource/conf.ini pro_count=4
+python -m calibrate.ots_fzmos_rain task=forecast initial_time=2026090108
+python -m ancillary.utils.nimm_cli ots_fzmos_rain ini_path=resource/conf.ini pro_count=4
 ```
 
 在本包目录：
@@ -53,7 +53,7 @@ python cli/ots_fzmos_rain_cli.py
 Python：
 
 ```python
-from cli.ots_fzmos_rain_cli import process
+from calibrate.ots_fzmos_rain.cli.ots_fzmos_rain_cli import process
 
 process(task="forecast", initial_time="2026090108", pro_count=1)
 ```

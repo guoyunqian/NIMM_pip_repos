@@ -223,10 +223,10 @@ pytest test/test_identifier.py -v
 ## 九、快速集成示例
 
 ```python
-from weather_phenom_grid_12h.src.identifier import DIA_WeatherPhenomIdentifier
-from weather_phenom_grid_12h.src.selector   import DIA_WeatherPhenomSelector
-from weather_phenom_grid_12h.src.logic_judger import DIA_WeatherPhenomLogicJudger
-from weather_phenom_grid_12h.src.encoder    import DIA_WeatherPhenomEncoder
+from consistency.weather_phenom_grid_12h.src.identifier import DIA_WeatherPhenomIdentifier
+from consistency.weather_phenom_grid_12h.src.selector   import DIA_WeatherPhenomSelector
+from consistency.weather_phenom_grid_12h.src.logic_judger import DIA_WeatherPhenomLogicJudger
+from consistency.weather_phenom_grid_12h.src.encoder    import DIA_WeatherPhenomEncoder
 
 # 初始化 Plugin（单例使用，构造一次即可）
 identifier = DIA_WeatherPhenomIdentifier()

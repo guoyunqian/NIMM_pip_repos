@@ -95,7 +95,7 @@ nlon ≈ round(Δlon_model / Δlon_fine)
 ```python
 from pathlib import Path
 import meteva_base as meb
-from orographic_wind_downscaling.src.roughness import RoughnessCalculation
+from downscale.orographic_wind_downscaling.src.roughness import RoughnessCalculation
 
 CROP = Path("orographic_wind_downscaling/resource/data/example_crop")
 orography = meb.read_griddata_from_nc(str(CROP / "fine_orography.nc"))
@@ -120,7 +120,7 @@ python -m cli roughness \
 ```
 
 ```python
-from cli.roughness_cli import process
+from downscale.orographic_wind_downscaling.cli.roughness_cli import process
 
 sigma, silhouette = process(
     orography_path="PATH",
@@ -194,7 +194,7 @@ ustar = fv()  # 或 fv.process()
 
 ```python
 import numpy as np
-from orographic_wind_downscaling.src.wind_downscaling import FrictionVelocity
+from downscale.orographic_wind_downscaling.src.wind_downscaling import FrictionVelocity
 
 # 构造二维输入场 (lat, lon)
 u_href = (np.random.rand(101, 101) * 20.0).astype(np.float32)      # m s-1
@@ -338,7 +338,7 @@ final_wind, hc_add = rc_utils.do_rc_hc_all(height_grid, wind_speed)
 #### RoughnessCorrection 使用方法
 
 ```python
-from orographic_wind_downscaling.src.wind_downscaling import RoughnessCorrection
+from downscale.orographic_wind_downscaling.src.wind_downscaling import RoughnessCorrection
 
 # 初始化实例
 plugin = RoughnessCorrection(
@@ -406,7 +406,7 @@ corrected_wind, hc_add = plugin.process(wind_speed, height_levels)
 
 ```python
 import numpy as np
-from orographic_wind_downscaling.src.wind_downscaling import RoughnessCorrection
+from downscale.orographic_wind_downscaling.src.wind_downscaling import RoughnessCorrection
 
 # 假设风速是 (level, lat, lon)
 wind_speed = np.random.rand(9, 101, 101).astype(np.float32) * 20.0
@@ -441,7 +441,7 @@ print(corrected_wind.shape, hc_add.shape)  # (9, 101, 101), (9, 101, 101)
 ```python
 import numpy as np
 import xarray as xr
-from orographic_wind_downscaling.src.wind_downscaling import RoughnessCorrection
+from downscale.orographic_wind_downscaling.src.wind_downscaling import RoughnessCorrection
 
 # 构造标准六维风速场: (member, level, time, dtime, lat, lon)
 wind_speed_da = xr.DataArray(
@@ -510,7 +510,7 @@ python -m orographic_wind_downscaling.cli.orographic_wind_downscaling_cli
 在代码中调用：
 
 ```python
-from orographic_wind_downscaling.cli.orographic_wind_downscaling_cli import process
+from downscale.orographic_wind_downscaling.cli.orographic_wind_downscaling_cli import process
 
 result = process(
     wind_speed_path="orographic_wind_downscaling/test_data/wind_calculations_data/cli_input/input.nc",

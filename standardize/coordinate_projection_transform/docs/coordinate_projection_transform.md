@@ -125,7 +125,7 @@ python -m cli mode=equal-to-lonlat \
 ```
 
 ```python
-from cli.coordinate_projection_transform_cli import process
+from standardize.coordinate_projection_transform.cli.coordinate_projection_transform_cli import process
 
 out = process(
     mode="equal-to-lonlat",
@@ -170,12 +170,12 @@ python -m cli backend=iris mode=lonlat-to-equal source_cube=path/to/lonlat.nc
 ```
 
 ```python
-from cli.coordinate_projection_transform_cli import process
+from standardize.coordinate_projection_transform.cli.coordinate_projection_transform_cli import process
 process(mode="lonlat-to-equal", source_cube="path/to/lonlat.nc")  # cartopy
 process(backend="iris", mode="lonlat-to-equal", source_cube="path/to/lonlat.nc")
 ```
 
-或在 `00temp` 目录：`python -m coordinate_projection_transform ...`
+或在 `<仓库根>` 目录：`python -m standardize.coordinate_projection_transform ...`
 
 未给出的参数读 `resource/conf.ini`，再没有用代码预设。
 

@@ -417,7 +417,7 @@ flowchart TD
 
 ```python
 import xarray as xr
-from orographic_precipitation_downscaling.src.orographic_enhancement import MetaOrographicEnhancement
+from downscale.orographic_precipitation_downscaling.src.orographic_enhancement import MetaOrographicEnhancement
 
 temperature = xr.open_dataset("temperature.nc")["air_temperature"]
 humidity = xr.open_dataset("humidity.nc")["relative_humidity"]
@@ -434,7 +434,7 @@ oe = plugin(temperature, humidity, pressure, wind_speed, wind_direction, orograp
 
 ```python
 import xarray as xr
-from orographic_precipitation_downscaling.src.apply_orographic_enhancement import ApplyOrographicEnhancement
+from downscale.orographic_precipitation_downscaling.src.apply_orographic_enhancement import ApplyOrographicEnhancement
 
 precip = xr.open_dataset("precipitation.nc")["lwe_precipitation_rate"]
 oe = xr.open_dataset("orographic_enhancement.nc")["orographic_enhancement"]
@@ -446,7 +446,7 @@ applied = plugin.process(precip, oe, allowed_time_diff=1800)
 ### 6.3 粗格块守恒重分配
 
 ```python
-from orographic_precipitation_downscaling.src.redistribute_orographic_enhancement import (
+from downscale.orographic_precipitation_downscaling.src.redistribute_orographic_enhancement import (
     RedistributeOrographicEnhancement,
 )
 
@@ -482,7 +482,7 @@ python -m orographic_precipitation_downscaling.cli
 ### 7.1 Meta 增强（风速风向）
 
 ```python
-from orographic_precipitation_downscaling.cli.meta_cli import process
+from downscale.orographic_precipitation_downscaling.cli.meta_cli import process
 
 result = process(
     temperature_path="temperature.nc",
@@ -504,7 +504,7 @@ result = process(
 ### 7.2 级联重分配
 
 ```python
-from orographic_precipitation_downscaling.cli.orographic_precipitation_downscaling_cli import (
+from downscale.orographic_precipitation_downscaling.cli.orographic_precipitation_downscaling_cli import (
     process,
 )
 

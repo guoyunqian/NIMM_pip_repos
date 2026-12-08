@@ -20,7 +20,7 @@
 包级公开方式：
 
 ```python
-from linear_scd_multi_time_fusion.src import QpfSplitPlugin, ScdFusionPlugin
+from seamless.linear_scd_multi_time_fusion.src import QpfSplitPlugin, ScdFusionPlugin
 ```
 
 ## 3. 目录结构

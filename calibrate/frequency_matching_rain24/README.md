@@ -32,8 +32,8 @@ python -m cli plugin=resource/ecmwf.json
 python -m cli rpt_times=2025100100,2025100112 pro_count=8
 
 # 模块调用
-# from frequency_matching_rain24.src.correct_tp_24h import process
+# from calibrate.frequency_matching_rain24.src.correct_tp_24h import process
 # process(plugin="resource/ecmwf.json", is_multi=True, pro_count=8)
 ```
 
-整理登记见 `NIMM_list.md`、`00log/`、`00temp/`。详细说明见 [docs/frequency_matching_rain24.md](docs/frequency_matching_rain24.md)。
+整理登记见仓库根 `NIMM_list.md`、`00log/`。详细说明见 [docs/frequency_matching_rain24.md](docs/frequency_matching_rain24.md)。

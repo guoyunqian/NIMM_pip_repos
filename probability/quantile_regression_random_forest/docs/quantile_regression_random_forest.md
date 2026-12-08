@@ -57,7 +57,7 @@ python cli/quantile_regression_random_forest_cli.py
 Python：
 
 ```python
-from cli.quantile_regression_random_forest_cli import process
+from probability.quantile_regression_random_forest.cli.quantile_regression_random_forest_cli import process
 
 process(
     command="train",

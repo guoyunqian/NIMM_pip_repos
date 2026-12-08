@@ -147,7 +147,7 @@ flowchart TD
 ```python
 import numpy as np
 import meteva_base as meb
-from feels_like_temperature.src.feels_like_temperature import calculate_feels_like_temperature
+from diagnose_nowcast.feels_like_temperature.src.feels_like_temperature import calculate_feels_like_temperature
 
 # 构造一个简单网格
 grid = meb.grid([100, 102, 1], [30, 31, 1])
@@ -175,7 +175,7 @@ print("单位：", t.attrs.get("units"))
 
 ```python
 import numpy as np
-from feels_like_temperature.src.feels_like_temperature import calculate_feels_like_temperature
+from diagnose_nowcast.feels_like_temperature.src.feels_like_temperature import calculate_feels_like_temperature
 
 # 生成示例数组（必须确保单位正确：degC, m/s, fraction, Pa）
 shape = (1, 1, 1, 1, 2, 3)
@@ -197,7 +197,7 @@ print(flt.dtype)  # 输出: float32
 ```python
 import numpy as np
 import meteva_base as meb
-from feels_like_temperature.src.feels_like_temperature import CalculateWindChill
+from diagnose_nowcast.feels_like_temperature.src.feels_like_temperature import CalculateWindChill
 
 # 创建 CalculateWindChill 实例
 wind_chill_calculator = CalculateWindChill()
@@ -252,22 +252,22 @@ python feels_like_temperature/cli/preprocess_test_data.py
 
 ### 8.1 运行方式
 
-在 `00temp` 目录运行（不要先 `cd` 进子包），路径建议写绝对路径：
+在 `<仓库根>` 目录运行（不要先 `cd` 进子包），路径建议写绝对路径：
 
 ```powershell
-python -m feels_like_temperature temperature_path=<气温.nc> wind_speed_path=<风速.nc> relative_humidity_path=<相对湿度.nc> pressure_path=<气压.nc> output_path=<输出.nc>
+python -m diagnose_nowcast.feels_like_temperature temperature_path=<气温.nc> wind_speed_path=<风速.nc> relative_humidity_path=<相对湿度.nc> pressure_path=<气压.nc> output_path=<输出.nc>
 ```
 
 等价的统一调度器写法：
 
 ```powershell
-python -m utils.nimm_cli feels_like_temperature temperature_path=<气温.nc> wind_speed_path=<风速.nc> relative_humidity_path=<相对湿度.nc> pressure_path=<气压.nc> output_path=<输出.nc>
+python -m ancillary.utils.nimm_cli feels_like_temperature temperature_path=<气温.nc> wind_speed_path=<风速.nc> relative_humidity_path=<相对湿度.nc> pressure_path=<气压.nc> output_path=<输出.nc>
 ```
 
 在代码中调用：
 
 ```python
-from feels_like_temperature.cli.feels_like_temperature_cli import process
+from diagnose_nowcast.feels_like_temperature.cli.feels_like_temperature_cli import process
 
 result = process(
     temperature_path=".../temperature_at_screen_level.nc",

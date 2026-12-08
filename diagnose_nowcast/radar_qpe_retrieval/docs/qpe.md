@@ -355,7 +355,7 @@ plugin.process(refl=None, kdp=None, att=None, hydro=None)
 ```python
 import meteva_base as meb
 
-from radar_qpe_retrieval.src.qpe import QPEPlugin
+from diagnose_nowcast.radar_qpe_retrieval.src.qpe import QPEPlugin
 
 refl = meb.read_griddata_from_nc(
     "radar_qpe_retrieval/test_data/radar_qpe_retrieval/cli_input/ACHN_CREF000_20240612_070000.nc"
@@ -423,7 +423,7 @@ rain_rate = plugin.process(refl=refl)
 |`EstimateZtoR`|`ztor`|
 
 ```python
-from radar_qpe_retrieval.src.qpe import EstimateRainRateZ
+from diagnose_nowcast.radar_qpe_retrieval.src.qpe import EstimateRainRateZ
 
 rain_rate = EstimateRainRateZ(alpha=0.0376, beta=0.6112).process(refl)
 ```
@@ -433,7 +433,7 @@ rain_rate = EstimateRainRateZ(alpha=0.0376, beta=0.6112).process(refl)
 如果不需要插件分发，也可以直接调用具体函数：
 
 ```python
-from radar_qpe_retrieval.src.qpe import est_rain_rate_z, est_rain_rate_zpoly, ZtoR
+from diagnose_nowcast.radar_qpe_retrieval.src.qpe import est_rain_rate_z, est_rain_rate_zpoly, ZtoR
 
 rain_rate_z = est_rain_rate_z(refl)
 rain_rate_zpoly = est_rain_rate_zpoly(refl)
@@ -443,7 +443,7 @@ rain_rate_ztor = ZtoR(refl, a=300.0, b=1.4)
 使用 KDP 算法示例：
 
 ```python
-from radar_qpe_retrieval.src.qpe import est_rain_rate_kdp
+from diagnose_nowcast.radar_qpe_retrieval.src.qpe import est_rain_rate_kdp
 
 rain_rate_kdp = est_rain_rate_kdp(kdp)
 ```
@@ -470,7 +470,7 @@ python -m radar_qpe_retrieval.cli
 ### 7.1 统一入口签名
 
 ```python
-from radar_qpe_retrieval.cli.radar_qpe_retrieval_cli import process
+from diagnose_nowcast.radar_qpe_retrieval.cli.radar_qpe_retrieval_cli import process
 
 result = process(
     method,
@@ -520,7 +520,7 @@ result = process(
 ### 7.4 使用示例（`cli_input`）
 
 ```python
-from radar_qpe_retrieval.cli.radar_qpe_retrieval_cli import process
+from diagnose_nowcast.radar_qpe_retrieval.cli.radar_qpe_retrieval_cli import process
 
 # z
 process(

@@ -178,7 +178,7 @@ python -m cli main_uv_path=<主风场.m11> ass_uv_path=<辅助风场.m11> output
 ### 5.3 代码调用示例
 
 ```python
-import wind_fft_blending.src.fft_merge as fft_merge
+import multi_blend.wind_fft_blending.src.fft_merge as fft_merge
 
 plugin = fft_merge.FFTMergePlugin()
 merged_da = plugin(main_da, [ass_da], feature_border=128)
@@ -236,7 +236,7 @@ python -m cli \
 模块调度（``is_multi`` 控制是否多进程）::
 
 ```python
-from wind_fft_blending.src.main import process
+from multi_blend.wind_fft_blending.src.main import process
 process(
     main_uv_path=[".../a1.m11", ".../b1.m11"],
     ass_uv_path=[".../a2.m11", ".../b2.m11"],

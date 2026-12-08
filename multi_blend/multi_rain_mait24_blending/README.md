@@ -47,7 +47,7 @@ Python自适应集成降水算法24h说明
 
         import sys
         sys.path.insert(0,'.../00temp')
-        import multi_rain_mait24_blending.src.mait_24h as mait_24h
+        import multi_blend.multi_rain_mait24_blending.src.mait_24h as mait_24h
    
 2. 运行Process：
 
@@ -80,7 +80,7 @@ Python自适应集成降水算法24h说明
     ~~~python
     # -*- coding: UTF-8 -*-
     import pandas as pd
-    import multi_rain_mait24_blending.src.mait_24h as mait_24h
+    import multi_blend.multi_rain_mait24_blending.src.mait_24h as mait_24h
 
     time_start_str, time_end_str = '20250715000000','20250901000000'
     date_str_list = pd.date_range(time_start_str, time_end_str, freq='D').strftime('%Y%m%d').to_list()

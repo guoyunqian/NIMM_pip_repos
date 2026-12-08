@@ -185,7 +185,7 @@ attributes:
 ```python
 import pyart
 
-from radar_wind_dealiasing.cli.polar_volume_cli import (
+from diagnose_nowcast.radar_wind_dealiasing.cli.polar_volume_cli import (
     pyart_radar_to_polar_volume,
     validate_polar_volume,
 )
@@ -403,7 +403,7 @@ dealias_region_based(
 ### 7.1 直接调用核心函数
 
 ```python
-from radar_wind_dealiasing import dealias_region_based
+from diagnose_nowcast.radar_wind_dealiasing import dealias_region_based
 
 corrected = dealias_region_based(
     velocity=velocity,
@@ -416,7 +416,7 @@ corrected = dealias_region_based(
 ```python
 import numpy as np
 
-from radar_wind_dealiasing import GridGateFilter, dealias_region_based
+from diagnose_nowcast.radar_wind_dealiasing import GridGateFilter, dealias_region_based
 
 mask = np.load(
     "radar_wind_dealiasing/test_data/radar_wind_dealiasing/cli_input/"
@@ -449,7 +449,7 @@ corrected = dealias_region_based(
 ### 7.4 插件调用
 
 ```python
-from radar_wind_dealiasing import RegionDealiasPlugin
+from diagnose_nowcast.radar_wind_dealiasing import RegionDealiasPlugin
 
 plugin = RegionDealiasPlugin(
     centered=False,
@@ -485,7 +485,7 @@ corrected_geo = plugin.process(
 CLI 入口位于 `radar_wind_dealiasing/cli/radar_wind_dealiasing_cli.py` 的 `process()` 函数。
 
 ```python
-from radar_wind_dealiasing.cli.radar_wind_dealiasing_cli import process
+from diagnose_nowcast.radar_wind_dealiasing.cli.radar_wind_dealiasing_cli import process
 
 process(
     "radar_wind_dealiasing/test_data/radar_wind_dealiasing/cli_input/velocity_sweep0.nc",
@@ -547,7 +547,7 @@ python radar_wind_dealiasing/cli/radar_wind_dealiasing_cli.py
 极坐标拓扑输出：
 
 ```python
-from radar_wind_dealiasing.cli.radar_wind_dealiasing_cli import process
+from diagnose_nowcast.radar_wind_dealiasing.cli.radar_wind_dealiasing_cli import process
 
 process(
     "radar_wind_dealiasing/test_data/radar_wind_dealiasing/cli_input/velocity_sweep0.nc",

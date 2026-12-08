@@ -58,7 +58,7 @@ flowchart LR
 代码入口：
 
 ```python
-from probability_reliability_correction import (
+from probability.probability_reliability_correction import (
     ConstructReliabilityCalibrationTables,
     AggregateReliabilityCalibrationTables,
     ManipulateReliabilityTable,
@@ -206,7 +206,7 @@ ApplyReliabilityCalibration：
 示例：
 
 ```python
-from probability_reliability_correction import (
+from probability.probability_reliability_correction import (
     AggregateReliabilityCalibrationTables,
     ApplyReliabilityCalibration,
     ConstructReliabilityCalibrationTables,
@@ -462,7 +462,7 @@ python probability_reliability_correction/cli/prb_construct_reliability_tables_c
 也可：
 
 ```python
-from probability_reliability_correction.cli.prb_construct_reliability_tables_cli import process
+from probability.probability_reliability_correction.cli.prb_construct_reliability_tables_cli import process
 ds = process(forecast_path, truth_path, output_path="out.nc")
 ```
 

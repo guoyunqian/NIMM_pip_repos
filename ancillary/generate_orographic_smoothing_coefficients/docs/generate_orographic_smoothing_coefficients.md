@@ -75,7 +75,7 @@ flowchart TD
 ## 5. 插件类调用示例
 
 ```python
-from generate_orographic_smoothing_coefficients.src.generate_orographic_smoothing_coefficients import (
+from ancillary.generate_orographic_smoothing_coefficients.src.generate_orographic_smoothing_coefficients import (
     OrographicSmoothingCoefficients,
 )
 
@@ -116,7 +116,7 @@ python -m cli orography_path=PATH output_path=PATH
 
 ```python
 import meteva_base as meb
-from generate_orographic_smoothing_coefficients.cli.generate_orographic_smoothing_coefficients_cli import (
+from ancillary.generate_orographic_smoothing_coefficients.cli.generate_orographic_smoothing_coefficients_cli import (
     process,
     paired_output_paths,
 )

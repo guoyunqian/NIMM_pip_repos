@@ -32,12 +32,12 @@
 | --- | --- |
 | `src/` | 插件 |
 | `src/utils/` | 内核（LandSea、`area_weighted` 等；经包级 `utils` 暴露） |
-| `cli/` | `interpolation_grid_grid_cli.py`（`@merge_params` `process`）、`tran_regrid_cli.py`；支持 `python -m interpolation_grid_grid` / `python -m cli` |
+| `cli/` | `interpolation_grid_grid_cli.py`（`@merge_params` `process`）、`tran_regrid_cli.py`；支持 `python -m standardize.interpolation_grid_grid` / `python -m cli` |
 | `resource/conf.ini` | InterpGg CLI 缺省 |
 | `test/` | 单元与示例 |
 | `docs/` | 本文档 |
 | `nbs/` | 说明与对比 Notebook |
-| `utils/` | 包内 `base_plugin`；合参由共享 `ancillary/utils/merge_params.py` 提供 |
+| `utils/` | 包内 `base_plugin`；合参由共享 `ancillary/ncillary.utils.merge_params.py` 提供 |
 
 ---
 
@@ -65,7 +65,7 @@
 | `grid` | `process` | 是 | — | 目标网格 |
 
 ```python
-from interpolation_grid_grid.src.interp_gg_plugin import InterpGg
+from standardize.interpolation_grid_grid.src.interp_gg_plugin import InterpGg
 import meteva_base as meb
 
 grd = meb.read_griddata_from_nc("source.nc")
@@ -88,7 +88,7 @@ result = InterpGg(method="linear", outer_value=0.0).process(grd, grid)
 | `grid` | `process` | 是 | — | 目标网格 |
 
 ```python
-from interpolation_grid_grid.src.interp_gg_linear_plugin import InterpGgLinear
+from standardize.interpolation_grid_grid.src.interp_gg_linear_plugin import InterpGgLinear
 import meteva_base as meb
 
 grd = meb.read_griddata_from_nc("source.nc")
@@ -102,7 +102,7 @@ result = InterpGgLinear(outer_value=0.0).process(grd, grid)
 对索引 `np.around` 取最近源格点赋值。循环场经度取模；非循环场索引钳制在有效范围。参数表与 Linear 相同（`outer_value` / `grd` / `grid`）。
 
 ```python
-from interpolation_grid_grid.src.interp_gg_nearest_plugin import InterpGgNearest
+from standardize.interpolation_grid_grid.src.interp_gg_nearest_plugin import InterpGgNearest
 result = InterpGgNearest(outer_value=0.0).process(grd, grid)
 # 等价：InterpGg(method="nearest", outer_value=0.0).process(grd, grid)
 ```
@@ -112,7 +112,7 @@ result = InterpGgNearest(outer_value=0.0).process(grd, grid)
 对邻域 `p,q ∈ {-1,0,1,2}` 用三次核加权累加；邻点下标按源网格边界钳制。参数表与 Linear 相同。
 
 ```python
-from interpolation_grid_grid.src.interp_gg_cubic_plugin import InterpGgCubic
+from standardize.interpolation_grid_grid.src.interp_gg_cubic_plugin import InterpGgCubic
 result = InterpGgCubic(outer_value=0.0).process(grd, grid)
 # 等价：InterpGg(method="cubic", outer_value=0.0).process(grd, grid)
 ```
@@ -140,7 +140,7 @@ result = InterpGgCubic(outer_value=0.0).process(grd, grid)
 | `grid` | `process` | 是 | — | 目标网格 |
 
 ```python
-from interpolation_grid_grid.src.interp_gg_conservative_plugin import InterpGgConservative
+from standardize.interpolation_grid_grid.src.interp_gg_conservative_plugin import InterpGgConservative
 import meteva_base as meb
 
 grd = meb.read_griddata_from_nc("source.nc")
@@ -211,7 +211,7 @@ flowchart TD
 业务主入口。
 
 ```python
-from interpolation_grid_grid.src.interp_gg_landsea_plugin import InterpGgLandSea
+from standardize.interpolation_grid_grid.src.interp_gg_landsea_plugin import InterpGgLandSea
 
 result = InterpGgLandSea(
     regrid_mode="bilinear",
@@ -238,7 +238,7 @@ result = InterpGgLandSea(
 一般由 `InterpGgLandSea` 在 `nearest-with-mask` 时调用；也可单独使用。
 
 ```python
-from interpolation_grid_grid.src.interp_gg_landsea_plugin import AdjustLandSeaPoints
+from standardize.interpolation_grid_grid.src.interp_gg_landsea_plugin import AdjustLandSeaPoints
 
 AdjustLandSeaPoints(
     extrapolation_mode="nan",
@@ -259,7 +259,7 @@ AdjustLandSeaPoints(
 通常经 `InterpGgLandSea` 调用；源场须为经纬规则网。
 
 ```python
-from interpolation_grid_grid.src.interp_gg_landsea2_plugin import InterpGgLandSea2
+from standardize.interpolation_grid_grid.src.interp_gg_landsea2_plugin import InterpGgLandSea2
 
 InterpGgLandSea2(
     regrid_mode="bilinear-2",
@@ -291,7 +291,7 @@ InterpGgLandSea2(
 
 均在**本包目录**执行。
 
-### 5.1 InterpGg：`python -m interpolation_grid_grid` / `python -m cli`
+### 5.1 InterpGg：`python -m standardize.interpolation_grid_grid` / `python -m cli`
 
 `process` 挂 `@merge_params()`，参数优先级：显式 `key=value` / `process(...)` > `config=` 指定的输入 ini > `resource/conf.ini` 非空项 > 签名预设。`resource/conf.ini` 键名与 `process` 形参一一对应。
 
@@ -302,12 +302,12 @@ InterpGgLandSea2(
 示例与 notebook 一致，使用统一目标网格（`domain=20.5,37.5,101.5,122.5,0.05,0.05`，即 101.5–122.5°E、20.5–37.5°N、步长 0.05°）。
 
 ```bash
-# 在所属类别目录执行（或 python -m utils.nimm_cli）（包根入口）
-python -m interpolation_grid_grid method=linear grid=resource/data/2026100900.024.nc domain=20.5,37.5,101.5,122.5,0.05,0.05 outer_value=0
-python -m interpolation_grid_grid method=nearest grid=resource/data/2026100900.024.nc domain=20.5,37.5,101.5,122.5,0.05,0.05 outer_value=0
-python -m interpolation_grid_grid method=cubic grid=a.m4 glon=70,140,0.1 glat=15,55,0.1 output=out.m4
-python -m interpolation_grid_grid method=conservative grid=resource/data/2026100900.024.nc domain=20.5,37.5,101.5,122.5,0.05,0.05 outer_value=0 mdtol=1 spherical=true
-python -m interpolation_grid_grid method=linear grid=data/no_ext grid_type=nc domain=20,50,70,140,0.1,0.1
+# 在仓库根执行（或 python -m ancillary.utils.nimm_cli）（包根入口）
+python -m standardize.interpolation_grid_grid method=linear grid=resource/data/2026100900.024.nc domain=20.5,37.5,101.5,122.5,0.05,0.05 outer_value=0
+python -m standardize.interpolation_grid_grid method=nearest grid=resource/data/2026100900.024.nc domain=20.5,37.5,101.5,122.5,0.05,0.05 outer_value=0
+python -m standardize.interpolation_grid_grid method=cubic grid=a.m4 glon=70,140,0.1 glat=15,55,0.1 output=out.m4
+python -m standardize.interpolation_grid_grid method=conservative grid=resource/data/2026100900.024.nc domain=20.5,37.5,101.5,122.5,0.05,0.05 outer_value=0 mdtol=1 spherical=true
+python -m standardize.interpolation_grid_grid method=linear grid=data/no_ext grid_type=nc domain=20,50,70,140,0.1,0.1
 
 # 在本包目录也可用 python -m cli key=value ...
 python -m cli method=conservative grid=resource/data/2026100900.024.nc grid_template=resource/data/target_grid.nc output=out.m4 mdtol=1 spherical=true
@@ -315,7 +315,7 @@ python -m cli method=conservative grid=resource/data/2026100900.024.nc grid_temp
 
 ### 5.2 LandSea：`python -m cli tran_regrid`
 
-入口为 `cli/tran_regrid_cli.py` 的 `process`（同样挂 `@merge_params()`，参数写成 `key=value`）。仅在**本包目录**用 `python -m cli tran_regrid ...`；`00temp` 根入口 `python -m interpolation_grid_grid` 只对应 5.1 的 InterpGg。LandSea 没有独立 ini 节，省略的项用函数预设。
+入口为 `cli/tran_regrid_cli.py` 的 `process`（同样挂 `@merge_params()`，参数写成 `key=value`）。仅在**本包目录**用 `python -m cli tran_regrid ...`；`<仓库根>` 根入口 `python -m standardize.interpolation_grid_grid` 只对应 5.1 的 InterpGg。LandSea 没有独立 ini 节，省略的项用函数预设。
 
 ```bash
 # 无掩码
@@ -342,7 +342,7 @@ python -m cli tran_regrid input_path=in.nc target_grid_path=tgt_mask.nc land_sea
 代码调用：
 
 ```python
-from cli.tran_regrid_cli import process as tran_regrid
+from standardize.interpolation_grid_grid.cli.tran_regrid_cli import process as tran_regrid
 
 result = tran_regrid(
     input_path="in.nc",

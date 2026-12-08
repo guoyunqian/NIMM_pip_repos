@@ -30,14 +30,14 @@ python -m cli initial_time=20260901120000
 Python（统一入口 `cli/multi_rain_TCH_blending_cli.py`，由 `@merge_params` 装饰的 `process`）：
 
 ```python
-from cli.multi_rain_TCH_blending_cli import process
+from multi_blend.multi_rain_TCH_blending.cli.multi_rain_TCH_blending_cli import process
 process()
 ```
 
 或：
 
 ```python
-from multi_rain_TCH_blending.cli.multi_rain_TCH_blending_cli import process
+from multi_blend.multi_rain_TCH_blending.cli.multi_rain_TCH_blending_cli import process
 process()
 ```
 

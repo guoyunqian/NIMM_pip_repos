@@ -178,7 +178,7 @@ flowchart TD
 
 ```python
 import numpy as np
-from neighbourhood_probability_processing.src.use_nbhood import ApplyNeighbourhoodProcessingWithAMask
+from probability.neighbourhood_probability_processing.src.use_nbhood import ApplyNeighbourhoodProcessingWithAMask
 
 data = np.array(
     [[1, 1, 1],
@@ -220,7 +220,7 @@ result = plugin.process(data, mask, grid_spacing=1.0)
 ```python
 import numpy as np
 import xarray as xr
-from neighbourhood_probability_processing.src.use_nbhood import ApplyNeighbourhoodProcessingWithAMask
+from probability.neighbourhood_probability_processing.src.use_nbhood import ApplyNeighbourhoodProcessingWithAMask
 
 # 1) 输入场（标准 meb 六维）
 data = xr.DataArray(
@@ -289,7 +289,7 @@ print(result.shape)
 ```python
 import numpy as np
 import xarray as xr
-from neighbourhood_probability_processing.src.use_nbhood import ApplyNeighbourhoodProcessingWithAMask
+from probability.neighbourhood_probability_processing.src.use_nbhood import ApplyNeighbourhoodProcessingWithAMask
 
 # 复用 8.2 的 data 和 mask
 
@@ -347,7 +347,7 @@ python -m neighbourhood_probability_processing.cli.ens_nbhood_iterate_with_mask_
 无权重（方形邻域）代码示例：
 
 ```python
-from neighbourhood_probability_processing.cli.ens_nbhood_iterate_with_mask_cli import process
+from probability.neighbourhood_probability_processing.cli.ens_nbhood_iterate_with_mask_cli import process
 
 scenario = "./neighbourhood_probability_processing/test_data/official_test_use_nbhood/iterate_with_mask"
 input_dir = f"{scenario}/cli_input"
@@ -366,7 +366,7 @@ process(
 带权重折叠示例：
 
 ```python
-from neighbourhood_probability_processing.cli.ens_nbhood_iterate_with_mask_cli import process
+from probability.neighbourhood_probability_processing.cli.ens_nbhood_iterate_with_mask_cli import process
 
 scenario = "./neighbourhood_probability_processing/test_data/official_test_use_nbhood/iterate_with_mask"
 input_dir = f"{scenario}/cli_input"
@@ -416,7 +416,7 @@ python -m neighbourhood_probability_processing.cli.ens_nbhood_land_and_sea_cli
 简单陆海掩膜代码示例：
 
 ```python
-from neighbourhood_probability_processing.cli.ens_nbhood_land_and_sea_cli import process
+from probability.neighbourhood_probability_processing.cli.ens_nbhood_land_and_sea_cli import process
 
 scenario = "./neighbourhood_probability_processing/test_data/official_test_use_nbhood/land_and_sea"
 input_dir = f"{scenario}/cli_input"
@@ -434,7 +434,7 @@ process(
 地形带输入示例：
 
 ```python
-from neighbourhood_probability_processing.cli.ens_nbhood_land_and_sea_cli import process
+from probability.neighbourhood_probability_processing.cli.ens_nbhood_land_and_sea_cli import process
 
 scenario = "./neighbourhood_probability_processing/test_data/official_test_use_nbhood/land_and_sea"
 input_dir = f"{scenario}/cli_input"

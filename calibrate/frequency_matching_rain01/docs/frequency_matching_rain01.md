@@ -74,14 +74,14 @@ flowchart TB
 |------|------|
 | `cli/` | `python -m cli` 解析参数 → `runner.process` |
 | `src/runner.py` | **主程序**：`process(...)` 调度流水线；`__main__` 直接传参 |
-| `src/utils/types.py` | `GridData`、`ScatterData`、MICAPS/二进制 I/O（`from utils.types import ...`） |
+| `src/utils/types.py` | `GridData`、`ScatterData`、MICAPS/二进制 I/O（`from calibrate.frequency_matching_rain01.src.utils.types import ...`） |
 | `src/utils/verify.py` | 检验数据准备脚本（非主流水线） |
 | `src/proc/frequency_match.py` | 频率匹配（CDF 分位数映射） |
 | `src/proc/ensemble.py` | TS + BIAS 相似度评分与排序 |
 | `src/proc/optical_flow.py` | 光流风场估计 |
 | `src/proc/rain_extrapolation.py` | 半拉格朗日降水平流 |
 | `src/proc/spatial_analysis.py` | Cressman 插值、站点约束 |
-| `src/utils/util_env.py` | 从 `resource/qpf_fm.ini` 解析路径（`from utils.util_env`） |
+| `src/utils/util_env.py` | 从 `resource/qpf_fm.ini` 解析路径（`from calibrate.frequency_matching_rain01.src.utils.util_env`） |
 | `src/utils/util_paths.py` | 仓库根目录与相对路径展开 |
 | `src/utils/string_process.py` | 路径模板 `date_replace`（`YYYY`、`VVV` 等） |
 | `ancillary/utils/multipro_plugin.py` 等 | 共享并行/数据准备；根 `utils` 合并，无本地副本 |

@@ -126,7 +126,7 @@ $$
 **模块调用**
 
 ```python
-from multi_rain_mait03_blending.src.mait_3h import process
+from multi_blend.multi_rain_mait03_blending.src.mait_3h import process
 process(time_inputs=["202608200000"], is_multi=False)
 process(time_inputs=["202608200000", "202608201200"], is_multi=True, pro_count=4)
 process(time_input="202608200000", predict_valid_list=[3, 6, 9],
@@ -188,7 +188,7 @@ python -m cli time_inputs=202608200000 is_interp=true clip_coords=70,140,0,60,0.
 不依赖业务路径：构造「实况 / 历史模式 / 当前模式」站点列，演示 `get_ts` 与分位映射订正（对应 `src/utils/util_new.py`）。完整集成需 `process(...)` 与 `para_3*.ini` 中的 Micaps 路径。
 
 ```python
-from multi_rain_mait03_blending.src.utils.util_new import get_ts, MetevaFrequencyMatch, data0_str
+from multi_blend.multi_rain_mait03_blending.src.utils.util_new import get_ts, MetevaFrequencyMatch, data0_str
 # 合成列 → get_ts(his, obs, 0.1, 20.0)
 #         → get_model_level / correct_model_data
 ```

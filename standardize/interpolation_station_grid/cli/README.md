@@ -2,14 +2,14 @@
 
 详细说明与示例见 [`docs/interpolation_station_grid.md`](../docs/interpolation_station_grid.md) 第 8 节。
 
-在 `00temp` 目录执行（包根入口，解析命令行 `key=value`）：
+在 `<仓库根>` 目录执行（包根入口，解析命令行 `key=value`）：
 
 ```bash
-python -m interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv grid=resource/target_grid.nc
-python -m interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv grid=resource/target_grid.nc output=resource/out_idw.nc
-python -m interpolation_station_grid method=cressman sta=resource/obs_gust_d24.csv grid=resource/target_grid.nc r_list=60,40,20
+python -m standardize.interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv grid=resource/target_grid.nc
+python -m standardize.interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv grid=resource/target_grid.nc output=resource/out_idw.nc
+python -m standardize.interpolation_station_grid method=cressman sta=resource/obs_gust_d24.csv grid=resource/target_grid.nc r_list=60,40,20
 # Cressman 度制路径（须 background）；degree_blend=1.0 + rain_limit=0.01 即 rain24 original 形态
-python -m interpolation_station_grid method=cressman sta=resource/obs_gust_d24.csv background=resource/bg_fcst_idw.nc reprocess=true degree_blend=1.0 rain_limit=0.01
+python -m standardize.interpolation_station_grid method=cressman sta=resource/obs_gust_d24.csv background=resource/bg_fcst_idw.nc reprocess=true degree_blend=1.0 rain_limit=0.01
 ```
 
 - `effect_r`、`half_r` 单位为千米，可写小数。

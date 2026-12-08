@@ -175,4 +175,4 @@ test/test_selector.py .........                                     [100%]
 3. **质量保障**：58个单元测试覆盖5个核心模块的正常路径、边界条件与异常降级场景，全部通过；并完成真实生产数据端到端验证
 4. **可维护性**：配置（数据结构常量/运行环境/业务规则）三层分离，部署环境变更无需改代码
 
-详细架构与算法说明见 [weather_phenom_grid_12h_overview.md](weather_phenom_grid_12h_overview.md)，使用说明见 [README.md](README.md)。
+详细架构与算法说明见 [weather_phenom_grid_12h.md](weather_phenom_grid_12h.md)，使用说明见 [README.md](README.md)。

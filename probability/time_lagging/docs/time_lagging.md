@@ -35,16 +35,16 @@ python -m cli inputs=testdata/cycle_00.nc,testdata/cycle_06.nc output=time_laggi
 python cli/time_lagging_cli.py
 ```
 
-在 `00temp`：
+在 `<仓库根>`：
 
 ```text
-python -m time_lagging inputs=time_lagging/testdata/cycle_00.nc,time_lagging/testdata/cycle_06.nc output=time_lagging_ensemble.nc
+python -m probability.time_lagging inputs=time_lagging/testdata/cycle_00.nc,time_lagging/testdata/cycle_06.nc output=time_lagging_ensemble.nc
 ```
 
 Python：
 
 ```python
-from cli.time_lagging_cli import process
+from probability.time_lagging.cli.time_lagging_cli import process
 
 result = process(
     inputs=["testdata/cycle_00.nc", "testdata/cycle_06.nc"],

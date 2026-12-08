@@ -268,7 +268,7 @@ python generate_ancillary/cli/preprocess_test_data.py
 ```python
 import meteva_base as meb
 
-from generate_ancillary.src.generate_ancillary import CorrectLandSeaMask
+from ancillary.generate_ancillary.src.generate_ancillary import CorrectLandSeaMask
 
 landmask = meb.read_griddata_from_nc(
     "generate_ancillary/test_data/generate-landmask/basic/cli_inputs/input_landmask_meb.nc"
@@ -287,7 +287,7 @@ print(result.attrs)
 ```python
 import meteva_base as meb
 
-from generate_ancillary.src.generate_ancillary import (
+from ancillary.generate_ancillary.src.generate_ancillary import (
     GenerateOrographyBandAncils,
     THRESHOLDS_DICT,
 )
@@ -318,8 +318,8 @@ print(result.attrs)
 ```python
 import meteva_base as meb
 
-from generate_ancillary.src.generate_ancillary import THRESHOLDS_DICT
-from generate_ancillary.src.generate_topographic_zone_weights import (
+from ancillary.generate_ancillary.src.generate_ancillary import THRESHOLDS_DICT
+from ancillary.generate_ancillary.src.generate_topographic_zone_weights import (
     GenerateTopographicZoneWeights,
 )
 
@@ -368,7 +368,7 @@ python generate_ancillary/cli/dsc_generate_topographic_zone_weights.py
 ### 6.2 在 Python 中调用 landmask CLI 的 `process` 入口
 
 ```python
-from generate_ancillary.cli.anc_generate_landmask_ancillary import process
+from ancillary.generate_ancillary.cli.anc_generate_landmask_ancillary import process
 
 result = process(
     landmask_path="generate_ancillary/test_data/generate-landmask/basic/cli_inputs/input_landmask_meb.nc",
@@ -381,7 +381,7 @@ print(result)
 ### 6.3 在 Python 中调用 topography bands CLI 的 `process` 入口
 
 ```python
-from generate_ancillary.cli.dsc_generate_topography_bands_mask import process
+from ancillary.generate_ancillary.cli.dsc_generate_topography_bands_mask import process
 
 result = process(
     orography_path="generate_ancillary/test_data/generate-topography-bands-mask/basic/cli_inputs/input_orog_meb.nc",
@@ -396,7 +396,7 @@ print(result)
 ### 6.4 在 Python 中调用 topographic zone weights CLI 的 `process` 入口
 
 ```python
-from generate_ancillary.cli.dsc_generate_topographic_zone_weights import process
+from ancillary.generate_ancillary.cli.dsc_generate_topographic_zone_weights import process
 
 result = process(
     orography_path="generate_ancillary/test_data/generate-topography-bands-weights/basic/cli_inputs/input_orog_meb.nc",

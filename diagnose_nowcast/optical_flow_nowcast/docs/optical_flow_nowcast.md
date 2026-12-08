@@ -4,7 +4,7 @@
 
 降水和平流都是 nc，多个降水文件用英文逗号隔开，按时间从早到晚。参数优先级是：调用时写上的值，高于 `resource/conf.ini` 里的非空项，高于代码预设。空着的配置项不覆盖上一层。`config` 用来换本次要读的 ini。
 
-在 `00temp` 下用 `python -m optical_flow_nowcast module=<名字>`，或 `python -m utils.nimm_cli optical_flow_nowcast cli=<名字>`。`module` 默认 `steps`。`window_lsqr`、`window-lsqr` 都转到窗域最小二乘。命令行读完场就调用插件，不把结果场返回；要拿到场，用各节里的 Python 调用。
+在 `<仓库根>` 下用 `python -m diagnose_nowcast.optical_flow_nowcast module=<名字>`，或 `python -m ancillary.utils.nimm_cli optical_flow_nowcast cli=<名字>`。`module` 默认 `steps`。`window_lsqr`、`window-lsqr` 都转到窗域最小二乘。命令行读完场就调用插件，不把结果场返回；要拿到场，用各节里的 Python 调用。
 
 下面每个算法分开写原理、用途、参数和调用。表里的「必填」指命令行不给、配置里也是空时会报错。只在 Python 里用、不进 ini 的项写在该算法参数表后面。`module=` 走统一入口，`cli=` 走该算法自己的入口。Python 示例在本包目录下运行。
 
@@ -31,18 +31,18 @@
 
 只在插件构造时传入、不写进 ini 的有：`transform_para`（变换参数，例如 `box` 的 `threshold`、`Lambda`）、`lk_kwargs`、`fd_kwargs`、`interp_kwargs`。
 
-**调用。** 在 `00temp`：
+**调用。** 在 `<仓库根>`：
 
 ```bash
-python -m optical_flow_nowcast module=lk precip=obs1.nc,obs2.nc transform_method=box
-python -m utils.nimm_cli optical_flow_nowcast cli=lk precip=obs1.nc,obs2.nc transform_method=box
+python -m diagnose_nowcast.optical_flow_nowcast module=lk precip=obs1.nc,obs2.nc transform_method=box
+python -m ancillary.utils.nimm_cli optical_flow_nowcast cli=lk precip=obs1.nc,obs2.nc transform_method=box
 ```
 
 在本包目录用 Python 取回速度场和时间间隔：
 
 ```python
 from src.lk_plugin import LK
-from utils.cli_grid_io import load_precip_griddata_list
+from diagnose_nowcast.optical_flow_nowcast.utils.cli_grid_io import load_precip_griddata_list
 
 uv, delta = LK(
     transform_method="box",
@@ -69,18 +69,18 @@ uv, delta = LK(
 | `lsqr_damp` | 否 | `0.01` | 最小二乘阻尼 |
 | `verbose` | 否 | `false` | 是否打印过程信息 |
 
-**调用。** 在 `00temp`：
+**调用。** 在 `<仓库根>`：
 
 ```bash
-python -m optical_flow_nowcast module=lsqr_optical_flow precip_before=model.nc precip_next=obs.nc
-python -m utils.nimm_cli optical_flow_nowcast cli=lsqr_optical_flow precip_before=model.nc precip_next=obs.nc
+python -m diagnose_nowcast.optical_flow_nowcast module=lsqr_optical_flow precip_before=model.nc precip_next=obs.nc
+python -m ancillary.utils.nimm_cli optical_flow_nowcast cli=lsqr_optical_flow precip_before=model.nc precip_next=obs.nc
 ```
 
 在本包目录用 Python 取回速度场。两场分开传；只传一个长度不少于 2 的列表时，按相邻时次配对：
 
 ```python
 from src.lsqr_optical_flow_plugin import LsqrOpticalFlow
-from utils.cli_grid_io import load_precip_griddata_list
+from diagnose_nowcast.optical_flow_nowcast.utils.cli_grid_io import load_precip_griddata_list
 
 uv, delta = LsqrOpticalFlow(min_window=[[5.0, 5.0]]).process(
     load_precip_griddata_list("model.nc"),
@@ -107,11 +107,11 @@ uv, delta = LsqrOpticalFlow(min_window=[[5.0, 5.0]]).process(
 
 插件构造还可以传 `extrap_kwargs`，原样交给所选平流方案，不进 ini。
 
-**调用。** 在 `00temp`：
+**调用。** 在 `<仓库根>`：
 
 ```bash
-python -m optical_flow_nowcast module=extrapolation precip=obs.nc velocity=uv.nc timesteps=6
-python -m utils.nimm_cli optical_flow_nowcast cli=extrapolation precip=obs.nc velocity=uv.nc timesteps=6
+python -m diagnose_nowcast.optical_flow_nowcast module=extrapolation precip=obs.nc velocity=uv.nc timesteps=6
+python -m ancillary.utils.nimm_cli optical_flow_nowcast cli=extrapolation precip=obs.nc velocity=uv.nc timesteps=6
 ```
 
 在本包目录用 Python 取回外推场：
@@ -120,7 +120,7 @@ python -m utils.nimm_cli optical_flow_nowcast cli=extrapolation precip=obs.nc ve
 from datetime import timedelta
 
 from src.extrapolation_plugin import Extrapolation
-from utils.cli_grid_io import load_precip_griddata_list, load_velocity_griddata
+from diagnose_nowcast.optical_flow_nowcast.utils.cli_grid_io import load_precip_griddata_list, load_velocity_griddata
 
 forecast = Extrapolation().process(
     load_precip_griddata_list("obs.nc"),
@@ -182,11 +182,11 @@ out = Lagrangian().process(u, v, rain, delta_time=1.0)
 
 插件还可以传 `extrap_kwargs`、`filter_kwargs`，不进 ini。
 
-**调用。** 在 `00temp`：
+**调用。** 在 `<仓库根>`：
 
 ```bash
-python -m optical_flow_nowcast module=sprog precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6
-python -m utils.nimm_cli optical_flow_nowcast cli=sprog precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6
+python -m diagnose_nowcast.optical_flow_nowcast module=sprog precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6
+python -m ancillary.utils.nimm_cli optical_flow_nowcast cli=sprog precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6
 ```
 
 在本包目录用 Python 取回预报场：
@@ -195,7 +195,7 @@ python -m utils.nimm_cli optical_flow_nowcast cli=sprog precip=obs1.nc,obs2.nc,o
 from datetime import timedelta
 
 from src.sprog_plugin import Sprog
-from utils.cli_grid_io import load_precip_griddata_list, load_velocity_griddata
+from diagnose_nowcast.optical_flow_nowcast.utils.cli_grid_io import load_precip_griddata_list, load_velocity_griddata
 
 forecast = Sprog(precip_thr=-5).process(
     load_precip_griddata_list("obs1.nc,obs2.nc,obs3.nc"),
@@ -241,11 +241,11 @@ forecast = Sprog(precip_thr=-5).process(
 
 插件还可以传 `feature_kwargs`、`extrap_kwargs`、`vel_pert_kwargs` 和进度 `callback`，不进 ini。
 
-**调用。** 在 `00temp`：
+**调用。** 在 `<仓库根>`：
 
 ```bash
-python -m optical_flow_nowcast module=linda precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6
-python -m utils.nimm_cli optical_flow_nowcast cli=linda precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6
+python -m diagnose_nowcast.optical_flow_nowcast module=linda precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6
+python -m ancillary.utils.nimm_cli optical_flow_nowcast cli=linda precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6
 ```
 
 在本包目录用 Python 取回预报场。要集合时把 `add_perturbations` 设为真：
@@ -254,7 +254,7 @@ python -m utils.nimm_cli optical_flow_nowcast cli=linda precip=obs1.nc,obs2.nc,o
 from datetime import timedelta
 
 from src.linda_plugin import Linda
-from utils.cli_grid_io import load_precip_griddata_list, load_velocity_griddata
+from diagnose_nowcast.optical_flow_nowcast.utils.cli_grid_io import load_precip_griddata_list, load_velocity_griddata
 
 forecast = Linda(add_perturbations=False).process(
     load_precip_griddata_list("obs1.nc,obs2.nc,obs3.nc"),
@@ -302,12 +302,12 @@ forecast = Linda(add_perturbations=False).process(
 
 插件还可以传 `extrap_kwargs`、`filter_kwargs`、`noise_kwargs`、`vel_pert_kwargs`、`mask_kwargs` 和 `callback`，不进 ini。
 
-**调用。** 在 `00temp`。不写 `module` 时统一入口就是 STEPS：
+**调用。** 在 `<仓库根>`。不写 `module` 时统一入口就是 STEPS：
 
 ```bash
-python -m optical_flow_nowcast precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6
-python -m optical_flow_nowcast module=steps precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6 n_ens_members=4
-python -m utils.nimm_cli optical_flow_nowcast cli=steps precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6
+python -m diagnose_nowcast.optical_flow_nowcast precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6
+python -m diagnose_nowcast.optical_flow_nowcast module=steps precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6 n_ens_members=4
+python -m ancillary.utils.nimm_cli optical_flow_nowcast cli=steps precip=obs1.nc,obs2.nc,obs3.nc velocity=uv.nc timesteps=6
 ```
 
 在本包目录用 Python 取回集合成员：
@@ -316,7 +316,7 @@ python -m utils.nimm_cli optical_flow_nowcast cli=steps precip=obs1.nc,obs2.nc,o
 from datetime import timedelta
 
 from src.steps_plugin import Steps
-from utils.cli_grid_io import load_precip_griddata_list, load_velocity_griddata
+from diagnose_nowcast.optical_flow_nowcast.utils.cli_grid_io import load_precip_griddata_list, load_velocity_griddata
 
 forecast = Steps(n_ens_members=4).process(
     load_precip_griddata_list("obs1.nc,obs2.nc,obs3.nc"),

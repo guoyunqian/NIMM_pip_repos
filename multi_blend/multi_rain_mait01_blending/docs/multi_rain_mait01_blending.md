@@ -181,7 +181,7 @@ python -m cli time_inputs=2026052400,2026052412 \
 ```
 
 ```python
-from cli.multi_rain_mait01_blending_cli import process
+from multi_blend.multi_rain_mait01_blending.cli.multi_rain_mait01_blending_cli import process
 process(
     time_inputs=["2026052400", "2026052412"],
     predict_valid_list=list(range(1, 25)),

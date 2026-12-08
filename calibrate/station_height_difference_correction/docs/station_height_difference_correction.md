@@ -160,7 +160,7 @@ Estimate / Apply 均在返回前经 `set_stadata_coords_dtype` 规范化输出 d
 ### 4.1 估计订正因子
 
 ```python
-from station_height_difference_correction import EstimateDzRescaling
+from calibrate.station_height_difference_correction import EstimateDzRescaling
 
 plugin = EstimateDzRescaling(
     forecast_period=6,
@@ -176,7 +176,7 @@ scaled_dz = plugin.process(forecast_sta, truth_sta, neighbour_sta)
 ### 4.2 应用订正因子
 
 ```python
-from station_height_difference_correction import ApplyDzRescaling
+from calibrate.station_height_difference_correction import ApplyDzRescaling
 
 plugin = ApplyDzRescaling(
     forecast_data_name="wind_speed",
@@ -206,7 +206,7 @@ python station_height_difference_correction/cli/apply_cli.py
 
 ```python
 from pathlib import Path
-from station_height_difference_correction.cli.station_height_difference_correction_cli import process
+from calibrate.station_height_difference_correction.cli.station_height_difference_correction_cli import process
 
 data_root = Path("station_height_difference_correction/test_data/estimate-dz-rescaling")
 result = process(
@@ -226,7 +226,7 @@ result = process(
 
 ```python
 from pathlib import Path
-from station_height_difference_correction.cli.apply_cli import process
+from calibrate.station_height_difference_correction.cli.apply_cli import process
 
 data_root = Path("station_height_difference_correction/test_data/apply-dz-rescaling")
 result = process(

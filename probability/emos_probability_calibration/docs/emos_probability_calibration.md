@@ -131,7 +131,7 @@
 最小调用示例：
 
 ```python
-from emos_probability_calibration.src.emos_calibration import train_emos, apply_emos, create_prob_template
+from probability.emos_probability_calibration.src.emos_calibration import train_emos, apply_emos, create_prob_template
 
 coeffs = train_emos(hf, truth, additional_fields=static_fields, distribution="norm", predictor="mean", point_by_point=True)
 ensemble = apply_emos(forecast=apply_fc, coefficients=coeffs, additional_fields=static_fields)
@@ -173,7 +173,7 @@ python test_data/compare_improver.py
 EMOS（Ensemble Model Output Statistics，集合模式输出统计）把集合预报的误差写成位置和尺度。历史预报与实况用来最小化 CRPS（Continuous Ranked Probability Score，连续等级概率评分），得到系数 α、β、γ、δ。订正时用这些系数生成正态分布或截断正态分布，再输出集合成员、阈值概率或分位数。
 
 ```python
-from cli.emos_probability_calibration_cli import process
+from probability.emos_probability_calibration.cli.emos_probability_calibration_cli import process
 
 process(
     historic_forecast_path="resource/cli_input/hf.csv",

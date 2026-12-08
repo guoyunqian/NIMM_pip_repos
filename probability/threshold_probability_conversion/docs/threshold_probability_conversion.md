@@ -132,7 +132,7 @@ flowchart TD
 ### 5.1 插件 ``Threshold``
 
 ```python
-from threshold_probability_conversion.src.threshold import Threshold
+from probability.threshold_probability_conversion.src.threshold import Threshold
 
 # 多阈值、逐成员
 result = Threshold(
@@ -179,7 +179,7 @@ Threshold(threshold_config=cfg, vicinity=10000.0).process(
 CLI 读 meb 六维 nc，内部调用 ``Threshold``；指定 ``output_path`` 时写出 NetCDF（``float32`` + zlib）。
 
 ```python
-from threshold_probability_conversion.cli.threshold_probability_conversion_cli import process
+from probability.threshold_probability_conversion.cli.threshold_probability_conversion_cli import process
 
 # 硬阈值（与 test_data/basic 一致）
 process(

@@ -143,7 +143,7 @@ flowchart TD
 ```python
 import meteva_base as meb
 from datetime import datetime
-from generate_derived_solar_fields.src.generate_derived_solar_fields import GenerateSolarTime
+from ancillary.generate_derived_solar_fields.src.generate_derived_solar_fields import GenerateSolarTime
 
 target_grid = meb.read_griddata_from_nc(
     "generate_derived_solar_fields/test_data/generate-solar-time/cli_inputs/input_target_grid_meb.nc"
@@ -160,7 +160,7 @@ result = GenerateSolarTime().process(
 ```python
 import meteva_base as meb
 from datetime import datetime
-from generate_derived_solar_fields.src.generate_derived_solar_fields import GenerateClearskySolarRadiation
+from ancillary.generate_derived_solar_fields.src.generate_derived_solar_fields import GenerateClearskySolarRadiation
 
 target_grid = meb.read_griddata_from_nc(
     "generate_derived_solar_fields/test_data/generate-clearsky-solar-radiation/cli_inputs/input_surface_altitude_meb.nc"
@@ -204,7 +204,7 @@ python generate_derived_solar_fields/cli/cal_generate_clearsky_solar_radiation.p
 
 ```python
 from datetime import datetime
-from generate_derived_solar_fields.cli.cal_generate_solar_time import process as solar_cli_process
+from ancillary.generate_derived_solar_fields.cli.cal_generate_solar_time import process as solar_cli_process
 
 target_grid_path = "generate_derived_solar_fields/test_data/generate-solar-time/cli_inputs/input_target_grid_meb.nc"
 
@@ -213,7 +213,7 @@ solar_time_result = solar_cli_process(
     time=datetime(2022, 6, 7, 0, 0),
 )
 
-from generate_derived_solar_fields.cli.cal_generate_clearsky_solar_radiation import process as clearsky_cli_process
+from ancillary.generate_derived_solar_fields.cli.cal_generate_clearsky_solar_radiation import process as clearsky_cli_process
 
 target_grid_path = "generate_derived_solar_fields/test_data/generate-clearsky-solar-radiation/cli_inputs/input_surface_altitude_meb.nc"
 linke_turbidity_path = "generate_derived_solar_fields/test_data/generate-clearsky-solar-radiation/cli_inputs/input_linke_turbidity_meb.nc"

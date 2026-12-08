@@ -60,7 +60,7 @@ $$
 
 **调用形态**
 
-- 产品：`from cli.frequency_matching_rain03_cli import process` / `python -m cli`  
+- 产品：`from calibrate.frequency_matching_rain03.cli.frequency_matching_rain03_cli import process` / `python -m cli`  
 - 算法核：`FrequencyMatchingRain03Plugin.process`；底层 `FrequencyMatch` / `Ensemble`
 
 入参为模式键与起报时刻；核操作本包 `GridData` / `ScatterData`。路径与 Micaps 读写走 `meteva_base`（未安装则报错提示 `pip install meteva_base`）。
@@ -122,7 +122,7 @@ $$
 **模块调用**
 
 ```python
-from cli.frequency_matching_rain03_cli import process
+from calibrate.frequency_matching_rain03.cli.frequency_matching_rain03_cli import process
 process(data_key="ecmwf", run_times=["2026052208"])
 process(data_key="ecmwf", run_times=["2026052200", "2026052212"])
 ```
@@ -163,8 +163,8 @@ python -m cli data_key=ecmwf run_times=202605220000,202605221200
 不依赖业务路径：构造两场降水，演示 `Ensemble.similarity_score_by_ts_and_bias` 与 `FrequencyMatch` 分位订正（对应 `src/proc/`）。完整订正需 `process(...)` 与 `path.json` 中的 Micaps 路径。
 
 ```python
-from frequency_matching_rain03.src.proc.ensemble import Ensemble
-from frequency_matching_rain03.src.proc.frequency_match import FrequencyMatch
+from calibrate.frequency_matching_rain03.src.proc.ensemble import Ensemble
+from calibrate.frequency_matching_rain03.src.proc.frequency_match import FrequencyMatch
 # 合成 GridData → similarity_score_by_ts_and_bias
 # 合成列 → get_model_level / correct_model_data
 ```

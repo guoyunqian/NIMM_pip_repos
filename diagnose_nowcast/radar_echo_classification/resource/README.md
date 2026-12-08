@@ -25,4 +25,4 @@
 python radar_echo_classification/scripts/prepare_hydro_lonlat_sample.py
 ```
 
-工作目录为 `00temp`。
+工作目录为 `<仓库根>`。

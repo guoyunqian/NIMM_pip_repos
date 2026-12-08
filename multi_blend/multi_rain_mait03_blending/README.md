@@ -22,7 +22,6 @@ multi_rain_mait03_blending/
 │   ├── mait_3_plugin_util.py   # 读数与写出
 │   └── utils/util_env.py       # 读 ini
 ├── test/
-├── 00log/ / 00temp/
 └── utils/               # 仅 __init__：合并 ../../utils + src/utils
 ```
 
@@ -36,7 +35,7 @@ python -m cli --help
 python -m cli time_inputs=202503092000
 python -m cli time_inputs=202503092000,202503100800 pro_count=4
 
-# from multi_rain_mait03_blending.src.mait_3h import process
+# from multi_blend.multi_rain_mait03_blending.src.mait_3h import process
 # process(time_inputs=["202503092000"], pro_count=4)
 
 python src/mait_3h.py
@@ -44,5 +43,5 @@ python src/mait_3h.py
 
 依赖：`numpy`、`pandas`、`meteva`、`meteva_base`；共享 `utils.base_plugin`。
 
-整理登记见 `NIMM_list.md`、`00log/`。  
+整理登记见仓库根 `NIMM_list.md`、`00log/`。  
 说明（原理 / 实现 / 参数 / 使用 / CLI / 示例）见 [docs/multi_rain_mait03_blending.md](docs/multi_rain_mait03_blending.md)、[nbs/multi_rain_mait03_blending.ipynb](nbs/multi_rain_mait03_blending.ipynb)。

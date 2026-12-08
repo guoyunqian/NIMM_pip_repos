@@ -127,8 +127,8 @@ python -m cli mode=all fore_hours=24,48,72 make_png=true
 ### 5.3 模块调用
 
 ```python
-from gust_factor.cli.gust_factor_cli import process
-from gust_factor.src.gust_factor import GustFactorCalculatorPlugin, GustCorrectWithFactorPlugin
+from calibrate.gust_factor.cli.gust_factor_cli import process
+from calibrate.gust_factor.src.gust_factor import GustFactorCalculatorPlugin, GustCorrectWithFactorPlugin
 
 # 一站式
 process(mode="all")

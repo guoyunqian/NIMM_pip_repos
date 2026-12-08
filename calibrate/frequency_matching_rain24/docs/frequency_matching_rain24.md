@@ -96,12 +96,12 @@ mainProcess(parafile)                         # src/correct_tp_24h.py
 | `src/cal_optical_flow.py` | 光流 / 半拉格朗日平流 |
 | `src/cal_frequency_match.py` | **核心算法**：频率匹配（站点/格点） |
 | `src/interpolation.py` | 格点重采样 `mesh_val` 与格点→站点双线性 `bilinear_interp` |
-| `src/utils/data_proc.py` | **工具**：格点/站点预处理、平滑、掩膜（`from utils.data_proc`） |
+| `src/utils/data_proc.py` | **工具**：格点/站点预处理、平滑、掩膜（`from calibrate.frequency_matching_rain24.src.utils.data_proc`） |
 | `src/utils/data_save.py` | **工具**：MICAPS3/4/NC 写出 |
 | `src/utils/config.py` | **工具**：算法内部常量参数 |
 | `src/utils/verify.py` | **工具**：检验脚本（非主流水线） |
 | `src/utils/logger.py` | **工具**：运行日志 |
-| `src/utils/util_env.py` | **工具**：读取 `optimize_tp_24.ini`（`from utils.util_env`） |
+| `src/utils/util_env.py` | **工具**：读取 `optimize_tp_24.ini`（`from calibrate.frequency_matching_rain24.src.utils.util_env`） |
 | `ancillary/utils/multipro_plugin.py` 等 | **共享**：并行 / 检验数据准备；根 `utils` 合并，无本地副本 |
 | `cli/__main__.py` | 命令行入口 |
 
@@ -226,7 +226,7 @@ python -m cli match_mode=aligned plugin=resource/ecmwf.json \
 ```
 
 ```python
-from cli.frequency_matching_rain24_cli import process
+from calibrate.frequency_matching_rain24.cli.frequency_matching_rain24_cli import process
 process(
     match_mode="aligned",
     plugin="resource/ecmwf.json",

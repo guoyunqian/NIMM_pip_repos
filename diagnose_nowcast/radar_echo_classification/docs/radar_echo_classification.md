@@ -387,7 +387,7 @@ flowchart TD
 
 ```python
 import meteva_base as meb
-from radar_echo_classification.src.echo_class import (
+from diagnose_nowcast.radar_echo_classification.src.echo_class import (
     SteinerConvStratPlugin,
     FeatureDetectionPlugin,
     HydroclassSemisupervisedPlugin,
@@ -436,7 +436,7 @@ raut_cls = raut(refl)
 仰角体扫（qpe 包网格化输出，`level` 为仰角）先转成高度体再分类：
 
 ```python
-from radar_echo_classification.src import ElevationToCAPPIPlugin, SteinerConvStratPlugin
+from diagnose_nowcast.radar_echo_classification.src import ElevationToCAPPIPlugin, SteinerConvStratPlugin
 
 # volume: level=仰角（度），attrs 含 site_latitude / site_longitude / site_alt_m / elevation_deg
 cappi = ElevationToCAPPIPlugin(heights=[1000, 2000, 3000, 4000, 5000]).process(volume)
@@ -446,7 +446,7 @@ steiner_cls = SteinerConvStratPlugin(work_level=3000.0).process(cappi)  # level 
 ## 6. 直接调用算法函数
 
 ```python
-from radar_echo_classification.src.echo_class import (
+from diagnose_nowcast.radar_echo_classification.src.echo_class import (
     steiner_conv_strat,
     feature_detection,
     hydroclass_semisupervised,
@@ -492,7 +492,7 @@ python -m radar_echo_classification.cli
 输入为仰角体扫 NetCDF（`level` 为仰角；可由 `radar_qpe_retrieval` 的 `cli=grid` 且 `volume=true` 网格化得到，无需质控）。
 
 ```python
-from radar_echo_classification.cli.elevation_to_cappi_cli import process
+from diagnose_nowcast.radar_echo_classification.cli.elevation_to_cappi_cli import process
 
 process(
     volume_path="PATH/to/elevation_volume.nc",
@@ -510,7 +510,7 @@ python -m cli elevation_to_cappi volume_path=PATH/to/elevation_volume.nc heights
 ### 7.1 steiner_conv_strat 示例
 
 ```python
-from radar_echo_classification.cli.radar_echo_classification_cli import process
+from diagnose_nowcast.radar_echo_classification.cli.radar_echo_classification_cli import process
 
 process(
     "radar_echo_classification/test_data/radar_echo_classification/cli_input/ACHN_CREF000_20240612_070000_small.nc",
@@ -522,7 +522,7 @@ process(
 ### 7.2 feature_detection 示例
 
 ```python
-from radar_echo_classification.cli.feature_detection_cli import process
+from diagnose_nowcast.radar_echo_classification.cli.feature_detection_cli import process
 
 process(
     "radar_echo_classification/test_data/radar_echo_classification/cli_input/ACHN_CREF000_20240612_070000_small.nc",
@@ -535,7 +535,7 @@ process(
 ### 7.3 conv_strat_raut 示例
 
 ```python
-from radar_echo_classification.cli.conv_strat_raut_cli import process
+from diagnose_nowcast.radar_echo_classification.cli.conv_strat_raut_cli import process
 
 process(
     "radar_echo_classification/test_data/radar_echo_classification/cli_input/ACHN_CREF000_20240612_070000_small.nc",
@@ -547,7 +547,7 @@ process(
 ### 7.4 hydroclass_semisupervised（5 变量）示例
 
 ```python
-from radar_echo_classification.cli.hydroclass_semisupervised_cli import process
+from diagnose_nowcast.radar_echo_classification.cli.hydroclass_semisupervised_cli import process
 
 process(
     refl_path="radar_echo_classification/test_data/radar_echo_classification/cli_input/hydro_corrected_reflectivity.nc",

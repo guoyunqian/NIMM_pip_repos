@@ -30,7 +30,7 @@
 导入方式：
 
 ```python
-from steps_multi_time_fusion.src import StepsNoisePlugin, ClimatologicalSkillPlugin, StepsBlendingPlugin
+from seamless.steps_multi_time_fusion.src import StepsNoisePlugin, ClimatologicalSkillPlugin, StepsBlendingPlugin
 ```
 
 ## 3. 目录结构

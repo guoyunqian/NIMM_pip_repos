@@ -138,9 +138,9 @@
 最小调用示例：
 
 ```python
-from emos_probability_calibration.src.emos_calibration import create_prob_template
-from samos_probability_calibration.src.gam_calibration import train_gams
-from samos_probability_calibration.src.samos_calibration import train_samos, apply_samos
+from probability.emos_probability_calibration.src.emos_calibration import create_prob_template
+from probability.samos_probability_calibration.src.gam_calibration import train_gams
+from probability.samos_probability_calibration.src.samos_calibration import train_samos, apply_samos
 
 features = ["lat", "lon", "altitude"]
 model_spec = [["linear", [i], {}] for i in range(len(features))]
@@ -210,7 +210,7 @@ python tests/samos_probability_calibration_main.py --domain spot --static 1
 SAMOS（Standardized Anomaly Model Output Statistics，标准化异常模式输出统计）先用 GAM（Generalized Additive Model，广义可加模型）估计预报和实况的气候均值、标准差，把变量换成标准化异常，再在异常空间做 EMOS，最后用实况气候态还原到原单位。
 
 ```python
-from cli.samos_probability_calibration_cli import process
+from probability.samos_probability_calibration.cli.samos_probability_calibration_cli import process
 
 process(
     historic_forecast_path="resource/cli_input/hf.csv",

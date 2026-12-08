@@ -21,7 +21,6 @@ frequency_matching_rain03/
 │   ├── proc/            # FM / 相似 / 光流 / 平流 / Cressman
 │   └── utils/           # 类型、日志、ini
 ├── test/
-├── 00log/ / 00temp/
 └── utils/               # 仅 __init__：合并 ../../utils + src/utils
 ```
 
@@ -35,11 +34,11 @@ python -m cli --help
 python -m cli data_key=ecmwf run_times=2026052208
 python -m cli data_key=ecmwf run_times=2026052200,2026052212
 
-# from cli.frequency_matching_rain03_cli import process
+# from calibrate.frequency_matching_rain03.cli.frequency_matching_rain03_cli import process
 # process(data_key="ecmwf", run_times=["2026052208"])
 ```
 
 依赖：`numpy`、`scipy`、`meteva_base`（未安装会报错：`pip install meteva_base`）。路径用 `meb.get_path`，Micaps 读写走 meteva_base。并行：`pro_count`（见 `resource/conf.ini`）。
 
-整理登记见 `NIMM_list.md`、`00log/`。  
+整理登记见仓库根 `NIMM_list.md`、`00log/`。  
 说明（原理 / 实现 / 参数 / 使用 / CLI / 示例）见 [docs/frequency_matching_rain03.md](docs/frequency_matching_rain03.md)、[nbs/frequency_matching_rain03.ipynb](nbs/frequency_matching_rain03.ipynb)。

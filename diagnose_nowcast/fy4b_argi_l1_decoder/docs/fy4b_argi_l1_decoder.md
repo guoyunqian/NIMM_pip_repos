@@ -68,8 +68,8 @@ python -m cli module=single input_hdf=D:/testdata/FY4/input.HDF output_dir=D:/te
 
 已完成：
 
-- 原始核心源码复制到 `00temp/fy4b_argi_l1_decoder/src/`。
-- 原始批处理示例复制到 `00temp/fy4b_argi_l1_decoder/cli/`。
+- 原始核心源码复制到 `fy4b_argi_l1_decoder/src/`。
+- 原始批处理示例复制到 `fy4b_argi_l1_decoder/cli/`。
 - 原始 README 复制到 `docs/README.md`。
 - 新增整理说明和最小测试。
 - 新建 `resource/`、`test_data/`、`nbs/`、`utils/` 说明文件。
@@ -85,7 +85,7 @@ python -m cli module=single input_hdf=D:/testdata/FY4/input.HDF output_dir=D:/te
 FY-4B AGRI（Advanced Geostationary Radiation Imager，先进静止轨道辐射成像仪）L1 数据按标称投影存放 DN（Digital Number，计数值）。本算法读取 `NOMChannelXX` 与 `CALChannelXX`，把 DN 定标为反射率或亮温，再把静止卫星固定网格反算到规则经纬度网格。重采样可用最近邻 `nearest` 或双线性 `bilinear`。单文件输出各通道 NetCDF；批处理按 `CHxx/YYYYMMDD/YYYYMMDDHH.nc` 存放。
 
 ```python
-from cli.fy4b_argi_l1_decoder_cli import process
+from diagnose_nowcast.fy4b_argi_l1_decoder.cli.fy4b_argi_l1_decoder_cli import process
 
 datasets = process(
     module="single",

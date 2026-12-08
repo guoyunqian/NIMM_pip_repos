@@ -67,7 +67,7 @@ process(sta, grid=None, background=None)
 | `sta` / `grid` / `background` | — | `process` | 同各 `InterpSg*` |
 
 ```python
-from interpolation_station_grid.src.interp_sg_plugin import InterpSg
+from standardize.interpolation_station_grid.src.interp_sg_plugin import InterpSg
 
 result = InterpSg(
     method="idw", effectR=1000, nearNum=8, decrease=2, reprocess=False
@@ -98,12 +98,12 @@ result = InterpSg(
 | 路径 | 内容 |
 | --- | --- |
 | `src/` | 插件（`InterpSg*`） |
-| `cli/` | `*_cli.py` 中的 `process`（`@merge_params`）；`python -m interpolation_station_grid` 为命令行入口 |
+| `cli/` | `*_cli.py` 中的 `process`（`@merge_params`）；`python -m standardize.interpolation_station_grid` 为命令行入口 |
 | `resource/conf.ini` | CLI 缺省参数 |
 | `test/` | 配置与算法测试 |
 | `nbs/` | Notebook |
 | `docs/` | 本文档 |
-| `utils/` | 无业务代码；合参由 `ancillary/utils/merge_params.py` 提供 |
+| `utils/` | 无业务代码；合参由 `ancillary/ncillary.utils.merge_params.py` 提供 |
 
 ---
 
@@ -141,7 +141,7 @@ result = InterpSg(
 ### 示例
 
 ```python
-from interpolation_station_grid.src.interp_sg_idw_plugin import InterpSgIdw
+from standardize.interpolation_station_grid.src.interp_sg_idw_plugin import InterpSgIdw
 import meteva_base as meb
 
 sta = meb.read_stadata_from_csv("sta.csv")  # 按实际读站方式
@@ -186,7 +186,7 @@ result = InterpSgIdw(
 ### 示例
 
 ```python
-from interpolation_station_grid.src.interp_sg_gaussian_plugin import InterpSgGaussian
+from standardize.interpolation_station_grid.src.interp_sg_gaussian_plugin import InterpSgGaussian
 
 result = InterpSgGaussian(halfR=20).process(sta, grid)
 result = InterpSgGaussian(halfR=20, outer_value=0.0, reprocess=False).process(
@@ -233,7 +233,7 @@ result = InterpSgGaussian(halfR=20, outer_value=0.0, reprocess=True).process(
 ### 示例
 
 ```python
-from interpolation_station_grid.src.interp_sg_kriging import InterpSgKriging
+from standardize.interpolation_station_grid.src.interp_sg_kriging import InterpSgKriging
 
 result = InterpSgKriging(model="spherical", nearNum=20).process(sta, grid)
 # 绝对值：只传背景场取网格（不用场值）
@@ -273,7 +273,7 @@ w = (R² − d²) / (R² + d²)   （d ≥ R 时 w = 0）
 ### 示例
 
 ```python
-from interpolation_station_grid.src.interp_sg_cressman_plugin import InterpSgCressman
+from standardize.interpolation_station_grid.src.interp_sg_cressman_plugin import InterpSgCressman
 
 result = InterpSgCressman(
     r_list=[60, 40, 20], nearNum=100
@@ -296,15 +296,15 @@ CLI 结构遵循 `CLI组织说明.md`：`process` 定义在 `cli/interpolation_s
 
 参数优先级：命令行 / Python 显式传入 > `config=` 指定的输入 ini > `resource/conf.ini` 非空项 > 签名预设。`sta` 必填；`grid` 与 `background` 至少其一；`reprocess=true` 须 `background`。
 
-调用方式（工作目录为 `00temp`）：
+调用方式（工作目录为 `<仓库根>`）：
 
 ```bash
-python -m interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv grid=resource/target_grid.nc
+python -m standardize.interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv grid=resource/target_grid.nc
 ```
 
 - 包根 `__main__.py` 经 `utils/nimm_cli.py` 调用 `process`；`method` 为算法选择键（不用 `module`，因为 `nimm_cli` 占用了 `module`）。
 - 包内相对路径一律按包根（`interpolation_station_grid/`）解析。
-- Python 调用：`from cli.interpolation_station_grid_cli import process` 后 `process(method="idw", ...)`。
+- Python 调用：`from standardize.interpolation_station_grid.cli.interpolation_station_grid_cli import process` 后 `process(method="idw", ...)`。
 - `cli/__main__.py` 也支持在本包目录执行 `python -m cli key=value ...`（无参数时读 `conf.ini` 与签名预设）。
 
 | `method` | `InterpSg(method=...)` |
@@ -322,16 +322,16 @@ python -m interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv gr
 | 输出格点 | `nc` / `m4` | `output` / `output_type`（可选；留空仅打印） |
 
 ```bash
-# 在所属类别目录执行（或 python -m utils.nimm_cli）
-python -m interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv grid=resource/target_grid.nc output=resource/out_idw.nc
-python -m interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv background=resource/bg_fcst_idw.nc
-python -m interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv background=resource/bg_fcst_idw.nc reprocess=true
-python -m interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv background=resource/bg_fcst_idw.nc reprocess=true gaussian=true
-python -m interpolation_station_grid method=idw sta=sta.m3 grid=grid.m4 output=out.m4
-python -m interpolation_station_grid method=gaussian sta=sta.csv grid=grid.nc half_r=20
-python -m interpolation_station_grid method=kriging sta=sta.csv background=bg.nc reprocess=true
-python -m interpolation_station_grid method=cressman sta=sta.csv grid=grid.nc r_list=60,40,20
-python -m interpolation_station_grid method=cressman sta=sta.csv background=bg.nc reprocess=true r_list=1.0,0.8,0.6,0.4
+# 在仓库根执行（或 python -m ancillary.utils.nimm_cli）
+python -m standardize.interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv grid=resource/target_grid.nc output=resource/out_idw.nc
+python -m standardize.interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv background=resource/bg_fcst_idw.nc
+python -m standardize.interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv background=resource/bg_fcst_idw.nc reprocess=true
+python -m standardize.interpolation_station_grid method=idw sta=resource/obs_gust_d24.csv background=resource/bg_fcst_idw.nc reprocess=true gaussian=true
+python -m standardize.interpolation_station_grid method=idw sta=sta.m3 grid=grid.m4 output=out.m4
+python -m standardize.interpolation_station_grid method=gaussian sta=sta.csv grid=grid.nc half_r=20
+python -m standardize.interpolation_station_grid method=kriging sta=sta.csv background=bg.nc reprocess=true
+python -m standardize.interpolation_station_grid method=cressman sta=sta.csv grid=grid.nc r_list=60,40,20
+python -m standardize.interpolation_station_grid method=cressman sta=sta.csv background=bg.nc reprocess=true r_list=1.0,0.8,0.6,0.4
 ```
 
 常用参数（键名即 `process` 形参名，与 `conf.ini` 对应，也与统一入口 `InterpSg` 的形参一一对应，驼峰改蛇形：`effectR`→`effect_r`、`nearNum`→`near_num`、`halfR`→`half_r`；不再按方法加前缀）：
@@ -362,7 +362,7 @@ Cressman 度制路径（`method=cressman` 且 `reprocess=true`）的高级参数
 复现 rain24 两种形态：original 用 `degree_blend=1.0 rain_limit=0.01`，aligned 用默认 `degree_blend=0.85`。
 
 ```bash
-python -m interpolation_station_grid method=cressman sta=sta.csv background=bg.nc reprocess=true r_list=1.0,0.8,0.6,0.4 degree_blend=1.0 rain_limit=0.01
+python -m standardize.interpolation_station_grid method=cressman sta=sta.csv background=bg.nc reprocess=true r_list=1.0,0.8,0.6,0.4 degree_blend=1.0 rain_limit=0.01
 ```
 
 ---
