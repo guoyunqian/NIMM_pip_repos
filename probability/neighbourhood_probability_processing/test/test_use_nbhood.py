@@ -13,7 +13,7 @@ import xarray as xr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from neighbourhood_probability_processing.src.use_nbhood import ApplyNeighbourhoodProcessingWithAMask
+from probability.neighbourhood_probability_processing.src.use_nbhood import ApplyNeighbourhoodProcessingWithAMask
 
 def _find_existing_dir(candidates):
     for candidate in candidates:
@@ -455,14 +455,13 @@ def test_official_use_nbhood_circular_matches_kgo_and_original():
 def test_meb6d_level_mask_weights_match_generate_plugins_and_collapse():
     """Generate* 六维 meb（level 带维）可直接喂给 ApplyNeighbourhood 并与官方折叠一致。"""
     import meteva_base as meb
-    from generate_ancillary.src.generate_ancillary import GenerateOrographyBandAncils
-    from generate_ancillary.src.generate_topographic_zone_weights import (
+    from ancillary.generate_ancillary.src.generate_ancillary import GenerateOrographyBandAncils
+    from ancillary.generate_ancillary.src.generate_topographic_zone_weights import (
         GenerateTopographicZoneWeights,
     )
 
-    from utils.pkg_layout import ensure_packages, package_dir
+    from ancillary.utils.pkg_layout import package_dir
 
-    ensure_packages("generate_ancillary", add_src=False, add_root=False, add_category=True)
     _anc = package_dir("generate_ancillary")
     orog = meb.read_griddata_from_nc(
         str(
@@ -568,7 +567,7 @@ def _make_geographic_band_mask(mask_3d: np.ndarray) -> xr.DataArray:
 
 def test_use_nbhood_geographic_matches_adapted_laea_path():
     """ApplyNeighbourhoodProcessingWithAMask：经纬完整路径 ≡ 适配 LAEA 投影路径。"""
-    from neighbourhood_probability_processing.src.utils._regrid import prepare_geographic_input
+    from probability.neighbourhood_probability_processing.src.utils._regrid import prepare_geographic_input
 
     values = np.arange(5 * 5, dtype=np.float32).reshape(5, 5)
     data = _make_geographic_meb(values)
@@ -597,7 +596,7 @@ def test_use_nbhood_geographic_matches_adapted_laea_path():
     projected, projected_mask, ctx = prepare_geographic_input(data, mask)
     assert ctx is not None
     # 权重随同一 ctx 换到米轴（场值不变，仅坐标）
-    from neighbourhood_probability_processing.src.utils._regrid import regrid_dataarray_to_projected
+    from probability.neighbourhood_probability_processing.src.utils._regrid import regrid_dataarray_to_projected
 
     weights_proj = regrid_dataarray_to_projected(weights, ctx)
     plugin_proj = ApplyNeighbourhoodProcessingWithAMask(

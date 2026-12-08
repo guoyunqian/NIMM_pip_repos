@@ -38,8 +38,8 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
-from utils.conf_ini import overlay_none
+from ancillary.utils.merge_params import merge_params
+from ancillary.utils.conf_ini import overlay_none
 
 
 @merge_params()
@@ -94,7 +94,7 @@ def process(
     dx = _over['dx']
     dy = _over['dy']
     output_path = _over['output_path']
-    from radar_echo_classification.src.echo_class import SteinerConvStratPlugin
+    from diagnose_nowcast.radar_echo_classification.src.echo_class import SteinerConvStratPlugin
 
     refl = meb.read_griddata_from_nc(refl_path)
     plugin = SteinerConvStratPlugin(
@@ -109,7 +109,7 @@ def process(
     )
     result = plugin(refl)
     if output_path is not None:
-        from radar_echo_classification.cli import save_echo_class_grid_to_netcdf
+        from diagnose_nowcast.radar_echo_classification.cli import save_echo_class_grid_to_netcdf
 
         save_echo_class_grid_to_netcdf(result, output_path)
     return result

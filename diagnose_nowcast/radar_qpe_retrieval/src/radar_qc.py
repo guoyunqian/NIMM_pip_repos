@@ -41,13 +41,13 @@ from numpy.lib.stride_tricks import sliding_window_view
 from scipy import ndimage
 from scipy.integrate import cumulative_trapezoid
 
-from radar_qpe_retrieval.src.utils.polar_grid import (
+from diagnose_nowcast.radar_qpe_retrieval.src.utils.polar_grid import (
     layers_to_meteva_volume,
     radar_frequency_hz,
     select_grid_level,
 )
-from radar_qpe_retrieval.src.utils.standard_data import StandardDataLite
-from radar_qpe_retrieval.utils.base_plugin import BasePlugin
+from diagnose_nowcast.radar_qpe_retrieval.src.utils.standard_data import StandardDataLite
+from diagnose_nowcast.radar_qpe_retrieval.utils.base_plugin import BasePlugin
 
 # 基数据产品名 → 扫描场名
 PRODUCT_FIELDS = {

@@ -13,7 +13,7 @@ import xarray as xr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from neighbourhood_probability_processing.src.nbhood import (
+from probability.neighbourhood_probability_processing.src.nbhood import (
     BaseNeighbourhoodProcessing,
     GeneratePercentilesFromANeighbourhood,
     NeighbourhoodProcessing,
@@ -476,7 +476,7 @@ class TestGeographicRegridPath:
     def test_projected_input_skips_geographic_regrid(self):
         """投影米制输入（距离单位）不应触发经纬适配。"""
         data = make_dataarray(np.ones((5, 5), dtype=np.float32))
-        from neighbourhood_probability_processing.src.utils._regrid import (
+        from probability.neighbourhood_probability_processing.src.utils._regrid import (
             is_geographic_spatial_dataarray,
             is_projected_spatial_dataarray,
         )
@@ -486,7 +486,7 @@ class TestGeographicRegridPath:
 
     def test_geographic_full_path_matches_adapted_laea_projected_path(self):
         """经纬完整路径 ≡ 同一场挂在适配 LAEA 米轴上的投影路径（数值自洽）。"""
-        from neighbourhood_probability_processing.src.utils._regrid import (
+        from probability.neighbourhood_probability_processing.src.utils._regrid import (
             is_projected_spatial_dataarray,
             prepare_geographic_input,
         )
@@ -513,7 +513,7 @@ class TestGeographicRegridPath:
 
     def test_geographic_with_mask_matches_adapted_laea_path(self):
         """带外部掩码时，经纬完整路径仍与适配米轴投影路径数值一致。"""
-        from neighbourhood_probability_processing.src.utils._regrid import prepare_geographic_input
+        from probability.neighbourhood_probability_processing.src.utils._regrid import prepare_geographic_input
 
         values = np.arange(7 * 7, dtype=np.float32).reshape(7, 7)
         data = make_geographic_dataarray(values)
@@ -537,7 +537,7 @@ class TestGeographicRegridPath:
 
     def test_percentile_geographic_matches_adapted_laea_path(self):
         """百分位插件：经纬完整路径 ≡ 适配 LAEA 米轴投影路径。"""
-        from neighbourhood_probability_processing.src.utils._regrid import prepare_geographic_input
+        from probability.neighbourhood_probability_processing.src.utils._regrid import prepare_geographic_input
 
         values = np.arange(7 * 7, dtype=np.float32).reshape(7, 7)
         data = make_geographic_dataarray(values)
@@ -558,8 +558,8 @@ class TestGeographicRegridPath:
 
     def test_adapted_laea_spacing_yields_expected_grid_cells(self):
         """适配后米制格距应对半径给出可预期的格点数。"""
-        from neighbourhood_probability_processing.src.utils._grid import _distance_to_number_of_grid_cells
-        from neighbourhood_probability_processing.src.utils._regrid import build_geographic_regrid_context
+        from probability.neighbourhood_probability_processing.src.utils._grid import _distance_to_number_of_grid_cells
+        from probability.neighbourhood_probability_processing.src.utils._regrid import build_geographic_regrid_context
 
         data = make_geographic_dataarray(np.ones((7, 7), dtype=np.float32))
         ctx = build_geographic_regrid_context(data)

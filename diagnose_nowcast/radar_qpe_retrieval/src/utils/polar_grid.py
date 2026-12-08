@@ -14,7 +14,7 @@ import pandas as pd
 import meteva_base as meb
 import xarray as xr
 
-from radar_qpe_retrieval.src.utils.grid_2d import grid_2d
+from diagnose_nowcast.radar_qpe_retrieval.src.utils.grid_2d import grid_2d
 
 
 def radar_frequency_hz(radar_file) -> float | None:

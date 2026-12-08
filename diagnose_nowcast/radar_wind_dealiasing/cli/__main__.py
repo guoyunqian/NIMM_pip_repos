@@ -4,7 +4,7 @@ import importlib
 import sys
 
 from .radar_wind_dealiasing_cli import process as primary
-from utils.merge_params import parse_kv_argv
+from ancillary.utils.merge_params import parse_kv_argv
 
 _COMMANDS = {
     'region_dealias': 'radar_wind_dealiasing_cli',

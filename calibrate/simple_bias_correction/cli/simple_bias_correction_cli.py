@@ -43,7 +43,7 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 @merge_params(casters={"bias_paths": "list_keep"})
@@ -79,7 +79,7 @@ def process(
     xr.DataArray
         订正后的预报。
     """
-    from simple_bias_correction.src.simple_bias_correction import ApplyBiasCorrection
+    from calibrate.simple_bias_correction.src.simple_bias_correction import ApplyBiasCorrection
 
     # 避免 meb 默认合理值范围误伤风速等诊断量
     valid_val = (-np.inf, np.inf, np.nan)

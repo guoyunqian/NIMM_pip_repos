@@ -13,7 +13,7 @@ import numpy as np
 import xarray as xr
 from numpy import ndarray
 
-from neighbourhood_probability_processing.src.utils._grid import _convert_coord_values
+from probability.neighbourhood_probability_processing.src.utils._grid import _convert_coord_values
 
 def apply_missing_fill(
     values: np.ndarray,

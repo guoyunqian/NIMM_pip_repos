@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from time_lagging.util.meteva_data import (
+from probability.time_lagging.util.meteva_data import (
     cycle_shift,
     ensure_grid,
     ensure_station,
@@ -129,7 +129,7 @@ class GenerateTimeLaggedEnsemble:
 
 def time_lag(*datasets):
     """合并时间滞后集合，返回格点或站点表。"""
-    from time_lagging.src.time_lagging_plugin import TimeLaggingPlugin
+    from probability.time_lagging.src.time_lagging_plugin import TimeLaggingPlugin
 
     return TimeLaggingPlugin().process(*datasets)
 

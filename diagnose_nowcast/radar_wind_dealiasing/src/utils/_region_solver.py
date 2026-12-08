@@ -13,8 +13,8 @@ import scipy.ndimage as ndimage
 import xarray as xr
 from scipy.optimize import fmin_l_bfgs_b
 
-from radar_wind_dealiasing.src.grid_gate_filter import _as_2d_array
-from radar_wind_dealiasing.src.utils._fast_edge_finder import _fast_edge_finder
+from diagnose_nowcast.radar_wind_dealiasing.src.grid_gate_filter import _as_2d_array
+from diagnose_nowcast.radar_wind_dealiasing.src.utils._fast_edge_finder import _fast_edge_finder
 
 
 class _RegionTracker:

@@ -13,7 +13,7 @@ from pathlib import Path
 from clize.parser import value_converter
 from clize.runner import Clize
 from clize.runner import SubcommandDispatcher, run
-from utils.data_prepare_plugin import prepare_dataset
+from ancillary.utils.data_prepare_plugin import prepare_dataset
 
 
 def _bootstrap_paths():

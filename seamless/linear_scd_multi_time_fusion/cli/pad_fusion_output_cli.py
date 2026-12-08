@@ -8,13 +8,14 @@ import sys
 _CLI_DIR = os.path.dirname(os.path.abspath(__file__))
 _ROOT_DIR = os.path.dirname(_CLI_DIR)
 _PARENT = os.path.dirname(_ROOT_DIR)
-for _p in (_PARENT, _ROOT_DIR):
+_REPO_ROOT = os.path.dirname(_PARENT)
+for _p in (_REPO_ROOT, _ROOT_DIR):
     if _p in sys.path:
         sys.path.remove(_p)
     sys.path.insert(0, _p)
 
 from .linear_scd_multi_time_fusion_cli import _history
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 @merge_params()
@@ -42,7 +43,7 @@ def process(
     output_source=None,
 ):
     """合并配置后补齐融合文件。"""
-    from linear_scd_multi_time_fusion.src.padding_workflow import process as pad_process
+    from seamless.linear_scd_multi_time_fusion.src.padding_workflow import process as pad_process
 
     pad_process(
         history_range=_history(history_range),

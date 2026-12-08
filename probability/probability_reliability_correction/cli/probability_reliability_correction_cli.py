@@ -39,7 +39,7 @@ _bootstrap_paths()
 import pandas as pd
 import xarray as xr
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 @merge_params(casters={"reliability_table_paths": "list_keep"})
@@ -68,12 +68,12 @@ def process(
     xr.DataArray 或 pd.DataFrame
         订正后的概率场。
     """
-    from probability_reliability_correction.cli.io import (
+    from probability.probability_reliability_correction.cli.io import (
         read_forecast_or_truth,
         read_reliabilities,
         write_result,
     )
-    from probability_reliability_correction.src.reliability_calibration import (
+    from probability.probability_reliability_correction.src.reliability_calibration import (
         ApplyReliabilityCalibration,
     )
 

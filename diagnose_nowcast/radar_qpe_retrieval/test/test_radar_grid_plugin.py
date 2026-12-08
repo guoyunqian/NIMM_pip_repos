@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from radar_qpe_retrieval.src.radar_grid import RadarGridPlugin, RadarGridResult
-from radar_qpe_retrieval.test._data import RADAR_FILE as DATA, needs_radar
+from diagnose_nowcast.radar_qpe_retrieval.src.radar_grid import RadarGridPlugin, RadarGridResult
+from diagnose_nowcast.radar_qpe_retrieval.test._data import RADAR_FILE as DATA, needs_radar
 
 
 needs_data = needs_radar
@@ -35,7 +35,7 @@ def test_grid_plugin_levels_and_volumes():
 @needs_data
 def test_grid_plugin_does_not_quality_control():
     """无质控：REF 不会因 ρhv / 阈值被剔除，有效格点数应不少于质控路径。"""
-    from radar_qpe_retrieval.src.radar_qc import PolarRadarQCPlugin
+    from diagnose_nowcast.radar_qpe_retrieval.src.radar_qc import PolarRadarQCPlugin
 
     kw = dict(resolution=(150, 150), drange=80, sweep=0)
     raw = RadarGridPlugin(fields=("REF",), **kw).process(DATA).levels["REF"]

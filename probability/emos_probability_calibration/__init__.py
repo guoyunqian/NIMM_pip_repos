@@ -1,13 +1,12 @@
 # EMOS probability calibration package.
 
-# Ensure shared utils under ancillary/ is importable as top-level ``utils``.
-# Appended (not prepended) so a package-local ``utils`` still wins when the
-# package root is first on sys.path.
+# Ensure repository root is on sys.path so category dirs are PEP 420 namespaces
+# (e.g. ``import downscale.orographic_temperature_downscaling``).
 import os as _os
 import sys as _sys
-_ancillary = _os.path.normpath(
-    _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "ancillary")
+_repo_root = _os.path.normpath(
+    _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..")
 )
-if _os.path.isdir(_ancillary) and _ancillary not in _sys.path:
-    _sys.path.append(_ancillary)
-del _os, _sys, _ancillary
+if _os.path.isdir(_repo_root) and _repo_root not in _sys.path:
+    _sys.path.insert(0, _repo_root)
+del _os, _sys, _repo_root

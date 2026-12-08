@@ -14,7 +14,7 @@ from typing import Iterable, List, Optional, Sequence, Tuple, Union
 import numpy as np
 import pandas as pd
 
-from probability_reliability_correction.src.utils._reliability import TABLE_ROW_NAMES
+from probability.probability_reliability_correction.src.utils._reliability import TABLE_ROW_NAMES
 
 try:
     from meteva_base.basicdata.sta_data import sta_data as meb_sta_data

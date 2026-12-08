@@ -14,7 +14,7 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from orographic_wind_downscaling.src.wind_downscaling import EARTH_RADIUS_M, RoughnessCorrection
+from downscale.orographic_wind_downscaling.src.wind_downscaling import EARTH_RADIUS_M, RoughnessCorrection
 
 MODRES_M = 4000.0
 COMPARE_ATOL = 1.0e-5

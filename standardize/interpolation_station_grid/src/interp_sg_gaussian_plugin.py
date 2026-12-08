@@ -20,7 +20,7 @@ import meteva_base as meb
 import numpy as np
 from scipy.spatial import cKDTree
 
-from utils.base_plugin import PostProcessingPlugin
+from ancillary.utils.base_plugin import PostProcessingPlugin
 
 
 def _ensure_interpolation_grid_grid_on_path() -> None:
@@ -36,7 +36,7 @@ def _ensure_interpolation_grid_grid_on_path() -> None:
 
 _ensure_interpolation_grid_grid_on_path()
 
-from interp_gg_linear_plugin import InterpGgLinear  # noqa: E402
+from standardize.interpolation_grid_grid.src.interp_gg_linear_plugin import InterpGgLinear  # noqa: E402
 
 
 class InterpSgGaussian(PostProcessingPlugin):

@@ -10,7 +10,7 @@
 
 示例::
 
-    from utils.pressure_to_height_plugin import (
+    from ancillary.utils.pressure_to_height_plugin import (
         PressureToHeightPlugin,
         pressure_field_from_levels,
         read_pressure_levels,
@@ -45,7 +45,7 @@ from typing import Sequence, Tuple, Union
 import numpy as np
 import xarray as xr
 
-from utils.base_plugin import BasePlugin
+from ancillary.utils.base_plugin import BasePlugin
 
 ArrayLike = Union[xr.DataArray, np.ndarray]
 

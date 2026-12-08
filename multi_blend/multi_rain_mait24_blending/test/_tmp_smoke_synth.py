@@ -21,11 +21,11 @@ for p in (str(CAT), str(REPO / "ancillary"), str(REPO / "standardize")):
 
 import numpy as np
 
-from multi_rain_mait24_blending.src.mait_24_plugin import (
+from multi_blend.multi_rain_mait24_blending.src.mait_24_plugin import (
     DataFlgProcess,
     StationDataInterp2GridDataProcess,
 )
-from multi_rain_mait24_blending.src.utils.util_new import StationDataArray
+from multi_blend.multi_rain_mait24_blending.src.utils.util_new import StationDataArray
 
 
 def _fake_grid(n=8, res=1.0, slon=100.0, slat=30.0, fill=1.0):
@@ -80,7 +80,7 @@ def check_data_flg_plugin():
 
 
 def check_cli_callable():
-    import multi_rain_mait24_blending.cli.multi_rain_mait24_blending_cli as cli
+    import multi_blend.multi_rain_mait24_blending.cli.multi_rain_mait24_blending_cli as cli
 
     assert callable(cli.process)
     fn = cli.process
@@ -95,7 +95,7 @@ def check_cli_callable():
 
 
 def check_cli_plugins_exported():
-    import multi_rain_mait24_blending.cli.multi_rain_mait24_blending_cli as cli
+    import multi_blend.multi_rain_mait24_blending.cli.multi_rain_mait24_blending_cli as cli
 
     assert hasattr(cli, "AnalysisTsWeightProcess")
     assert hasattr(cli, "StationDataInterp2GridDataProcess")

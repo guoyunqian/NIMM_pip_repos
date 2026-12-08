@@ -18,10 +18,10 @@ from pathlib import Path as _BpPath
 _bp_root = str(_BpPath(__file__).resolve().parents[1])
 if _bp_root not in _bp_sys.path:
     _bp_sys.path.insert(0, _bp_root)
-from utils.base_plugin import BasePlugin
+from ancillary.utils.base_plugin import BasePlugin
 from improver.utilities.cube_checker import check_for_x_and_y_axes
 
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
@@ -29,7 +29,7 @@ _PKG_PARENT = str(_Path(__file__).resolve().parents[2])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from coordinate_projection_transform.src.utils.cpt_utils import (
+from standardize.coordinate_projection_transform.src.utils.cpt_utils import (
     make_lonlat_coords,
     regrid_cube_cartopy,
     source_xy_sig,

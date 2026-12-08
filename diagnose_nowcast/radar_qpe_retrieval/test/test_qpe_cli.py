@@ -17,8 +17,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from radar_qpe_retrieval.cli.radar_qpe_retrieval_cli import process
-from radar_qpe_retrieval.src.qpe import QPEPlugin
+from diagnose_nowcast.radar_qpe_retrieval.cli.radar_qpe_retrieval_cli import process
+from diagnose_nowcast.radar_qpe_retrieval.src.qpe import QPEPlugin
 
 # Z9010 的 refl / kdp 体扫网格也在 cli_input 下，由 conftest.z9010_inputs 提供（缺失时从基数据生成）。
 INPUT_DIR = Path(__file__).resolve().parents[1] / "test_data" / "qpe" / "cli_input"

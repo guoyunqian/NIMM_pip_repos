@@ -10,12 +10,12 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from radar_echo_classification.src.echo_class import (
+from diagnose_nowcast.radar_echo_classification.src.echo_class import (
     ConvStratRautPlugin,
     FeatureDetectionPlugin,
     SteinerConvStratPlugin,
 )
-from radar_echo_classification.src.utils._equidistant import (
+from diagnose_nowcast.radar_echo_classification.src.utils._equidistant import (
     EquidistantMapper,
     maybe_equidistant,
 )

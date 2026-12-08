@@ -12,8 +12,8 @@ for _path in (str(_TEMP), str(_ROOT)):
     if _path not in sys.path:
         sys.path.insert(0, _path)
 
-from utils.base_plugin import BasePlugin
-from time_lagging.src.time_lagging import GenerateTimeLaggedEnsemble
+from ancillary.utils.base_plugin import BasePlugin
+from probability.time_lagging.src.time_lagging import GenerateTimeLaggedEnsemble
 
 
 class TimeLaggingPlugin(BasePlugin):

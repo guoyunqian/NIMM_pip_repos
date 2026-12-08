@@ -12,7 +12,7 @@
 
 同一套整合也以装饰器形式提供，可直接挂在入口函数上::
 
-from utils.cli_base import merge_params
+from ancillary.utils.cli_base import merge_params
 
     @merge_params()  # 默认子模块 resource/conf.ini
     def process(plugin=None, config=None, pro_count: int = 8):

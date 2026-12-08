@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from probability_reliability_correction.cli import io as cli_io
-from probability_reliability_correction.src.utils._station import (
+from probability.probability_reliability_correction.cli import io as cli_io
+from probability.probability_reliability_correction.src.utils._station import (
     RELIABILITY_LONG_COLUMNS,
     SPATIAL_KIND_AGGREGATED,
     AGGREGATED_STATION_ID,

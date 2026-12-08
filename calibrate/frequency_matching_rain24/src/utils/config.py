@@ -1,5 +1,5 @@
 ##################################算法参数##################################
-from frequency_matching_rain24.src.utils.util_env import get_runtime_config
+from calibrate.frequency_matching_rain24.src.utils.util_env import get_runtime_config
 
 _runtime = get_runtime_config()
 res = _runtime["res"]

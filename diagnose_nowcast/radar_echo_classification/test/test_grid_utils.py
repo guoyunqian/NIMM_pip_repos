@@ -12,8 +12,8 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from radar_echo_classification.src.echo_class import steiner_conv_strat
-from radar_echo_classification.src.utils._grid_utils import (
+from diagnose_nowcast.radar_echo_classification.src.echo_class import steiner_conv_strat
+from diagnose_nowcast.radar_echo_classification.src.utils._grid_utils import (
     EARTH_METRES_PER_DEGREE,
     _get_dx_dy,
     get_xy_in_meters,

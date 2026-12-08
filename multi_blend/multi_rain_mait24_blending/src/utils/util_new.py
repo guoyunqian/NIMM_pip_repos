@@ -18,7 +18,7 @@ import multiprocessing as mp
 from multiprocessing import Pool
 # from nimm import PostProcessingPlugin
 
-from multi_rain_mait24_blending.src.utils.util_context import RunContext
+from multi_blend.multi_rain_mait24_blending.src.utils.util_context import RunContext
 
 from PIL import Image
 

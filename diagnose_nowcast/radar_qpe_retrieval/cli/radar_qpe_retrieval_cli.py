@@ -4,13 +4,13 @@
 # Distributed under the terms of the GPL V3 License.
 """QPE 命令行。
 
-在所属类别目录执行（或 ``python -m utils.nimm_cli``）（默认即本入口；质控 / 网格化次入口见 ``cli=qc`` / ``cli=grid``）::
+在所属类别目录执行（或 ``python -m ancillary.utils.nimm_cli``）（默认即本入口；质控 / 网格化次入口见 ``cli=qc`` / ``cli=grid``）::
 
-    python -m radar_qpe_retrieval method=z refl_path=PATH [output_path=PATH]
+    python -m diagnose_nowcast.radar_qpe_retrieval method=z refl_path=PATH [output_path=PATH]
 
 Python::
 
-    from radar_qpe_retrieval.cli.radar_qpe_retrieval_cli import process
+    from diagnose_nowcast.radar_qpe_retrieval.cli.radar_qpe_retrieval_cli import process
     process(method="z", refl_path="PATH")
 """
 
@@ -38,8 +38,8 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
-from utils.conf_ini import overlay_none
+from ancillary.utils.merge_params import merge_params
+from ancillary.utils.conf_ini import overlay_none
 
 
 @merge_params()
@@ -130,8 +130,8 @@ def process(
     thresh = _over['thresh']
     thresh_max = _over['thresh_max']
     output_path = _over['output_path']
-    from radar_qpe_retrieval.src.qpe import QPEPlugin
-    from radar_qpe_retrieval.utils.grid_io import save_meteva_grid_to_netcdf
+    from diagnose_nowcast.radar_qpe_retrieval.src.qpe import QPEPlugin
+    from diagnose_nowcast.radar_qpe_retrieval.utils.grid_io import save_meteva_grid_to_netcdf
 
     refl = meb.read_griddata_from_nc(refl_path) if refl_path is not None else None
     kdp = meb.read_griddata_from_nc(kdp_path) if kdp_path is not None else None

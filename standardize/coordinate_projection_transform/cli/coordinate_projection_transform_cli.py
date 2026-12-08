@@ -23,7 +23,7 @@ for _p in (_SRC_DIR, _CLI_DIR, _ROOT_DIR):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 _MODES = ("lonlat-to-equal", "equal-to-lonlat")
 _MODE_ALIASES = {
@@ -102,11 +102,11 @@ def _save_cube(result, output):
     return result
 
 
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
-_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+_PKG_PARENT = str(_Path(__file__).resolve().parents[3])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
@@ -114,9 +114,9 @@ def _process_lonlat_to_equal(cfg):
     import iris
 
     if cfg["backend"] == "iris":
-        from coordinate_projection_transform.src.cube_lonlat_to_equal import CubeLonlatToEqual as Plugin
+        from standardize.coordinate_projection_transform.src.cube_lonlat_to_equal import CubeLonlatToEqual as Plugin
     else:
-        from coordinate_projection_transform.src.cube_lonlat_to_equal_cartopy import CubeLonlatToEqualCartopy as Plugin
+        from standardize.coordinate_projection_transform.src.cube_lonlat_to_equal_cartopy import CubeLonlatToEqualCartopy as Plugin
 
     cube_in = iris.load_cube(cfg["source_cube"])
     result = Plugin(
@@ -133,9 +133,9 @@ def _process_equal_to_lonlat(cfg):
     import iris
 
     if cfg["backend"] == "iris":
-        from coordinate_projection_transform.src.cube_equal_to_lonlat import CubeEqualToLonlat as Plugin
+        from standardize.coordinate_projection_transform.src.cube_equal_to_lonlat import CubeEqualToLonlat as Plugin
     else:
-        from coordinate_projection_transform.src.cube_equal_to_lonlat_cartopy import CubeEqualToLonlatCartopy as Plugin
+        from standardize.coordinate_projection_transform.src.cube_equal_to_lonlat_cartopy import CubeEqualToLonlatCartopy as Plugin
 
     cube_in = iris.load_cube(cfg["source_cube"])
     result = Plugin(

@@ -29,9 +29,9 @@ import meteva_base as meb
 import numpy as np
 import xarray as xr
 
-from radar_qpe_retrieval.utils.base_plugin import PostProcessingPlugin
-from radar_qpe_retrieval.src.utils._freq import get_coeff_ra, get_coeff_rkdp
-from radar_qpe_retrieval.src.utils._grid import rebuild_to_meb_griddata
+from diagnose_nowcast.radar_qpe_retrieval.utils.base_plugin import PostProcessingPlugin
+from diagnose_nowcast.radar_qpe_retrieval.src.utils._freq import get_coeff_ra, get_coeff_rkdp
+from diagnose_nowcast.radar_qpe_retrieval.src.utils._grid import rebuild_to_meb_griddata
 
 
 class QPEPlugin(PostProcessingPlugin):

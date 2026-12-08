@@ -41,8 +41,8 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
-from utils.conf_ini import overlay_none
+from ancillary.utils.merge_params import merge_params
+from ancillary.utils.conf_ini import overlay_none
 
 
 def _as_height_list(heights) -> Optional[List[float]]:
@@ -97,7 +97,7 @@ def process(
     })
     heights = _as_height_list(_over['heights'])
     output_path = _over['output_path']
-    from radar_echo_classification.src.cappi import ElevationToCAPPIPlugin
+    from diagnose_nowcast.radar_echo_classification.src.cappi import ElevationToCAPPIPlugin
 
     # 读入
     volume = meb.read_griddata_from_nc(volume_path)
@@ -110,7 +110,7 @@ def process(
     result = plugin(volume)
     # 写出 NetCDF
     if output_path is not None:
-        from radar_echo_classification.cli import save_echo_class_grid_to_netcdf
+        from diagnose_nowcast.radar_echo_classification.cli import save_echo_class_grid_to_netcdf
 
         save_echo_class_grid_to_netcdf(result, output_path)
     return result

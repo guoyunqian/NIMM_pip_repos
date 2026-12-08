@@ -7,7 +7,7 @@ import pytest
 import xarray as xr
 from numpy.testing import assert_allclose, assert_array_equal
 
-from probability_reliability_correction import (
+from probability.probability_reliability_correction import (
     AggregateReliabilityCalibrationTables,
     ApplyReliabilityCalibration,
     ConstructReliabilityCalibrationTables,

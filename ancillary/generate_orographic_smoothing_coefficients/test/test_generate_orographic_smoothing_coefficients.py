@@ -16,10 +16,10 @@ import xarray as xr
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "improver-1.18.7"))
 
-from generate_orographic_smoothing_coefficients.src.generate_orographic_smoothing_coefficients import (  # noqa: E402
+from ancillary.generate_orographic_smoothing_coefficients.src.generate_orographic_smoothing_coefficients import (  # noqa: E402
     OrographicSmoothingCoefficients,
 )
-from generate_orographic_smoothing_coefficients.src.utils._gradient import (  # noqa: E402
+from ancillary.generate_orographic_smoothing_coefficients.src.utils._gradient import (  # noqa: E402
     DEFAULT_SPHERE_RADIUS_M,
     adjacent_gradients_projected,
 )

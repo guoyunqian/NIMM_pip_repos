@@ -3,7 +3,7 @@
 import importlib
 import sys
 
-from utils.merge_params import parse_kv_argv
+from ancillary.utils.merge_params import parse_kv_argv
 
 _COMMANDS = {
     "clearsky": "generate_derived_solar_fields_cli",

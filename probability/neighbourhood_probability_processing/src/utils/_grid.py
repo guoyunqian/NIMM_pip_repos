@@ -17,7 +17,7 @@ import xarray as xr
 from cf_units import Unit
 from numpy import ndarray
 
-from neighbourhood_probability_processing.src.utils._regrid import is_projected_spatial_dataarray
+from probability.neighbourhood_probability_processing.src.utils._regrid import is_projected_spatial_dataarray
 
 
 def _convert_coord_values(

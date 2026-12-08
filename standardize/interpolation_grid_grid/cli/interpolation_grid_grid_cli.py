@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """格点→格点融合 CLI：``method`` 选择 linear、nearest、cubic、conservative。
 
-命令行（在所属类别目录执行（或 ``python -m utils.nimm_cli``））::
+命令行（在所属类别目录执行（或 ``python -m ancillary.utils.nimm_cli``））::
 
-    python -m interpolation_grid_grid method=linear grid=a.nc domain=20,50,70,140,0.1,0.1
-    python -m utils.nimm_cli interpolation_grid_grid method=conservative grid=a.nc domain=20,50,70,140,0.25,0.25 mdtol=0.5 spherical=true
+    python -m standardize.interpolation_grid_grid method=linear grid=a.nc domain=20,50,70,140,0.1,0.1
+    python -m ancillary.utils.nimm_cli interpolation_grid_grid method=conservative grid=a.nc domain=20,50,70,140,0.25,0.25 mdtol=0.5 spherical=true
 
 或在本包目录执行::
 
@@ -31,14 +31,14 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 # 延迟导入：bootstrap 后再取统一入口的校验
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
-_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+_PKG_PARENT = str(_Path(__file__).resolve().parents[3])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
@@ -121,7 +121,7 @@ def process(
     """合参后校验 → 按 ``method`` 调用插值插件 → 可选写出 Micaps4。"""
     _ = config  # 仅由 @merge_params 消费，用于切换输入配置 ini
 
-    from interpolation_grid_grid.src.interp_gg_plugin import InterpGg
+    from standardize.interpolation_grid_grid.src.interp_gg_plugin import InterpGg
 
     method_name = InterpGg._normalize_method(method)
 

@@ -17,20 +17,20 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from radar_echo_classification.src.utils._echo_class import _feature_detection, steiner_class_buff
-from radar_echo_classification.src.utils._echo_class_wt import (
+from diagnose_nowcast.radar_echo_classification.src.utils._echo_class import _feature_detection, steiner_class_buff
+from diagnose_nowcast.radar_echo_classification.src.utils._echo_class_wt import (
     calc_scale_break,
     conv_wavelet_sum,
     label_classes,
 )
-from radar_echo_classification.src.utils._hydro_utils import (
+from diagnose_nowcast.radar_echo_classification.src.utils._hydro_utils import (
     _assign_to_class,
     _compute_coeff_transform,
     _get_mass_centers,
     _standardize,
 )
 
-from radar_echo_classification.src.echo_class import (
+from diagnose_nowcast.radar_echo_classification.src.echo_class import (
     conv_strat_raut,
     feature_detection,
     hydroclass_semisupervised,

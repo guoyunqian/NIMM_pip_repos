@@ -41,8 +41,8 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
-from utils.conf_ini import overlay_none
+from ancillary.utils.merge_params import merge_params
+from ancillary.utils.conf_ini import overlay_none
 
 
 def _as_number_list(value, kind):
@@ -115,8 +115,8 @@ def process(
     weights_path = _over['weights_path']
     output_path = _over['output_path']
     lead_times = _over['lead_times']
-    from neighbourhood_probability_processing.src.utils._helpers import radius_by_lead_time
-    from neighbourhood_probability_processing.src.use_nbhood import ApplyNeighbourhoodProcessingWithAMask
+    from probability.neighbourhood_probability_processing.src.utils._helpers import radius_by_lead_time
+    from probability.neighbourhood_probability_processing.src.use_nbhood import ApplyNeighbourhoodProcessingWithAMask
 
     input_data = meb.checkout_griddata(
         meb.read_griddata_from_nc(input_data_path),

@@ -4,7 +4,7 @@
 ``process`` 只排任务。一个任务在 ``_process``：读入 → ``FFTMergePlugin.process`` → 写出。
 ``pro_count>1`` 时用 ``SimpleParallelTool``，否则串行。显式 ``is_multi=False`` 强制串行。
 
-由 ``python -m wind_fft_blending`` 或 ``python -m utils.nimm_cli wind_fft_blending`` 启动。
+由 ``python -m multi_blend.wind_fft_blending`` 或 ``python -m ancillary.utils.nimm_cli wind_fft_blending`` 启动。
 """
 from __future__ import annotations
 
@@ -22,17 +22,17 @@ for _p in (_SRC_DIR, _ROOT_DIR):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from utils.merge_params import merge_params
-from utils.multipro_plugin import SimpleParallelTool
-# 带包名导入需要所属类别目录在 sys.path 上
+from ancillary.utils.merge_params import merge_params
+from ancillary.utils.multipro_plugin import SimpleParallelTool
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
-_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+_PKG_PARENT = str(_Path(__file__).resolve().parents[3])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from wind_fft_blending.src.utils.util_env import PRESET
+from multi_blend.wind_fft_blending.src.utils.util_env import PRESET
 
 
 def _pkg_path(path: str) -> str:
@@ -161,7 +161,7 @@ def _process(
         return False
 
     from meteva import base as meb
-    from wind_fft_blending.src.wind_fft_blending_plugin import FFTMergePlugin
+    from multi_blend.wind_fft_blending.src.wind_fft_blending_plugin import FFTMergePlugin
 
     os.makedirs(output_dir, exist_ok=True)
     prefix = str(output_prefix).strip() or "fft_merge"

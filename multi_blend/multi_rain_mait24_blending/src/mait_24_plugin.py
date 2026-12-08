@@ -4,8 +4,8 @@ import numpy as np
 import datetime
 import meteva_base as meb
 # from nimm import PostProcessingPlugin
-from utils.base_plugin import PostProcessingPlugin
-# 带包名导入需要所属类别目录在 sys.path 上
+from ancillary.utils.base_plugin import PostProcessingPlugin
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
@@ -13,8 +13,8 @@ _PKG_PARENT = str(_Path(__file__).resolve().parents[2])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from multi_rain_mait24_blending.src.utils.util_context import RunContext
-from multi_rain_mait24_blending.src.utils.util_new import copy_data, MetevaFrequencyMatch, data0_str, get_ts, StationDataArray, \
+from multi_blend.multi_rain_mait24_blending.src.utils.util_context import RunContext
+from multi_blend.multi_rain_mait24_blending.src.utils.util_new import copy_data, MetevaFrequencyMatch, data0_str, get_ts, StationDataArray, \
     MetevaSpatialAnalisis, bilinear_interpolation_from_grid_data
 
 
@@ -400,11 +400,7 @@ class StationDataInterp2GridDataProcess(PostProcessingPlugin):
         """
         import os
         import sys
-
-        from utils.pkg_layout import ensure_packages
-
-        ensure_packages("interpolation_station_grid")
-        from interp_sg_cressman_plugin import InterpSgCressman
+        from standardize.interpolation_station_grid.src.interp_sg_cressman_plugin import InterpSgCressman
 
         cur = np.asarray(grd.data, dtype=float).T.copy()
         lon = np.asarray(grd.lon, dtype=float)

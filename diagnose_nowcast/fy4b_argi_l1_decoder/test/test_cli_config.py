@@ -74,7 +74,7 @@ def test_single_requires_input_hdf() -> None:
 
 
 def test_batch_priority_explicit_over_ini_over_default(tmp_path, monkeypatch) -> None:
-    import fy4b_argi_l1_decoder.src.fy4_batch_latlon_channel_plugin as batch_mod
+    import diagnose_nowcast.fy4b_argi_l1_decoder.src.fy4_batch_latlon_channel_plugin as batch_mod
 
     plugin = _recorder([])
     monkeypatch.setattr(batch_mod, "FY4BatchLatLonChannelPlugin", plugin)
@@ -106,7 +106,7 @@ def test_batch_priority_explicit_over_ini_over_default(tmp_path, monkeypatch) ->
 
 
 def test_single_output_dir_is_optional_and_relative_path_uses_package_root(monkeypatch) -> None:
-    import fy4b_argi_l1_decoder.src.fy4_latlon_channel_plugin as single_mod
+    import diagnose_nowcast.fy4b_argi_l1_decoder.src.fy4_latlon_channel_plugin as single_mod
 
     plugin = _recorder([])
     monkeypatch.setattr(single_mod, "FY4LatLonChannelPlugin", plugin)

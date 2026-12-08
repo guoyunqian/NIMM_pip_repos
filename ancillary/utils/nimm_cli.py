@@ -10,14 +10,14 @@
 数字前缀包（如 ``00_blend``）若 ``{包名}_cli.py`` 不可作
 Python 模块名，则用下表别名或去掉前缀数字后的 ``{stem}_cli.py``。
 
-在仓库根（类别目录布局）::
+在仓库根（类别为 PEP 420 命名空间）::
 
-    python -m utils.nimm_cli
-    python -m utils.nimm_cli frequency_matching_rain24 pro_count=1
-    python -m utils.nimm_cli 00_blend
-    python -m utils.nimm_cli coordinate_projection_transform cli=cartopy mode=lonlat-to-equal source_cube=...
+    python -m ancillary.utils.nimm_cli
+    python -m ancillary.utils.nimm_cli frequency_matching_rain24 pro_count=1
+    python -m ancillary.utils.nimm_cli 00_blend
+    python -m ancillary.utils.nimm_cli coordinate_projection_transform cli=cartopy mode=lonlat-to-equal source_cube=...
 
-也可在各类别目录下用 ``python -m <包名>``（由各包 ``__main__`` 转发到本入口）。
+也可 ``python -m <类别>.<包名>``（由各包 ``__main__`` 转发到本入口）。
 """
 from __future__ import annotations
 
@@ -29,10 +29,10 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from utils.merge_params import parse_kv_argv
-from utils.pkg_layout import (
+from ancillary.utils.merge_params import parse_kv_argv
+from ancillary.utils.pkg_layout import (
     category_dirs,
-    ensure_categories_on_path,
+    ensure_repo_root_on_path,
     package_dir,
     repo_root,
 )
@@ -124,22 +124,12 @@ def _prepare_sys_path(root: Path) -> None:
         for key in list(sys.modules):
             if key == "cli" or key.startswith("cli."):
                 del sys.modules[key]
-    # 类别目录在前，便于 ``from <包名>.src...``；包根置顶以加载本包 ``cli``。
-    cat_s = str(root.parent)
-    if cat_s in sys.path:
-        sys.path.remove(cat_s)
-    sys.path.insert(0, cat_s)
+    # 仓库根在前：类别为命名空间，算法按 ``类别.包名`` 导入；包根置顶供本包 ``cli`` 加载。
+    ensure_repo_root_on_path(_REPO_ROOT)
     root_s = str(root)
     if root_s in sys.path:
         sys.path.remove(root_s)
     sys.path.insert(0, root_s)
-    utils_mod = sys.modules.get("utils")
-    if utils_mod is not None and Path(getattr(utils_mod, "__file__", "") or "").resolve() == (_UTILS_DIR / "__init__.py").resolve():
-        path = list(utils_mod.__path__)
-        for item in (root / "utils", _UTILS_DIR, root / "src" / "utils"):
-            if item.is_dir() and str(item.resolve()) not in path:
-                path.append(str(item.resolve()))
-        utils_mod.__path__ = path
 
 
 def _load(module: str, cli: Optional[str] = None):
@@ -217,7 +207,7 @@ def _print_modules():
         if module not in names and path.is_file() and "@merge_params" in path.read_text(encoding="utf-8"):
             names.append(module)
     names = sorted(set(names))
-    print("用法: python -m utils.nimm_cli <模块名> [cli=次入口] [key=value ...]")
+    print("用法: python -m ancillary.utils.nimm_cli <模块名> [cli=次入口] [key=value ...]")
     print("已挂 @merge_params 的子模块:")
     print("\n".join(f"  {name}" for name in names) if names else "  (无)")
     if extras:
@@ -252,5 +242,5 @@ def nimm_cli(argv=None):
 
 
 if __name__ == "__main__":
-    ensure_categories_on_path(_REPO_ROOT)
+    ensure_repo_root_on_path(_REPO_ROOT)
     raise SystemExit(nimm_cli())

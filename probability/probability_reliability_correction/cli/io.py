@@ -20,8 +20,8 @@ import xarray as xr
 
 import meteva_base as meb
 
-from probability_reliability_correction.src.utils._reliability import validate_reliability_table_meb
-from probability_reliability_correction.src.utils._station import (
+from probability.probability_reliability_correction.src.utils._reliability import validate_reliability_table_meb
+from probability.probability_reliability_correction.src.utils._station import (
     ensure_sta_data,
     validate_reliability_table_sta,
 )

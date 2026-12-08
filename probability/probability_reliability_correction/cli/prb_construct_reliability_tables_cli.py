@@ -38,7 +38,7 @@ _bootstrap_paths()
 import pandas as pd
 import xarray as xr
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 @merge_params(casters={"aggregate_coords": "list_keep"})
@@ -73,8 +73,8 @@ def process(
     xr.Dataset 或 pd.DataFrame
         网格三变量表或站点可靠性长表。
     """
-    from probability_reliability_correction.cli.io import read_forecast_or_truth, write_result
-    from probability_reliability_correction.src.reliability_calibration import (
+    from probability.probability_reliability_correction.cli.io import read_forecast_or_truth, write_result
+    from probability.probability_reliability_correction.src.reliability_calibration import (
         ConstructReliabilityCalibrationTables,
     )
 

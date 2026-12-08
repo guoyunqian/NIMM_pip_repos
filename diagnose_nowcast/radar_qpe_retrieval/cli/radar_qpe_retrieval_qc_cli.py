@@ -6,15 +6,15 @@
 → 极坐标转经纬网格（六维 meteva 网格）→ 可选落盘。产出的 refl / kdp / att 网格
 即 QPE 主入口（``radar_qpe_retrieval_cli``）的输入。
 
-在所属类别目录执行（或 ``python -m utils.nimm_cli``）（``cli=qc`` 选择本入口）::
+在所属类别目录执行（或 ``python -m ancillary.utils.nimm_cli``）（``cli=qc`` 选择本入口）::
 
-    python -m radar_qpe_retrieval cli=qc input_path=PATH refl_output_path=refl.nc kdp_output_path=kdp.nc
-    python -m radar_qpe_retrieval cli=qc input_path=PATH dem_path=DEM att_output_path=att.nc
-    python -m radar_qpe_retrieval cli=qc input_path=PATH min_refl_dbz=20 despeckle=false
+    python -m diagnose_nowcast.radar_qpe_retrieval cli=qc input_path=PATH refl_output_path=refl.nc kdp_output_path=kdp.nc
+    python -m diagnose_nowcast.radar_qpe_retrieval cli=qc input_path=PATH dem_path=DEM att_output_path=att.nc
+    python -m diagnose_nowcast.radar_qpe_retrieval cli=qc input_path=PATH min_refl_dbz=20 despeckle=false
 
 Python::
 
-    from radar_qpe_retrieval.cli.radar_qpe_retrieval_qc_cli import process
+    from diagnose_nowcast.radar_qpe_retrieval.cli.radar_qpe_retrieval_qc_cli import process
     process(input_path="PATH", refl_output_path="refl.nc")
 
 参数由 ``@merge_params(section="qc")`` 与 ``resource/conf.ini`` 的 ``[qc]`` 合并：
@@ -42,7 +42,7 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 @merge_params(section="qc")
@@ -81,8 +81,8 @@ def process(
 
     import meteva_base as meb
 
-    from radar_qpe_retrieval.src.radar_qc import PolarRadarQCPlugin
-    from radar_qpe_retrieval.utils.grid_io import save_meteva_grid_to_netcdf
+    from diagnose_nowcast.radar_qpe_retrieval.src.radar_qc import PolarRadarQCPlugin
+    from diagnose_nowcast.radar_qpe_retrieval.utils.grid_io import save_meteva_grid_to_netcdf
 
     dem = None
     if dem_path is not None:

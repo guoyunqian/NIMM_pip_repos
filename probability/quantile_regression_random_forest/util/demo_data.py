@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from quantile_regression_random_forest.util.meteva_data import save_grid, save_station
+from probability.quantile_regression_random_forest.util.meteva_data import save_grid, save_station
 
 HERE = Path(__file__).resolve().parents[1]
 TESTDATA = HERE / "testdata"

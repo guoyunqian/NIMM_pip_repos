@@ -26,9 +26,9 @@ import xarray as xr
 
 import meteva_base as meb
 
-from orographic_precipitation_downscaling.utils.base_plugin import BasePlugin
-from orographic_precipitation_downscaling.utils.utils import convert_units
-from orographic_precipitation_downscaling.src.utils._apply import (
+from downscale.orographic_precipitation_downscaling.utils.base_plugin import BasePlugin
+from downscale.orographic_precipitation_downscaling.utils.utils import convert_units
+from downscale.orographic_precipitation_downscaling.src.utils._apply import (
     _extract_scalar_time_value,
     _nearest_time_index,
     _threshold_in_units,

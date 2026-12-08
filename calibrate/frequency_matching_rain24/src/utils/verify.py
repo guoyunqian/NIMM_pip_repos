@@ -27,7 +27,7 @@ def _bootstrap_paths():
 
 _bootstrap_paths()
 
-from utils.data_prepare_plugin import prepare_dataset
+from ancillary.utils.data_prepare_plugin import prepare_dataset
 
 para_example= {
     "num_process": 4,

@@ -17,16 +17,16 @@ for _p in (_ROOT_DIR, _SRC_DIR):
         sys.path.remove(_p)
 sys.path.insert(0, _ROOT_DIR)
 
-from utils.merge_params import merge_params
-# 带包名导入需要所属类别目录在 sys.path 上
+from ancillary.utils.merge_params import merge_params
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
-_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+_PKG_PARENT = str(_Path(__file__).resolve().parents[3])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from gust_factor.src.utils.util_env import get_repo_root
+from calibrate.gust_factor.src.utils.util_env import get_repo_root
 
 
 def _abs_repo(path):
@@ -74,7 +74,7 @@ def process(
     _ = log_file
     import numpy as np
 
-    from gust_factor.src.gust_factor import (
+    from calibrate.gust_factor.src.gust_factor import (
         GustCorrectWithFactorPlugin,
         GustFactorCalculatorPlugin,
         load_station_csv_dir,

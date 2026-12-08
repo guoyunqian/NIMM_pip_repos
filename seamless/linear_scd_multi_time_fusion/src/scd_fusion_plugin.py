@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Sequence
 
-from utils.base_plugin import BasePlugin
+from ancillary.utils.base_plugin import BasePlugin
 
 
 class ScdFusionPlugin(BasePlugin):
@@ -44,7 +44,7 @@ class ScdFusionPlugin(BasePlugin):
         output_source=None,
     ) -> None:
         """按配置做双源配对融合。``None`` 不覆盖 ini。"""
-        import linear_scd_multi_time_fusion.src.pair_fusion_workflow as pair_fusion_workflow
+        import seamless.linear_scd_multi_time_fusion.src.pair_fusion_workflow as pair_fusion_workflow
 
         # 显式参数写入本次配置，再按原流程配对并融合
         pair_fusion_workflow.process(

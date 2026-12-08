@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from orographic_temperature_downscaling.src.lapse_rate import ApplyGriddedLapseRate, LapseRate
+from downscale.orographic_temperature_downscaling.src.lapse_rate import ApplyGriddedLapseRate, LapseRate
 
 
 ROOT = Path(__file__).resolve().parents[1]

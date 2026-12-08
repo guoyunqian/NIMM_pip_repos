@@ -5,13 +5,13 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from radar_qpe_retrieval.test._data import RADAR_FILE as DATA, needs_radar
+from diagnose_nowcast.radar_qpe_retrieval.test._data import RADAR_FILE as DATA, needs_radar
 
 
 
 @needs_radar
 def test_standard_data_lite_parses_sample_and_rejects_garbage(tmp_path):
-    from radar_qpe_retrieval.src.utils.standard_data import (
+    from diagnose_nowcast.radar_qpe_retrieval.src.utils.standard_data import (
         RadarDecodeError,
         StandardDataLite,
     )
@@ -29,7 +29,7 @@ def test_standard_data_lite_parses_sample_and_rejects_garbage(tmp_path):
 
 @needs_radar
 def test_process_grids_ref_to_netcdf(tmp_path):
-    from radar_qpe_retrieval.cli.radar_qpe_retrieval_grid_cli import process
+    from diagnose_nowcast.radar_qpe_retrieval.cli.radar_qpe_retrieval_grid_cli import process
 
     out_dir = tmp_path / "grid_out"
     result = process(
@@ -50,7 +50,7 @@ def test_process_grids_ref_to_netcdf(tmp_path):
 
 @needs_radar
 def test_process_volume_multi_field(tmp_path):
-    from radar_qpe_retrieval.cli.radar_qpe_retrieval_grid_cli import process
+    from diagnose_nowcast.radar_qpe_retrieval.cli.radar_qpe_retrieval_grid_cli import process
 
     out_dir = tmp_path / "vol_out"
     result = process(

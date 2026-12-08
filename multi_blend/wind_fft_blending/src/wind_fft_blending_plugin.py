@@ -23,7 +23,7 @@ for _p in (_SRC_DIR, _ROOT_DIR):
         sys.path.insert(0, _p)
 
 import warnings
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
@@ -31,8 +31,8 @@ _PKG_PARENT = str(_Path(__file__).resolve().parents[2])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-import wind_fft_blending.src.wind_fft_blending_util_plugin as fft_util
-from utils.base_plugin import BasePlugin
+import multi_blend.wind_fft_blending.src.wind_fft_blending_util_plugin as fft_util
+from ancillary.utils.base_plugin import BasePlugin
 
 warnings.filterwarnings('ignore')
 
@@ -59,7 +59,7 @@ class FFTMergePlugin(BasePlugin):
             "reflect_pad": 25,
         }
         try:
-            from wind_fft_blending.src.utils.util_env import get_algo_constants
+            from multi_blend.wind_fft_blending.src.utils.util_env import get_algo_constants
             consts.update(get_algo_constants())
         except ImportError:
             pass

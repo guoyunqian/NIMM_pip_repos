@@ -2,7 +2,7 @@
 """本包公共工具：网格元数据、Cube 维坐标组装、cartopy 重采样、目标坐标构造。
 
 合并原 ``grid_meta`` / ``cube_setup`` / ``cartopy_cube_regrid``，避免分散导入与重复实现。
-无 ``nimm`` 依赖。导入：``from utils.cpt_utils import ...``（经包级 ``utils`` 合并 ``src/utils``）。
+无 ``nimm`` 依赖。导入：``from standardize.coordinate_projection_transform.src.utils.cpt_utils import ...``（经包级 ``utils`` 合并 ``src/utils``）。
 """
 from __future__ import annotations
 

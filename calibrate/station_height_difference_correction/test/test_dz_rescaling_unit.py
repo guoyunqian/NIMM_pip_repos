@@ -8,13 +8,13 @@ import pandas as pd
 import pytest
 from numpy.polynomial.polynomial import polyfit
 
-from station_height_difference_correction import ApplyDzRescaling, EstimateDzRescaling
-from station_height_difference_correction.src.station_height_difference_correction_util_plugin import (
+from calibrate.station_height_difference_correction import ApplyDzRescaling, EstimateDzRescaling
+from calibrate.station_height_difference_correction.src.station_height_difference_correction_util_plugin import (
     filter_matching_stations,
     get_neighbour_finding_method_name,
     require_columns,
 )
-from station_height_difference_correction.utils.base_plugin import PostProcessingPlugin
+from calibrate.station_height_difference_correction.utils.base_plugin import PostProcessingPlugin
 
 EST_CLI_INPUT = (
     Path(__file__).resolve().parents[1]
@@ -442,8 +442,8 @@ def test_estimate_and_apply_process_signature():
     """两条命令的配置键都是 process 的具名参数。"""
     import inspect
 
-    from station_height_difference_correction.cli.apply_cli import process as apply_process
-    from station_height_difference_correction.cli.station_height_difference_correction_cli import (
+    from calibrate.station_height_difference_correction.cli.apply_cli import process as apply_process
+    from calibrate.station_height_difference_correction.cli.station_height_difference_correction_cli import (
         process as estimate_process,
     )
 
@@ -479,7 +479,7 @@ def test_estimate_and_apply_process_signature():
 )
 def test_cli_estimate_process_smoke():
     """CLI process 对官方样例输入可跑通（含 land_constraint）。"""
-    from station_height_difference_correction.cli.station_height_difference_correction_cli import (
+    from calibrate.station_height_difference_correction.cli.station_height_difference_correction_cli import (
         process,
     )
 

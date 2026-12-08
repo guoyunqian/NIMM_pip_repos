@@ -14,9 +14,9 @@ def test_project_layout():
 def test_import_core_modules():
     import cli.frequency_matching_rain24_cli as correct_tp_24h
     from cli import __main__ as cli_main
-    from utils import config, util_env, data_proc, data_save
-    from utils.multipro_plugin import SimpleParallelTool
-    from utils.data_prepare_plugin import prepare_dataset
+    from ancillary.utils import config, util_env, data_proc, data_save
+    from ancillary.utils.multipro_plugin import SimpleParallelTool
+    from ancillary.utils.data_prepare_plugin import prepare_dataset
 
     assert hasattr(config, "fact_level")
     assert hasattr(data_proc, "creat_M3_grd")
@@ -98,7 +98,7 @@ def test_origin_binds_original_modules():
 
 
 def test_resolved_paths():
-    from frequency_matching_rain24.src.utils.util_env import get_resolved_paths
+    from calibrate.frequency_matching_rain24.src.utils.util_env import get_resolved_paths
 
     paths = get_resolved_paths()
     assert "station_info" in paths

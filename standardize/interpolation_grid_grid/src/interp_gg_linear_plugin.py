@@ -20,7 +20,7 @@ from typing import Optional
 import meteva_base as meb
 import numpy as np
 
-from utils.base_plugin import PostProcessingPlugin
+from standardize.interpolation_grid_grid.utils.base_plugin import PostProcessingPlugin
 
 
 class InterpGgLinear(PostProcessingPlugin):

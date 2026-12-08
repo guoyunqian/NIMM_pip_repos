@@ -8,7 +8,7 @@ import numpy as np
 import xarray as xr
 from scipy.interpolate import griddata
 
-from orographic_wind_downscaling.utils.base_plugin import BasePlugin
+from downscale.orographic_wind_downscaling.utils.base_plugin import BasePlugin
 
 
 class RoughnessCalculation(BasePlugin):

@@ -5,8 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
-from ots_fzmos_rain.src.utils.grid import GridConfig
-from ots_fzmos_rain.src.utils.micaps_io import read_micaps4
+from calibrate.ots_fzmos_rain.src.utils.grid import GridConfig
+from calibrate.ots_fzmos_rain.src.utils.micaps_io import read_micaps4
 
 
 _NETCDF_SUFFIXES = {".nc", ".nc4", ".netcdf"}

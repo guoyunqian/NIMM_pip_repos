@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from orographic_wind_downscaling.src.orographic_wind_downscaling_util_plugin import (
+from downscale.orographic_wind_downscaling.src.orographic_wind_downscaling_util_plugin import (
     RoughnessCorrectionUtilities,
     RMDI,
 )

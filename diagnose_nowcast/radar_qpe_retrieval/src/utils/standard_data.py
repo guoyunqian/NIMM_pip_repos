@@ -4,7 +4,7 @@
 仅依赖标准库与 numpy，不依赖 cinrad / pyart。
 入口::
 
-    from radar_qpe_retrieval.src.utils.standard_data import StandardDataLite
+    from diagnose_nowcast.radar_qpe_retrieval.src.utils.standard_data import StandardDataLite
 
     radar = StandardDataLite(path)   # 路径，自动 gzip/bz2
     arr = radar.get_array(tilt=0, drange=230, dtype="REF")

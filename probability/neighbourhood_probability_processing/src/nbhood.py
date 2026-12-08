@@ -17,23 +17,23 @@ import meteva_base as meb
 from numpy import ndarray
 from scipy.ndimage import correlate
 
-from neighbourhood_probability_processing.utils.base_plugin import PostProcessingPlugin
-from neighbourhood_probability_processing.utils.utils import rebuild_to_meb_griddata
-from neighbourhood_probability_processing.src.utils._grid import (
+from probability.neighbourhood_probability_processing.utils.base_plugin import PostProcessingPlugin
+from probability.neighbourhood_probability_processing.utils.utils import rebuild_to_meb_griddata
+from probability.neighbourhood_probability_processing.src.utils._grid import (
     _distance_to_number_of_grid_cells,
     _extract_lead_times_from_xarray,
     _infer_grid_spacing_from_xarray,
     _parse_grid_spacing,
 )
-from neighbourhood_probability_processing.src.utils._helpers import (
+from probability.neighbourhood_probability_processing.src.utils._helpers import (
     _as_iterable,
     _extract_data_array,
     _slice_lead_times_for_reshaped_data,
     apply_missing_fill,
     radius_by_lead_time,
 )
-from neighbourhood_probability_processing.src.utils._kernels import _boxsum, _pad_and_roll
-from neighbourhood_probability_processing.src.utils._regrid import prepare_geographic_input, restore_geographic_output
+from probability.neighbourhood_probability_processing.src.utils._kernels import _boxsum, _pad_and_roll
+from probability.neighbourhood_probability_processing.src.utils._regrid import prepare_geographic_input, restore_geographic_output
 
 # 默认百分位序列
 DEFAULT_PERCENTILES = (10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0)

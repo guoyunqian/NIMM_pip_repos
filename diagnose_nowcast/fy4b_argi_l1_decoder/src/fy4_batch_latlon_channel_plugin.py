@@ -15,8 +15,8 @@ for _path in (str(_SRC), str(_ROOT)):
     if _path not in sys.path:
         sys.path.insert(0, _path)
 
-from utils.base_plugin import BasePlugin
-# 带包名导入需要所属类别目录在 sys.path 上
+from ancillary.utils.base_plugin import BasePlugin
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
@@ -24,9 +24,9 @@ _PKG_PARENT = str(_Path(__file__).resolve().parents[2])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from fy4b_argi_l1_decoder.src.fy4agri.metadata import CHANNELS, attr_scalar, common_attrs, parse_channels
-from fy4b_argi_l1_decoder.src.fy4agri.projection import latlon_to_fy4_grid
-from fy4b_argi_l1_decoder.src.fy4agri.reader import read_calibrated_channel, sample_to_latlon
+from diagnose_nowcast.fy4b_argi_l1_decoder.src.fy4agri.metadata import CHANNELS, attr_scalar, common_attrs, parse_channels
+from diagnose_nowcast.fy4b_argi_l1_decoder.src.fy4agri.projection import latlon_to_fy4_grid
+from diagnose_nowcast.fy4b_argi_l1_decoder.src.fy4agri.reader import read_calibrated_channel, sample_to_latlon
 
 
 FY4_FILENAME_RE = re.compile(

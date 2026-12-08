@@ -17,8 +17,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from radar_wind_dealiasing import GridGateFilter, RegionDealiasPlugin, dealias_region_based
-from radar_wind_dealiasing.src.utils._common_dealias import _parse_rays_wrap_around
+from diagnose_nowcast.radar_wind_dealiasing import GridGateFilter, RegionDealiasPlugin, dealias_region_based
+from diagnose_nowcast.radar_wind_dealiasing.src.utils._common_dealias import _parse_rays_wrap_around
 
 
 def _build_velocity_grid(data: np.ndarray):
@@ -165,7 +165,7 @@ def test_grid_gate_filter_exclude_transition_noop_without_flags():
 
 def test_moment_based_gatefilter_applies_antenna_transition():
     """gatefilter=None 自动构造时应应用过渡射线排除。"""
-    from radar_wind_dealiasing.src.utils._common_dealias import _moment_based_gatefilter
+    from diagnose_nowcast.radar_wind_dealiasing.src.utils._common_dealias import _moment_based_gatefilter
 
     velocity = _build_velocity_grid(
         np.array(

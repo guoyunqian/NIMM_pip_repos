@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Optional
 
-from kalman_element_forecast_correction.utils.base_plugin import BasePlugin
+from calibrate.kalman_element_forecast_correction.utils.base_plugin import BasePlugin
 
 
 class KalmanME(BasePlugin):
@@ -32,7 +32,7 @@ class KalmanME(BasePlugin):
         me_before = None,
     ):
         """Update Kalman error using the latest forecast and observation grids."""
-        from kalman_element_forecast_correction.utils.grid_utils import (
+        from calibrate.kalman_element_forecast_correction.utils.grid_utils import (
             check_for_meb_griddata,
             check_for_xy_coordinates,
             kalman_me,

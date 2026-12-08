@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.spatial import cKDTree
 
-from interpolation_station_grid.src.interp_sg_kriging import InterpSgKriging
+from standardize.interpolation_station_grid.src.interp_sg_kriging import InterpSgKriging
 
 
 def test_krige_point_matches_numba_kernel_path() -> None:

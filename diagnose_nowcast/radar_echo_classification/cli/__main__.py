@@ -4,7 +4,7 @@ import importlib
 import sys
 
 from .radar_echo_classification_cli import process as primary
-from utils.merge_params import parse_kv_argv
+from ancillary.utils.merge_params import parse_kv_argv
 
 _COMMANDS = {
     'elevation_to_cappi': 'elevation_to_cappi_cli',

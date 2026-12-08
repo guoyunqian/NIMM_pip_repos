@@ -6,7 +6,7 @@ import copy
 import os
 
 
-from utils.multipro_plugin import SimpleParallelTool
+from ancillary.utils.multipro_plugin import SimpleParallelTool
 
 para_list_example = [
     {

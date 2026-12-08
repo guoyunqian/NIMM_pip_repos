@@ -62,7 +62,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 # 内部：集合 → 输入分位场时用的百分位（min / 中位 / max）
 _INPUT_PERCENTILES = np.array([0.0, 50.0, 100.0], dtype=np.float32)
@@ -127,7 +127,7 @@ def _apply_slice(hf):
 
 
 def _percentile_forecast(fc) -> xr.DataArray:
-    from emos_probability_calibration.src.emos_grid import normalize_grid_input
+    from probability.emos_probability_calibration.src.emos_grid import normalize_grid_input
 
     if isinstance(fc, pd.DataFrame):
         fc = normalize_grid_input(fc)
@@ -188,11 +188,11 @@ def _float_list(text) -> List[float]:
     return [float(item) for item in str(text).split(",") if item.strip()]
 
 
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
-_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+_PKG_PARENT = str(_Path(__file__).resolve().parents[3])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
@@ -252,9 +252,9 @@ def process(
     dict
         ``coefficients`` / ``ensemble`` / ``probability`` / ``percentiles``。
     """
-    from emos_probability_calibration.src.emos_calibration import create_prob_template
-    from samos_probability_calibration.src.gam_calibration import train_gams
-    from samos_probability_calibration.src.samos_calibration import apply_samos, train_samos
+    from probability.emos_probability_calibration.src.emos_calibration import create_prob_template
+    from probability.samos_probability_calibration.src.gam_calibration import train_gams
+    from probability.samos_probability_calibration.src.samos_calibration import apply_samos, train_samos
 
     hf = _read_field(historic_forecast_path)
     truth = _read_field(truth_path)

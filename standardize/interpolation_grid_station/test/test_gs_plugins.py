@@ -15,9 +15,9 @@ import meteva_base as meb
 import numpy as np
 import pandas as pd
 
-from interpolation_grid_station.src.interp_gs_cubic_plugin import InterpGsCubic
-from interpolation_grid_station.src.interp_gs_linear_plugin import InterpGsLinear
-from interpolation_grid_station.src.interp_gs_nearest_plugin import InterpGsNearest
+from standardize.interpolation_grid_station.src.interp_gs_cubic_plugin import InterpGsCubic
+from standardize.interpolation_grid_station.src.interp_gs_linear_plugin import InterpGsLinear
+from standardize.interpolation_grid_station.src.interp_gs_nearest_plugin import InterpGsNearest
 
 
 def _make_field():

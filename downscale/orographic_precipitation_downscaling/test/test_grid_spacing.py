@@ -13,7 +13,7 @@ import xarray as xr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from orographic_precipitation_downscaling.src.utils._grid import (
+from downscale.orographic_precipitation_downscaling.src.utils._grid import (
     EARTH_RADIUS_M,
     _estimate_grid_spacing_meters,
     _get_data_crs,

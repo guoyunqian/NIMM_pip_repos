@@ -14,8 +14,8 @@ from cli.interpolation_grid_grid_cli import (
     _resolve_io_type,
     process,
 )
-from interpolation_grid_grid.src.interp_gg_plugin import InterpGg
-from utils.merge_params import collect_merged_params
+from standardize.interpolation_grid_grid.src.interp_gg_plugin import InterpGg
+from ancillary.utils.merge_params import collect_merged_params
 
 _PKG = Path(__file__).resolve().parents[1]
 _CLI_FILE = str(_PKG / "cli" / "interpolation_grid_grid_cli.py")

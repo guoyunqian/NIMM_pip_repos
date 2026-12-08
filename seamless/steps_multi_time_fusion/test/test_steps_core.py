@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import numpy as np
 
-from steps_multi_time_fusion.src.climatological_skill_plugin import ClimatologicalSkillPlugin
-from steps_multi_time_fusion.src.noise_plugin import StepsNoisePlugin
-from steps_multi_time_fusion.src.steps_blending_plugin import StepsBlendingPlugin
+from seamless.steps_multi_time_fusion.src.climatological_skill_plugin import ClimatologicalSkillPlugin
+from seamless.steps_multi_time_fusion.src.noise_plugin import StepsNoisePlugin
+from seamless.steps_multi_time_fusion.src.steps_blending_plugin import StepsBlendingPlugin
 
 
 def test_climatological_skill_plugin() -> None:

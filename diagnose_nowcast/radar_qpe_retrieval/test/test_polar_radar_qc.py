@@ -6,10 +6,10 @@ import meteva_base as meb
 import numpy as np
 import pytest
 
-from radar_qpe_retrieval.cli.radar_qpe_retrieval_qc_cli import process as radar_qc_process
-from radar_qpe_retrieval.src.radar_qc import PolarQCResult, PolarRadarQCPlugin, PolarSweep
-from radar_qpe_retrieval.src.utils.standard_data import StandardDataLite
-from radar_qpe_retrieval.test._data import (
+from diagnose_nowcast.radar_qpe_retrieval.cli.radar_qpe_retrieval_qc_cli import process as radar_qc_process
+from diagnose_nowcast.radar_qpe_retrieval.src.radar_qc import PolarQCResult, PolarRadarQCPlugin, PolarSweep
+from diagnose_nowcast.radar_qpe_retrieval.src.utils.standard_data import StandardDataLite
+from diagnose_nowcast.radar_qpe_retrieval.test._data import (
     DEM_FILE as DEM,
     RADAR_FILE as DATA,
     needs_radar,

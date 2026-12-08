@@ -7,7 +7,7 @@ from typing import Sequence
 import numpy as np
 from numpy import ndarray
 
-from generate_ancillary.src.utils._make_mask_griddata import make_mask_griddata  # noqa: F401
+from ancillary.generate_ancillary.src.utils._make_mask_griddata import make_mask_griddata  # noqa: F401
 
 
 def band_weights(points: ndarray, band: Sequence[float]) -> ndarray:

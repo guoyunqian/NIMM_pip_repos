@@ -8,9 +8,9 @@ __version__ = "1.0.0"
 __author__  = "NMC Algorithm Team"
 __license__ = "GPL-3.0"
 
-from weather_phenom_grid_12h.resource.config import *
-from weather_phenom_grid_12h.resource.data_schema import *
-from weather_phenom_grid_12h.resource.weather_config import *
+from consistency.weather_phenom_grid_12h.resource.config import *
+from consistency.weather_phenom_grid_12h.resource.data_schema import *
+from consistency.weather_phenom_grid_12h.resource.weather_config import *
 from .identifier import identify, DIA_WeatherPhenomIdentifier
 from .selector import select, DIA_WeatherPhenomSelector
 from .logic_judger import judge, DIA_WeatherPhenomLogicJudger

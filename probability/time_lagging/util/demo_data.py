@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from time_lagging.util.meteva_data import save_grid, save_station
+from probability.time_lagging.util.meteva_data import save_grid, save_station
 
 HERE = Path(__file__).resolve().parents[1]
 TESTDATA = HERE / "testdata"

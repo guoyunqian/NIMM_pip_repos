@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from simple_bias_correction.src.simple_bias_correction import (
+from calibrate.simple_bias_correction.src.simple_bias_correction import (
     ApplyBiasCorrection,
     apply_additive_correction,
 )
@@ -360,7 +360,7 @@ def test_multiple_fcst_files(forecast_da):
 
 def test_has_time_bounds_ignores_meb_placeholder():
     """meb 占位 time_bounds=[0,0] 不应视为有效多日起报范围。"""
-    from simple_bias_correction.src.utils._calibration_utilities import (
+    from calibrate.simple_bias_correction.src.utils._calibration_utilities import (
         has_time_bounds,
         strip_placeholder_time_bounds,
     )

@@ -9,7 +9,7 @@ import pytest
 from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.pipeline import Pipeline
 
-from sklearn_code.src.sklearn_plugin import (
+from calibrate.sklearn_code.src.sklearn_plugin import (
     AVAILABLE_MODELS,
     DIM_COLS,
     SklearnCal,

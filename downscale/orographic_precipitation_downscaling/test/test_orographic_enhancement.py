@@ -12,7 +12,7 @@ TEMP_ROOT = Path(__file__).resolve().parents[2]
 if str(TEMP_ROOT) not in sys.path:
     sys.path.insert(0, str(TEMP_ROOT))
 
-from orographic_precipitation_downscaling.src.orographic_enhancement import MetaOrographicEnhancement, OrographicEnhancement
+from downscale.orographic_precipitation_downscaling.src.orographic_enhancement import MetaOrographicEnhancement, OrographicEnhancement
 
 DATA_ROOT = PACKAGE_ROOT / "test_data" / "orographic_enhancement_data"
 CLI_INPUT_DIR = DATA_ROOT / "cli_input"
@@ -211,7 +211,7 @@ class TestOrographicEnhancement:
 
     def test_geographic_without_units_not_treated_as_1km(self):
         """业务经纬（坐标无 units）应按度换算格距，不能落到默认 1 km。"""
-        from orographic_precipitation_downscaling.src.utils._grid import _grid_spacings_meters
+        from downscale.orographic_precipitation_downscaling.src.utils._grid import _grid_spacings_meters
 
         temp_da, hum_da, pres_da, uwind_da, vwind_da, topo_da = create_test_xarray_data()
         topo_meb = to_meb6d(topo_da)

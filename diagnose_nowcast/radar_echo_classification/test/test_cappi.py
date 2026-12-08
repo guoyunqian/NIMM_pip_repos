@@ -10,8 +10,8 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from radar_echo_classification.cli import save_echo_class_grid_to_netcdf
-from radar_echo_classification.src import ElevationToCAPPIPlugin, SteinerConvStratPlugin
+from diagnose_nowcast.radar_echo_classification.cli import save_echo_class_grid_to_netcdf
+from diagnose_nowcast.radar_echo_classification.src import ElevationToCAPPIPlugin, SteinerConvStratPlugin
 
 # 几何函数已收进插件类内部，测试里直接引用以构造合成体扫。
 _beam_height = ElevationToCAPPIPlugin._beam_height
@@ -191,7 +191,7 @@ def test_cli_matches_plugin_and_writes_netcdf(tmp_path):
     """CLI 结果应与插件一致；写出的 NetCDF 读回后数值与属性不变。"""
     import meteva_base as meb
 
-    from radar_echo_classification.cli.elevation_to_cappi_cli import process
+    from diagnose_nowcast.radar_echo_classification.cli.elevation_to_cappi_cli import process
 
     path = _write_volume_nc(tmp_path)
     out_path = tmp_path / "cappi_cli.nc"
@@ -210,7 +210,7 @@ def test_cli_matches_plugin_and_writes_netcdf(tmp_path):
 
 def test_cli_heights_accepts_comma_string_and_default(tmp_path):
     """命令行 heights=1000,2000 以字符串到达 process 时也能解析；不传时用默认高度。"""
-    from radar_echo_classification.cli.elevation_to_cappi_cli import process
+    from diagnose_nowcast.radar_echo_classification.cli.elevation_to_cappi_cli import process
 
     path = _write_volume_nc(tmp_path)
     res = process(str(path), heights="2000,4000")
@@ -223,7 +223,7 @@ def test_cli_output_feeds_steiner(tmp_path):
     """CLI 写出的等高面文件可直接作为 Steiner 输入。"""
     import meteva_base as meb
 
-    from radar_echo_classification.cli.elevation_to_cappi_cli import process
+    from diagnose_nowcast.radar_echo_classification.cli.elevation_to_cappi_cli import process
 
     path = _write_volume_nc(
         tmp_path,

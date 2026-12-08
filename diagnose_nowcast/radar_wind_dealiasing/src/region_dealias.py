@@ -10,8 +10,8 @@ import meteva_base as meb
 import numpy as np
 import xarray as xr
 
-from radar_wind_dealiasing.utils.base_plugin import BasePlugin
-from radar_wind_dealiasing.src.utils._geo_remap import (
+from diagnose_nowcast.radar_wind_dealiasing.utils.base_plugin import BasePlugin
+from diagnose_nowcast.radar_wind_dealiasing.src.utils._geo_remap import (
     attach_gate_lonlat,
     build_latlon_griddata_from_template,
     infer_radar_location_from_attrs,
@@ -19,18 +19,18 @@ from radar_wind_dealiasing.src.utils._geo_remap import (
     mask_outside_radar_coverage,
     remap_gate_data_to_latlon_grid,
 )
-from radar_wind_dealiasing.src.utils._common_dealias import (
+from diagnose_nowcast.radar_wind_dealiasing.src.utils._common_dealias import (
     _as_ray_gate_excluded,
     _normalize_optional_grid,
     _parse_gatefilter,
     _parse_rays_wrap_around,
     _set_limits,
 )
-from radar_wind_dealiasing.src.utils._polar_volume import (
+from diagnose_nowcast.radar_wind_dealiasing.src.utils._polar_volume import (
     _replace_polar_volume_values,
     parse_polar_volume_layout,
 )
-from radar_wind_dealiasing.src.utils._region_solver import _dealias_region_based_2d
+from diagnose_nowcast.radar_wind_dealiasing.src.utils._region_solver import _dealias_region_based_2d
 
 
 class RegionDealiasPlugin(BasePlugin):

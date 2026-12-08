@@ -41,8 +41,8 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
-from utils.conf_ini import overlay_none
+from ancillary.utils.merge_params import merge_params
+from ancillary.utils.conf_ini import overlay_none
 
 
 def _as_number_list(value, kind):
@@ -119,13 +119,13 @@ def process(
     lead_times = _over['lead_times']
     percentiles = _over['percentiles']
     halo_radius = _over['halo_radius']
-    from neighbourhood_probability_processing.src.utils._helpers import (
+    from probability.neighbourhood_probability_processing.src.utils._helpers import (
         complex_to_deg,
         deg_to_complex,
         radius_by_lead_time,
         remove_dataarray_halo,
     )
-    from neighbourhood_probability_processing.src.nbhood import (
+    from probability.neighbourhood_probability_processing.src.nbhood import (
         DEFAULT_PERCENTILES,
         GeneratePercentilesFromANeighbourhood,
         NeighbourhoodProcessing,

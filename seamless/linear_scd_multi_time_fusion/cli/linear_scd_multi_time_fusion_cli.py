@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """SCD 双源配对融合。
 
-``python -m cli`` 或 ``python -m linear_scd_multi_time_fusion`` 走本入口。
+``python -m cli`` 或 ``python -m seamless.linear_scd_multi_time_fusion`` 走本入口。
 ``history_range`` 写成 ``START,END``（UTC，YYYYMMDDHHMM）；省略则按配置做实时批次。
 """
 from __future__ import annotations
@@ -12,12 +12,13 @@ import sys
 _CLI_DIR = os.path.dirname(os.path.abspath(__file__))
 _ROOT_DIR = os.path.dirname(_CLI_DIR)
 _PARENT = os.path.dirname(_ROOT_DIR)
-for _p in (_PARENT, _ROOT_DIR):
+_REPO_ROOT = os.path.dirname(_PARENT)
+for _p in (_REPO_ROOT, _ROOT_DIR):
     if _p in sys.path:
         sys.path.remove(_p)
     sys.path.insert(0, _p)
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 def _history(history_range):
@@ -58,7 +59,7 @@ def process(
     output_source=None,
 ):
     """合并配置后调用 ``ScdFusionPlugin``。"""
-    from linear_scd_multi_time_fusion.src.scd_fusion_plugin import ScdFusionPlugin
+    from seamless.linear_scd_multi_time_fusion.src.scd_fusion_plugin import ScdFusionPlugin
 
     # 未传的项由插件按 ini 保留；空字符串仍是显式空值
     ScdFusionPlugin().process(

@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from feels_like_temperature.src.feels_like_temperature import calculate_feels_like_temperature
+from diagnose_nowcast.feels_like_temperature.src.feels_like_temperature import calculate_feels_like_temperature
 
 
 def get_test_data_path():

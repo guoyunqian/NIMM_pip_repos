@@ -3,7 +3,7 @@
 import importlib
 import sys
 
-from utils.merge_params import parse_kv_argv
+from ancillary.utils.merge_params import parse_kv_argv
 
 _COMMANDS = {
     "run_scd_fusion": "linear_scd_multi_time_fusion_cli",

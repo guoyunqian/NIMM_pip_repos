@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 import cli.interpolation_station_grid_cli as cli_mod
-from utils.merge_params import collect_merged_params
+from ancillary.utils.merge_params import collect_merged_params
 
 PKG = Path(cli_mod.__file__).resolve().parents[1]
 CLI_FILE = cli_mod.__file__
@@ -140,7 +140,7 @@ def test_radius_params_accept_decimal_strings() -> None:
 
 def test_cressman_advanced_defaults_match_plugin() -> None:
     """CLI 里 Cressman 高级参数的预设值必须与 InterpSgCressman 构造默认值一致，避免漂移。"""
-    from interpolation_station_grid.src.interp_sg_cressman_plugin import InterpSgCressman
+    from standardize.interpolation_station_grid.src.interp_sg_cressman_plugin import InterpSgCressman
 
     cli_params = inspect.signature(RAW).parameters
     plugin_params = inspect.signature(InterpSgCressman.__init__).parameters
@@ -152,7 +152,7 @@ def test_cressman_advanced_defaults_match_plugin() -> None:
 
 def test_cli_params_align_with_interp_sg_facade() -> None:
     """CLI 形参（除 IO / 合参类）必须是 InterpSg 形参的蛇形写法，且预设一致。"""
-    from interpolation_station_grid.src.interp_sg_plugin import InterpSg
+    from standardize.interpolation_station_grid.src.interp_sg_plugin import InterpSg
 
     camel = {"effectR": "effect_r", "nearNum": "near_num", "halfR": "half_r"}
     facade = {
@@ -180,7 +180,7 @@ def test_cli_params_align_with_interp_sg_facade() -> None:
 @pytest.mark.parametrize("method, expected_near", [("idw", None), ("kriging", None), ("cressman", None)])
 def test_near_num_none_forwarded_for_method_default(monkeypatch, method, expected_near) -> None:
     """near_num 留空时三种方法都把 nearNum=None 交给插件，由插件取各自默认。"""
-    import interpolation_station_grid.src.interp_sg_plugin as interp_sg_plugin
+    import standardize.interpolation_station_grid.src.interp_sg_plugin as interp_sg_plugin
 
     seen = {}
 
@@ -213,7 +213,7 @@ def test_cressman_advanced_params_are_cast_from_strings() -> None:
 
 def test_cressman_advanced_params_forwarded_to_interp_sg(monkeypatch) -> None:
     """CLI 把全部 Cressman 参数原样转给 InterpSg（不真正插值，只截获构造参数）。"""
-    import interpolation_station_grid.src.interp_sg_plugin as interp_sg_plugin
+    import standardize.interpolation_station_grid.src.interp_sg_plugin as interp_sg_plugin
 
     seen = {}
 
@@ -268,7 +268,7 @@ def test_cressman_advanced_params_forwarded_to_interp_sg(monkeypatch) -> None:
 
 
 def test_decimal_radius_forwarded_without_truncation(monkeypatch) -> None:
-    import interpolation_station_grid.src.interp_sg_plugin as interp_sg_plugin
+    import standardize.interpolation_station_grid.src.interp_sg_plugin as interp_sg_plugin
 
     seen = {}
 

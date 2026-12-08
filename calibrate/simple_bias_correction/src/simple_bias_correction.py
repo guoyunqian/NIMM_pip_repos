@@ -23,8 +23,8 @@ import numpy.ma as ma
 import xarray as xr
 import meteva_base as meb
 
-from simple_bias_correction.utils.base_plugin import BasePlugin
-from simple_bias_correction.src.utils._calibration_utilities import (
+from calibrate.simple_bias_correction.utils.base_plugin import BasePlugin
+from calibrate.simple_bias_correction.src.utils._calibration_utilities import (
     _as_datetime64_scalar,
     add_warning_comment,
     align_operand_units_to_reference,

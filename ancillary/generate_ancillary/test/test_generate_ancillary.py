@@ -10,7 +10,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from generate_ancillary.src.generate_ancillary import GenerateOrographyBandAncils
+from ancillary.generate_ancillary.src.generate_ancillary import GenerateOrographyBandAncils
 
 
 def test_coerce_threshold_bounds_rejects_wrong_number_of_bounds():

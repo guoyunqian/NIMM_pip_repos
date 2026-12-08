@@ -14,10 +14,10 @@ if str(TEMP_ROOT) not in sys.path:
 if str(PACKAGE_ROOT) not in sys.path:
     sys.path.insert(0, str(PACKAGE_ROOT))
 
-from orographic_precipitation_downscaling.cli.orographic_precipitation_downscaling_cli import (
+from downscale.orographic_precipitation_downscaling.cli.orographic_precipitation_downscaling_cli import (
     process,
 )
-from orographic_precipitation_downscaling.src.cascade_orographic_downscaling import (
+from downscale.orographic_precipitation_downscaling.src.cascade_orographic_downscaling import (
     CascadeOrographicDownscaling,
 )
 
@@ -65,7 +65,7 @@ def test_omitted_zero_below_is_off():
 
 
 def test_doe_smooth_radius_is_grid_cells():
-    from orographic_precipitation_downscaling.src.redistribute_orographic_enhancement import (
+    from downscale.orographic_precipitation_downscaling.src.redistribute_orographic_enhancement import (
         RedistributeOrographicEnhancement,
     )
 
@@ -80,7 +80,7 @@ def test_doe_smooth_radius_is_grid_cells():
 
 
 def test_block_id_uses_grid_cells():
-    from orographic_precipitation_downscaling.src.redistribute_orographic_enhancement import (
+    from downscale.orographic_precipitation_downscaling.src.redistribute_orographic_enhancement import (
         RedistributeOrographicEnhancement,
     )
 

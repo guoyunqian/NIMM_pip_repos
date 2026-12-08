@@ -9,8 +9,8 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
-from weather_phenom_grid_12h.src.encoder import encode, decode
-from weather_phenom_grid_12h.src.selector import SORTED_CODES, CODE_TO_IDX
+from consistency.weather_phenom_grid_12h.src.encoder import encode, decode
+from consistency.weather_phenom_grid_12h.src.selector import SORTED_CODES, CODE_TO_IDX
 
 
 # ══════════════════════════════════════════════════════════

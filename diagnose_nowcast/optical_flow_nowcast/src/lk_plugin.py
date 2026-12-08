@@ -25,7 +25,7 @@ import meteva_base as meb
 _TEMP_ROOT = Path(__file__).resolve().parents[2]
 if str(_TEMP_ROOT) not in sys.path:
     sys.path.insert(0, str(_TEMP_ROOT))
-from db_trans.src.db_trans_plugin import DbTransPlugin
+from ancillary.db_trans.src.db_trans_plugin import DbTransPlugin
 
 def forecast(
         input_images,

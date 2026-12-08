@@ -16,8 +16,8 @@ import xarray as xr
 import meteva_base as meb
 from numpy import ndarray
 
-from generate_derived_solar_fields.utils.base_plugin import BasePlugin
-from generate_derived_solar_fields.src.utils.solar import (
+from ancillary.generate_derived_solar_fields.utils.base_plugin import BasePlugin
+from ancillary.generate_derived_solar_fields.src.utils.solar import (
     DAYS_IN_YEAR,
     MINUTES_IN_HOUR,
     SECONDS_IN_MINUTE,
@@ -26,7 +26,7 @@ from generate_derived_solar_fields.src.utils.solar import (
     get_day_of_year,
     get_hour_of_day,
 )
-from generate_derived_solar_fields.src.utils.grid_mapping import extract_lat_lon_mesh
+from ancillary.generate_derived_solar_fields.src.utils.grid_mapping import extract_lat_lon_mesh
 
 DEFAULT_TEMPORAL_SPACING_IN_MINUTES = 30
 

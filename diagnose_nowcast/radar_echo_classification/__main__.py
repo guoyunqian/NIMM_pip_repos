@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""``python -m radar_echo_classification``：经 ``utils.nimm_cli`` 运行，支持命令名选择入口。
+"""``python -m diagnose_nowcast.radar_echo_classification``：经 ``utils.nimm_cli`` 运行，支持命令名选择入口。
 
-在所属类别目录执行（或 ``python -m utils.nimm_cli``）::
+在所属类别目录执行（或 ``python -m ancillary.utils.nimm_cli``）::
 
-    python -m radar_echo_classification refl_path=PATH [output_path=PATH]          # 默认：Steiner 分类
-    python -m radar_echo_classification elevation_to_cappi volume_path=PATH heights=1000,2000
-    python -m radar_echo_classification feature_detection field_data_path=PATH
-    python -m radar_echo_classification conv_strat_raut refl_path=PATH
+    python -m diagnose_nowcast.radar_echo_classification refl_path=PATH [output_path=PATH]          # 默认：Steiner 分类
+    python -m diagnose_nowcast.radar_echo_classification elevation_to_cappi volume_path=PATH heights=1000,2000
+    python -m diagnose_nowcast.radar_echo_classification feature_detection field_data_path=PATH
+    python -m diagnose_nowcast.radar_echo_classification conv_strat_raut refl_path=PATH
 
 首个参数是命令名（见 ``_COMMANDS``）时，转成 ``nimm_cli`` 的 ``cli=<入口>`` 次入口参数；
 否则全部参数交给默认入口 ``cli/radar_echo_classification_cli.py``。
@@ -18,14 +18,15 @@ import importlib, os, sys
 from pathlib import Path
 _ROOT = Path(__file__).resolve().parent
 _TEMP = _ROOT.parent
-for _path in (str(_TEMP), str(_ROOT)):
+_REPO_ROOT = _TEMP.parent
+for _path in (str(_REPO_ROOT), str(_ROOT)):
     if _path in sys.path:
         sys.path.remove(_path)
 sys.path.insert(0, str(_ROOT))
 importlib.import_module("cli.%s_cli" % _ROOT.name)
-if str(_TEMP) not in sys.path:
-    sys.path.insert(1, str(_TEMP))
-from utils.nimm_cli import nimm_cli
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(1, str(_REPO_ROOT))
+from ancillary.utils.nimm_cli import nimm_cli
 
 # 命令名 → cli 入口主干（与 cli/__main__.py 保持一致）
 _COMMANDS = {

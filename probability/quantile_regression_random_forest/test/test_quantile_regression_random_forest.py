@@ -16,16 +16,16 @@ REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from quantile_regression_random_forest.src.features import (  # noqa: E402
+from probability.quantile_regression_random_forest.src.features import (  # noqa: E402
     apply_transformation,
     prep_feature,
     prep_features_from_config,
     reverse_transformation,
 )
-from quantile_regression_random_forest.src.quantile_regression_random_forest import apply_qrf, train_qrf
-from quantile_regression_random_forest.src._quantile_forest import RandomForestQuantileRegressor
-from quantile_regression_random_forest.util.demo_data import make_grid_case, make_station_case
-from quantile_regression_random_forest.util.meteva_data import load_grid, load_station, save_grid, save_station
+from probability.quantile_regression_random_forest.src.quantile_regression_random_forest import apply_qrf, train_qrf
+from probability.quantile_regression_random_forest.src._quantile_forest import RandomForestQuantileRegressor
+from probability.quantile_regression_random_forest.util.demo_data import make_grid_case, make_station_case
+from probability.quantile_regression_random_forest.util.meteva_data import load_grid, load_station, save_grid, save_station
 
 PYTHON = sys.executable
 

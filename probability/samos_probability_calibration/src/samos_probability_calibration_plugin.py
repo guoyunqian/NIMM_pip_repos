@@ -11,8 +11,8 @@ for _path in (str(_TEMP), str(_SRC)):
     if _path not in sys.path:
         sys.path.insert(0, _path)
 
-from utils.base_plugin import BasePlugin
-# 带包名导入需要所属类别目录在 sys.path 上
+from ancillary.utils.base_plugin import BasePlugin
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
@@ -20,7 +20,7 @@ _PKG_PARENT = str(_Path(__file__).resolve().parents[2])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from samos_probability_calibration.src.samos_calibration import apply_samos, train_samos
+from probability.samos_probability_calibration.src.samos_calibration import apply_samos, train_samos
 
 
 class SamosProbabilityCalibrationPlugin(BasePlugin):

@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Sequence
 
-from utils.base_plugin import BasePlugin
+from ancillary.utils.base_plugin import BasePlugin
 
 
 class QpfSplitPlugin(BasePlugin):
@@ -45,7 +45,7 @@ class QpfSplitPlugin(BasePlugin):
         output_source=None,
     ) -> None:
         """按配置把两路产品拆成对齐的 10 分钟场。``None`` 不覆盖 ini。"""
-        import linear_scd_multi_time_fusion.src.split_workflow as split_workflow
+        import seamless.linear_scd_multi_time_fusion.src.split_workflow as split_workflow
 
         # 显式参数写入本次配置后，走原拆分流程（含 daemon）
         split_workflow.process(

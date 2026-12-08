@@ -11,7 +11,7 @@ import numpy.ma as ma
 import pytest
 import xarray as xr
 
-from simple_bias_correction.src.simple_bias_correction import (
+from calibrate.simple_bias_correction.src.simple_bias_correction import (
     CalculateForecastBias,
     evaluate_additive_error,
 )
@@ -288,7 +288,7 @@ def test_ensure_single_valued_forecast_squeezes_unit_member_and_level():
 
 def test_filter_constrains_time_and_dtime_together():
     """匹配成功后单样本截取，拼接后多日起报且锁定同一时效。"""
-    from simple_bias_correction.src.utils._calibration_utilities import (
+    from calibrate.simple_bias_correction.src.utils._calibration_utilities import (
         filter_non_matching_by_valid_time,
     )
 

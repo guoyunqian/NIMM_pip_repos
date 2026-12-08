@@ -6,7 +6,7 @@
 
 import numpy as np
 
-from feels_like_temperature.src.utils._feels_like import (
+from diagnose_nowcast.feels_like_temperature.src.utils._feels_like import (
     _calculate_svp_in_air,
     _svp_pure_water_goff_gratch,
 )

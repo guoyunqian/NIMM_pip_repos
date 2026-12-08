@@ -3,7 +3,7 @@
 import sys
 
 from .quantile_regression_random_forest_cli import process
-from utils.merge_params import parse_kv_argv
+from ancillary.utils.merge_params import parse_kv_argv
 
 argv = list(sys.argv[1:])
 extra = {}

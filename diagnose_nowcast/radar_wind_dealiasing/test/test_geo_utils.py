@@ -14,7 +14,7 @@ SRC_PATH = PROJECT_ROOT / "src"
 if str(SRC_PATH) not in sys.path:
     sys.path.insert(0, str(SRC_PATH))
 
-from radar_wind_dealiasing.src.utils._geo_remap import (
+from diagnose_nowcast.radar_wind_dealiasing.src.utils._geo_remap import (
     mask_outside_radar_coverage,
     polar_to_lonlat,
     remap_gate_data_to_latlon_grid,

@@ -6,13 +6,13 @@ import pandas as pd
 import pytest
 from numpy.testing import assert_allclose
 
-from probability_reliability_correction import (
+from probability.probability_reliability_correction import (
     AggregateReliabilityCalibrationTables,
     ApplyReliabilityCalibration,
     ConstructReliabilityCalibrationTables,
     ManipulateReliabilityTable,
 )
-from probability_reliability_correction.src.utils._station import (
+from probability.probability_reliability_correction.src.utils._station import (
     AGGREGATED_STATION_ID,
     RELIABILITY_LONG_COLUMNS,
     SPATIAL_KIND_AGGREGATED,

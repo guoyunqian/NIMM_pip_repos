@@ -9,7 +9,7 @@ try:
         validity_times,
     )
 except ImportError:
-    from time_lagging.util.meteva_data import (
+    from probability.time_lagging.util.meteva_data import (
         cycle_shift,
         lead_units,
         load_meteva,

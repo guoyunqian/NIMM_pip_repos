@@ -19,10 +19,10 @@ from numpy import ndarray
 
 import meteva_base as meb
 
-from orographic_wind_downscaling.utils.base_plugin import PostProcessingPlugin
-from orographic_wind_downscaling.utils.utils import rebuild_to_meb_griddata
+from downscale.orographic_wind_downscaling.utils.base_plugin import PostProcessingPlugin
+from downscale.orographic_wind_downscaling.utils.utils import rebuild_to_meb_griddata
 
-from orographic_wind_downscaling.src.orographic_wind_downscaling_util_plugin import (  # noqa: F401
+from downscale.orographic_wind_downscaling.src.orographic_wind_downscaling_util_plugin import (  # noqa: F401
     ABSOLUTE_CORRECTION_TOL,
     DX_MAX_FACTOR,
     DX_MIN_FACTOR,

@@ -19,9 +19,9 @@ for _path in (str(_SRC), str(_ROOT), str(_TEMP)):
 sys.path.insert(0, str(_TEMP))
 sys.path.insert(0, str(_ROOT))
 
-from time_lagging.src.time_lagging_plugin import TimeLaggingPlugin
-from time_lagging.util.meteva_data import load_meteva, save_meteva
-from utils.merge_params import merge_params
+from probability.time_lagging.src.time_lagging_plugin import TimeLaggingPlugin
+from probability.time_lagging.util.meteva_data import load_meteva, save_meteva
+from ancillary.utils.merge_params import merge_params
 
 
 def _as_paths(inputs) -> list[str]:

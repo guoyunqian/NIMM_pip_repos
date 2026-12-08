@@ -34,7 +34,7 @@ def _bootstrap_paths():
 
 _bootstrap_paths()
 
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
@@ -42,12 +42,12 @@ _PKG_PARENT = str(_Path(__file__).resolve().parents[2])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from multi_rain_mait03_blending.src.mait_3_plugin import (
+from multi_blend.multi_rain_mait03_blending.src.mait_3_plugin import (
     AnalysisTsWeightProcess,
     StationDataInterp2GridDataProcess,
     DataFlgProcess,
 )
-from multi_rain_mait03_blending.src.mait_3_plugin_util import (
+from multi_blend.multi_rain_mait03_blending.src.mait_3_plugin_util import (
     write_beta,
     _data_write_to_micaps3,
     get_now_beta_file_path,
@@ -61,7 +61,7 @@ from multi_rain_mait03_blending.src.mait_3_plugin_util import (
     _read_now_source_micaps3_micaps4,
     read_grid_mask,
 )
-from multi_rain_mait03_blending.src.utils.util_env import (
+from multi_blend.multi_rain_mait03_blending.src.utils.util_env import (
     get_resolved_paths,
     get_default_clip_coords,
     get_default_predict_valid_list,
@@ -72,7 +72,7 @@ from multi_rain_mait03_blending.src.utils.util_env import (
     get_repo_root,
     set_main_ini,
 )
-from utils.multipro_plugin import SimpleParallelTool
+from ancillary.utils.multipro_plugin import SimpleParallelTool
 
 
 class RunProcess:

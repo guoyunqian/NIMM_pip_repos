@@ -29,7 +29,7 @@ REPO_ROOT = PACKAGE_ROOT.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from probability_reliability_correction.src.utils._reliability import (  # noqa: E402
+from probability.probability_reliability_correction.src.utils._reliability import (  # noqa: E402
     reliability_table_from_array,
 )
 

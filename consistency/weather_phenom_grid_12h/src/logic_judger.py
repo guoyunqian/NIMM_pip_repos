@@ -10,7 +10,7 @@
 """
 import numpy as np
 
-from weather_phenom_grid_12h.resource.weather_config import (
+from consistency.weather_phenom_grid_12h.resource.weather_config import (
     WEATHER_INFLUENCE_LEVEL,
     is_accompanied_by,
     is_jian_candidate,

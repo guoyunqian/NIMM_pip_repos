@@ -22,14 +22,11 @@ import numpy as np
 import pandas as pd
 import meteva.base as meb
 
-from frequency_matching_rain24.src.cal_optical_flow import Lagrangian, OpticalFlow
-from frequency_matching_rain24.src.frequency_matching_rain24_plugin import FrequencyMatch
-from frequency_matching_rain24.src.interpolation import bilinear_interp, mesh_val
-from frequency_matching_rain24.src.utils.data_proc import creat_M3_grd
-from utils.pkg_layout import ensure_packages
-
-ensure_packages("interpolation_station_grid")
-from interp_sg_plugin import InterpSg  # noqa: E402
+from calibrate.frequency_matching_rain24.src.cal_optical_flow import Lagrangian, OpticalFlow
+from calibrate.frequency_matching_rain24.src.frequency_matching_rain24_plugin import FrequencyMatch
+from calibrate.frequency_matching_rain24.src.interpolation import bilinear_interp, mesh_val
+from calibrate.frequency_matching_rain24.src.utils.data_proc import creat_M3_grd
+from standardize.interpolation_station_grid.src.interp_sg_plugin import InterpSg  # noqa: E402
 
 
 def _grid(values, slon=100.0, slat=30.0, res=1.0):
@@ -105,7 +102,7 @@ def check_interp_plugins():
 
 
 def check_cli_callable():
-    import frequency_matching_rain24.cli.frequency_matching_rain24_cli as cli
+    import calibrate.frequency_matching_rain24.cli.frequency_matching_rain24_cli as cli
 
     assert callable(cli.process)
     # 绕过 @merge_params 读 ini，直接测裸 process 参数校验

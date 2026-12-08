@@ -1,6 +1,6 @@
 import numpy as np
 
-from orographic_wind_downscaling.src.orographic_wind_downscaling_util_plugin import RoughnessCorrectionUtilities
+from downscale.orographic_wind_downscaling.src.orographic_wind_downscaling_util_plugin import RoughnessCorrectionUtilities
 
 
 def test_roughness_correction_utilities_demo_smoke():

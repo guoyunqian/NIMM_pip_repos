@@ -21,10 +21,10 @@ import xarray as xr
 import meteva_base as meb
 from numpy import ndarray
 
-from generate_orographic_smoothing_coefficients.src.utils._gradient import (
+from ancillary.generate_orographic_smoothing_coefficients.src.utils._gradient import (
     adjacent_gradients_projected,
 )
-from utils.base_plugin import BasePlugin
+from ancillary.utils.base_plugin import BasePlugin
 
 
 class OrographicSmoothingCoefficients(BasePlugin):

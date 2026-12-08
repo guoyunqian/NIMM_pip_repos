@@ -11,11 +11,11 @@ import xarray as xr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from generate_ancillary.src.generate_ancillary import (  # noqa: E402
+from ancillary.generate_ancillary.src.generate_ancillary import (  # noqa: E402
     CorrectLandSeaMask,
     GenerateOrographyBandAncils,
 )
-from generate_ancillary.src.generate_topographic_zone_weights import (  # noqa: E402
+from ancillary.generate_ancillary.src.generate_topographic_zone_weights import (  # noqa: E402
     GenerateTopographicZoneWeights,
 )
 

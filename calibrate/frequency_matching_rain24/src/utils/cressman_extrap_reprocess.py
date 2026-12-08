@@ -17,11 +17,10 @@ import numpy as np
 import pandas as pd
 import meteva_base as meb
 
-from utils.pkg_layout import ensure_packages, package_dir
+from ancillary.utils.pkg_layout import package_dir
 
 _OF_ROOT = str(package_dir("optical_flow_nowcast"))
-ensure_packages("interpolation_station_grid")
-from interp_sg_plugin import InterpSg  # noqa: E402
+from standardize.interpolation_station_grid.src.interp_sg_plugin import InterpSg  # noqa: E402
 
 
 def cressman_project_innov(
@@ -70,7 +69,7 @@ def cressman_project_innov(
     ).process(sta, background=grd)
 
 
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
@@ -94,8 +93,8 @@ def _import_optical_flow_src():
         while _OF_ROOT in sys.path:
             sys.path.remove(_OF_ROOT)
         sys.path.insert(0, _OF_ROOT)
-        from frequency_matching_rain24.src.extrapolation_plugin import forecast as extrap
-        from frequency_matching_rain24.src.lsqr_optical_flow_plugin import LsqrOpticalFlow as lsqr
+        from calibrate.frequency_matching_rain24.src.extrapolation_plugin import forecast as extrap
+        from calibrate.frequency_matching_rain24.src.lsqr_optical_flow_plugin import LsqrOpticalFlow as lsqr
     finally:
         sys.path[:] = path_before
         for prefix, saved in (("src", saved_src), ("utils", saved_utils)):

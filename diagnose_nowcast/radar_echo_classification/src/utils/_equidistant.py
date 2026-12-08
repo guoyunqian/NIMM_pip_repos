@@ -25,7 +25,7 @@ import numpy as np
 import xarray as xr
 from scipy.ndimage import distance_transform_edt, map_coordinates
 
-from radar_echo_classification.src.utils._grid_utils import (
+from diagnose_nowcast.radar_echo_classification.src.utils._grid_utils import (
     _APPROX_COS_TOL,
     EARTH_METRES_PER_DEGREE,
     _build_griddata_like,

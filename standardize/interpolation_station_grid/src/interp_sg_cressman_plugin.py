@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 from scipy.spatial import cKDTree
 
-from utils.base_plugin import PostProcessingPlugin
+from ancillary.utils.base_plugin import PostProcessingPlugin
 
 
 def _ensure_interpolation_grid_grid_on_path() -> None:
@@ -37,7 +37,7 @@ def _ensure_interpolation_grid_grid_on_path() -> None:
 
 _ensure_interpolation_grid_grid_on_path()
 
-from interp_gg_linear_plugin import InterpGgLinear  # noqa: E402
+from standardize.interpolation_grid_grid.src.interp_gg_linear_plugin import InterpGgLinear  # noqa: E402
 
 # 度→千米近似（创新量扫里把度制半径换成 _absolute_km 使用的千米半径）
 _KM_PER_DEG = float(getattr(meb.basicdata.const, "ER", 6371.229)) * math.pi / 180.0

@@ -9,7 +9,7 @@ from __future__ import annotations
 import numpy as np
 import xarray as xr
 
-from radar_echo_classification.src.echo_class import (
+from diagnose_nowcast.radar_echo_classification.src.echo_class import (
     ConvStratRautPlugin,
     FeatureDetectionPlugin,
     HydroclassSemisupervisedPlugin,

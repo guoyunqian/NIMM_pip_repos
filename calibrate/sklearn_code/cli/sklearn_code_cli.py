@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """sklearn 回归 / 分类：按需训练后预测并写出结果。
 
-在所属类别目录 下执行 ``python -m sklearn_code``，或包内 ``python -m cli``。
+在所属类别目录 下执行 ``python -m calibrate.sklearn_code``，或包内 ``python -m cli``。
 ``@merge_params`` 合参；一条任务是一次「加载/训练 → 预测 → 落盘」。
 """
 from __future__ import annotations
@@ -16,6 +16,7 @@ _CLI_DIR = os.path.dirname(os.path.abspath(__file__))
 _ROOT_DIR = os.path.dirname(_CLI_DIR)
 _SRC_DIR = os.path.join(_ROOT_DIR, "src")
 _PARENT = os.path.dirname(_ROOT_DIR)
+_REPO_ROOT = os.path.dirname(_PARENT)
 for _p in (_ROOT_DIR, _SRC_DIR, _PARENT):
     if _p not in sys.path:
         sys.path.insert(0, _p)
@@ -24,7 +25,7 @@ import joblib
 import pandas as pd
 
 from sklearn_plugin import SklearnCal
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 def _abs_path(path: Optional[str]) -> Optional[str]:

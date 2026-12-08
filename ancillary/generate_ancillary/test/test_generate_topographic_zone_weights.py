@@ -15,8 +15,8 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(_REPO_ROOT))
 sys.path.insert(0, str(_REPO_ROOT / "improver-1.18.7"))
 
-from generate_ancillary.src.generate_ancillary import THRESHOLDS_DICT  # noqa: E402
-from generate_ancillary.src.generate_topographic_zone_weights import (  # noqa: E402
+from ancillary.generate_ancillary.src.generate_ancillary import THRESHOLDS_DICT  # noqa: E402
+from ancillary.generate_ancillary.src.generate_topographic_zone_weights import (  # noqa: E402
     GenerateTopographicZoneWeights,
 )
 

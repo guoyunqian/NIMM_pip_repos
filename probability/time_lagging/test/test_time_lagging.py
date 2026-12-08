@@ -17,9 +17,9 @@ REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from time_lagging.src.time_lagging import time_lag  # noqa: E402
-from time_lagging.util.demo_data import make_grid_cycles, make_station_cycles  # noqa: E402
-from time_lagging.util.meteva_data import load_grid, load_station  # noqa: E402
+from probability.time_lagging.src.time_lagging import time_lag  # noqa: E402
+from probability.time_lagging.util.demo_data import make_grid_cycles, make_station_cycles  # noqa: E402
+from probability.time_lagging.util.meteva_data import load_grid, load_station  # noqa: E402
 
 PYTHON = sys.executable
 

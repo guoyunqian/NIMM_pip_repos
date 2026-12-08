@@ -10,20 +10,17 @@ _ROOT = Path(__file__).resolve().parent.parent
 _REPO = _ROOT.parent.parent
 if str(_REPO / "ancillary") not in sys.path:
     sys.path.append(str(_REPO / "ancillary"))
-from utils.pkg_layout import ensure_packages
 for _p in (str(_ROOT), str(_ROOT / "src")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-ensure_packages("interpolation_station_grid", "interpolation_grid_grid", "interpolation_grid_station")
-
 import numpy as np
 import pandas as pd
 import meteva.base as meb
 
-from frequency_matching_rain24.src.cal_optical_flow import Lagrangian, OpticalFlow
-from frequency_matching_rain24.src.interpolation import bilinear_interp, mesh_val
-from frequency_matching_rain24.src.utils.data_proc import creat_M3_grd
-from interp_sg_plugin import InterpSg
+from calibrate.frequency_matching_rain24.src.cal_optical_flow import Lagrangian, OpticalFlow
+from calibrate.frequency_matching_rain24.src.interpolation import bilinear_interp, mesh_val
+from calibrate.frequency_matching_rain24.src.utils.data_proc import creat_M3_grd
+from standardize.interpolation_station_grid.src.interp_sg_plugin import InterpSg
 
 
 def _grid(values, slon, slat, res):

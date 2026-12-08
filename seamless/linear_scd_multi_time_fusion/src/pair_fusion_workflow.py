@@ -27,7 +27,7 @@ import numpy as np
 import xarray as xr
 
 
-from linear_scd_multi_time_fusion.src.linear_scd_multi_time_fusion_util_plugin import (
+from seamless.linear_scd_multi_time_fusion.src.linear_scd_multi_time_fusion_util_plugin import (
     interpolate_weight,
     linear_blending_forecast,
 )
@@ -35,7 +35,7 @@ from linear_scd_multi_time_fusion.src.linear_scd_multi_time_fusion_util_plugin i
 try:
     from .conf_overrides import CONF_KEYS, apply_conf_overrides
 except ImportError:
-    from linear_scd_multi_time_fusion.src.conf_overrides import CONF_KEYS, apply_conf_overrides
+    from seamless.linear_scd_multi_time_fusion.src.conf_overrides import CONF_KEYS, apply_conf_overrides
 
 
 UTC = dt.timezone.utc

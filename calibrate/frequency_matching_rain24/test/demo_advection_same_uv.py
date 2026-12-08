@@ -22,7 +22,7 @@ _REPO = _Path(__file__).resolve().parents[3]
 _ANC = _REPO / "ancillary"
 if str(_ANC) not in _sys.path:
     _sys.path.append(str(_ANC))
-from utils.pkg_layout import ensure_packages, package_dir, repo_root
+from ancillary.utils.pkg_layout import ensure_packages, package_dir, repo_root
 RAIN_SRC = os.path.normpath(os.path.join(HERE, "..", "src"))
 OF_ROOT = str(package_dir("optical_flow_nowcast"))
 

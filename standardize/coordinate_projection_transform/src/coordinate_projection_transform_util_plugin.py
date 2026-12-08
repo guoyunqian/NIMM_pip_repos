@@ -29,7 +29,7 @@ _PKG_ROOT = str(Path(__file__).resolve().parents[1])
 if _PKG_ROOT not in sys.path:
     sys.path.insert(0, _PKG_ROOT)
 
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
@@ -37,7 +37,7 @@ _PKG_PARENT = str(_Path(__file__).resolve().parents[2])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from coordinate_projection_transform.src.utils.cpt_utils import (
+from standardize.coordinate_projection_transform.src.utils.cpt_utils import (
     GRID_COORD_ATTRIBUTES,
     TIME_COORDS,
     check_mandatory_standards,

@@ -17,11 +17,11 @@
 from datetime import timedelta
 import numpy as np
 import os
-from utils.base_plugin import PostProcessingPlugin
+from ancillary.utils.base_plugin import PostProcessingPlugin
 from typing import Optional, Tuple
 import meteva_base as meb
 import xarray as xr
-from utils.grid_combine import concat_griddata
+from ancillary.utils.grid_combine import concat_griddata
 
 # 沿插值轴所需的最少输入点数；不在表内的方法不做检查，交给 DataArray.interp。
 _MIN_INTERP_POINTS = {"linear": 2, "slinear": 2, "quadratic": 3, "cubic": 4}

@@ -3,7 +3,7 @@
 
 ``command`` 为 train 或 apply。预报文件多个时用逗号分隔。
 ``python -m cli train forecast=... truth=...``
-``python -m quantile_regression_random_forest command=apply forecast=... model=...``
+``python -m probability.quantile_regression_random_forest command=apply forecast=... model=...``
 """
 from __future__ import annotations
 
@@ -16,12 +16,13 @@ from pathlib import Path
 _CLI_DIR = os.path.dirname(os.path.abspath(__file__))
 _ROOT_DIR = os.path.dirname(_CLI_DIR)
 _PARENT = os.path.dirname(_ROOT_DIR)
-for _p in (_PARENT, _ROOT_DIR):
+_REPO_ROOT = os.path.dirname(_PARENT)
+for _p in (_REPO_ROOT, _ROOT_DIR):
     if _p in sys.path:
         sys.path.remove(_p)
     sys.path.insert(0, _p)
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 _TESTDATA = Path(_ROOT_DIR) / "testdata"
 
@@ -42,7 +43,7 @@ def _paths(text, default):
 
 
 def _load_many(paths, names):
-    from quantile_regression_random_forest.util.meteva_data import load_meteva
+    from probability.quantile_regression_random_forest.util.meteva_data import load_meteva
 
     loaded = [load_meteva(path) for path in paths]
     if names:
@@ -96,10 +97,10 @@ def process(
 ):
     """读 meteva 数据，调用插件训练或订正，再写出。"""
     _ = config
-    from quantile_regression_random_forest.src.quantile_regression_random_forest_plugin import (
+    from probability.quantile_regression_random_forest.src.quantile_regression_random_forest_plugin import (
         QuantileRegressionRandomForestPlugin,
     )
-    from quantile_regression_random_forest.util.meteva_data import load_meteva, save_meteva
+    from probability.quantile_regression_random_forest.util.meteva_data import load_meteva, save_meteva
 
     name = (command or "").strip().lower()
     if name not in ("train", "apply", "predict"):

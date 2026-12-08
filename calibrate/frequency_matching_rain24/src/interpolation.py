@@ -10,12 +10,8 @@ from __future__ import annotations
 import meteva_base as meb
 import numpy as np
 
-from utils.pkg_layout import ensure_packages
-
-ensure_packages("interpolation_grid_grid", "interpolation_grid_station")
-
-from interp_gg_linear_plugin import InterpGgLinear  # noqa: E402
-from interp_gs_linear_plugin import InterpGsLinear  # noqa: E402
+from standardize.interpolation_grid_grid.src.interp_gg_linear_plugin import InterpGgLinear  # noqa: E402
+from standardize.interpolation_grid_station.src.interp_gs_linear_plugin import InterpGsLinear  # noqa: E402
 
 
 def _target_grid(inter_extend):

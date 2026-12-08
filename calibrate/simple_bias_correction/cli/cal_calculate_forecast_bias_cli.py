@@ -43,7 +43,7 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 @merge_params(casters={"historic_forecast_paths": "list_keep", "truth_paths": "list_keep"})
@@ -72,7 +72,7 @@ def process(
     xr.DataArray
         偏差场，输出变量名为 ``forecast_error_of_<name>``。
     """
-    from simple_bias_correction.src.simple_bias_correction import (
+    from calibrate.simple_bias_correction.src.simple_bias_correction import (
         CalculateForecastBias,
     )
 

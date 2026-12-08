@@ -38,8 +38,8 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
-from utils.conf_ini import overlay_none
+from ancillary.utils.merge_params import merge_params
+from ancillary.utils.conf_ini import overlay_none
 
 
 def _float_list(text):
@@ -168,13 +168,13 @@ def process(
     geo_nlon = _over['geo_nlon']
     geo_nlat = _over['geo_nlat']
     output_path = _over['output_path']
-    from radar_wind_dealiasing.cli import (
+    from diagnose_nowcast.radar_wind_dealiasing.cli import (
         _read_griddata,
         _read_npy_array,
         _write_griddata_to_nc,
     )
-    from radar_wind_dealiasing.src import GridGateFilter
-    from radar_wind_dealiasing.src.region_dealias import RegionDealiasPlugin
+    from diagnose_nowcast.radar_wind_dealiasing.src import GridGateFilter
+    from diagnose_nowcast.radar_wind_dealiasing.src.region_dealias import RegionDealiasPlugin
 
     velocity = _read_griddata(velocity_path)
     ref_velocity = (

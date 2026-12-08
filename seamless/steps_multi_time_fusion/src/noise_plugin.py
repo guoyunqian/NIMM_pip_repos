@@ -6,8 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from utils.base_plugin import BasePlugin
-from steps_multi_time_fusion.src.steps_multi_time_fusion_util_plugin import (
+from ancillary.utils.base_plugin import BasePlugin
+from seamless.steps_multi_time_fusion.src.steps_multi_time_fusion_util_plugin import (
     generate_ar2_noise,
     noise_to_db as to_db,
     train_noise_filter,

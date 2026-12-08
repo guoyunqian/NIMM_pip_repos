@@ -4,7 +4,7 @@
 # Distributed under the terms of the GPL V3 License.
 """simple_bias_correction.src 包导出。"""
 
-from simple_bias_correction.src.simple_bias_correction import (
+from calibrate.simple_bias_correction.src.simple_bias_correction import (
     ApplyBiasCorrection,
     CalculateForecastBias,
     apply_additive_correction,

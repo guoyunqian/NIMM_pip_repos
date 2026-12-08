@@ -12,9 +12,9 @@ for _p in (_ROOT_DIR, _CLI_DIR):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from utils.cli_grid_io import load_precip_griddata_list, load_velocity_griddata, save_grid_result
-from utils.merge_params import merge_params
-from utils.util_env import MODULES, resolve_args
+from diagnose_nowcast.optical_flow_nowcast.utils.cli_grid_io import load_precip_griddata_list, load_velocity_griddata, save_grid_result
+from ancillary.utils.merge_params import merge_params
+from diagnose_nowcast.optical_flow_nowcast.utils.util_env import MODULES, resolve_args
 
 from src.extrapolation_plugin import Extrapolation
 from src.linda_plugin import Linda

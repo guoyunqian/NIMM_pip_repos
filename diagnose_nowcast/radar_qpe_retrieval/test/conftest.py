@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-_TEMP = Path(__file__).resolve().parents[2]
+_TEMP = Path(__file__).resolve().parents[3]
 if str(_TEMP) not in sys.path:
     sys.path.insert(0, str(_TEMP))
 
-from radar_qpe_retrieval.test._data import CLI_INPUT_DIR, RADAR_FILE  # noqa: E402
+from diagnose_nowcast.radar_qpe_retrieval.test._data import CLI_INPUT_DIR, RADAR_FILE  # noqa: E402
 
 Z9010_REFL_VOLUME = CLI_INPUT_DIR / "Z9010_20250724192400_refl_volume.nc"
 Z9010_KDP_VOLUME = CLI_INPUT_DIR / "Z9010_20250724192400_kdp_volume.nc"
@@ -31,8 +31,8 @@ def z9010_inputs():
     if not RADAR_FILE.is_file():
         pytest.skip(f"radar volume missing: {RADAR_FILE}")
 
-    from radar_qpe_retrieval.src.radar_qc import PolarRadarQCPlugin
-    from radar_qpe_retrieval.utils.grid_io import save_meteva_grid_to_netcdf
+    from diagnose_nowcast.radar_qpe_retrieval.src.radar_qc import PolarRadarQCPlugin
+    from diagnose_nowcast.radar_qpe_retrieval.utils.grid_io import save_meteva_grid_to_netcdf
 
     result = PolarRadarQCPlugin(drange=300, resolution=(1000, 1000), sweep=0).process(
         RADAR_FILE

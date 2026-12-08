@@ -6,8 +6,8 @@ import inspect
 
 import pytest
 
-from kalman_element_forecast_correction.cli.kalman_element_forecast_correction_cli import process
-from kalman_element_forecast_correction.utils.util_env import (
+from calibrate.kalman_element_forecast_correction.cli.kalman_element_forecast_correction_cli import process
+from calibrate.kalman_element_forecast_correction.utils.util_env import (
     clear_ini_cache,
     resolve_kalman,
     resolve_module,

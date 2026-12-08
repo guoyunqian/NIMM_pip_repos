@@ -6,7 +6,7 @@
 
 命令行（在所属类别目录）::
 
-    python -m multi_rain_TCH_blending
+    python -m multi_blend.multi_rain_TCH_blending
 """
 from __future__ import annotations
 

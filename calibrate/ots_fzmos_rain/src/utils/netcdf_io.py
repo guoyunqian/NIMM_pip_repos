@@ -6,7 +6,7 @@ import warnings
 
 import numpy as np
 
-from ots_fzmos_rain.src.utils.grid import GridConfig
+from calibrate.ots_fzmos_rain.src.utils.grid import GridConfig
 
 
 def write_griddata_to_nc(

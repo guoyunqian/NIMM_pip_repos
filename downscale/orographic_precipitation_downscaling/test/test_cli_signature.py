@@ -4,12 +4,12 @@ import inspect
 
 
 def test_precipitation_process_signatures():
-    from orographic_precipitation_downscaling.cli.apply_cli import process as apply_process
-    from orographic_precipitation_downscaling.cli.meta_cli import process as meta_process
-    from orographic_precipitation_downscaling.cli.orographic_precipitation_downscaling_cli import (
+    from downscale.orographic_precipitation_downscaling.cli.apply_cli import process as apply_process
+    from downscale.orographic_precipitation_downscaling.cli.meta_cli import process as meta_process
+    from downscale.orographic_precipitation_downscaling.cli.orographic_precipitation_downscaling_cli import (
         process as redistribute_process,
     )
-    from orographic_precipitation_downscaling.cli.uv_cli import process as uv_process
+    from downscale.orographic_precipitation_downscaling.cli.uv_cli import process as uv_process
 
     meta_names = inspect.signature(meta_process).parameters
     for key in ("temperature_path", "wind_speed_path", "orography_path", "output_path", "config"):

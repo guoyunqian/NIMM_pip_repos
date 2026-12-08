@@ -3,8 +3,8 @@
 import math
 import random
 import numpy as np
-from frequency_matching_rain03.src.utils.grid_data import GridData
-from frequency_matching_rain03.src.proc import alglib
+from calibrate.frequency_matching_rain03.src.utils.grid_data import GridData
+from calibrate.frequency_matching_rain03.src.proc import alglib
 
 
 class Ensemble:

@@ -14,7 +14,7 @@ import xarray as xr
 
 import inspect
 
-from orographic_temperature_downscaling.src.lapse_rate import (
+from downscale.orographic_temperature_downscaling.src.lapse_rate import (
     compute_lapse_rate_adjustment,
     ApplyGriddedLapseRate,
     LapseRate,
@@ -313,7 +313,7 @@ class TestLapseRate:
 
     def test_sliding_window_view_correctness(self):
         """测试 sliding_window_view 的正确性"""
-        from orographic_temperature_downscaling.src.lapse_rate import LapseRate
+        from downscale.orographic_temperature_downscaling.src.lapse_rate import LapseRate
 
         data = np.array([[10, 20, 30],
                          [40, 50, 60],
@@ -340,8 +340,8 @@ class TestLapseRate:
 
 def test_lapse_and_apply_process_signature():
     """两条命令的配置键都是 process 的具名参数。"""
-    from orographic_temperature_downscaling.cli.apply_cli import process as apply_process
-    from orographic_temperature_downscaling.cli.orographic_temperature_downscaling_cli import (
+    from downscale.orographic_temperature_downscaling.cli.apply_cli import process as apply_process
+    from downscale.orographic_temperature_downscaling.cli.orographic_temperature_downscaling_cli import (
         process as lapse_process,
     )
 

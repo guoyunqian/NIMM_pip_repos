@@ -15,7 +15,7 @@ for _p in (str(_ROOT), str(_SRC)):
         sys.path.insert(0, _p)
 
 from db_trans_plugin import DbTransPlugin
-from utils.util_env import clear_ini_cache, resolve_args
+from ancillary.db_trans.utils.util_env import clear_ini_cache, resolve_args
 
 
 def setup_module() -> None:

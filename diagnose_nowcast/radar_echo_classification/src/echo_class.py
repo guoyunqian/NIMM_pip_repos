@@ -24,10 +24,10 @@ import meteva_base as meb
 import numpy as np
 import xarray as xr
 
-from radar_echo_classification.src.utils._echo_class import _feature_detection, steiner_class_buff
-from radar_echo_classification.src.utils._echo_class_wt import calc_scale_break, wavelet_reclass
-from radar_echo_classification.src.utils._equidistant import maybe_equidistant
-from radar_echo_classification.src.utils._grid_utils import (
+from diagnose_nowcast.radar_echo_classification.src.utils._echo_class import _feature_detection, steiner_class_buff
+from diagnose_nowcast.radar_echo_classification.src.utils._echo_class_wt import calc_scale_break, wavelet_reclass
+from diagnose_nowcast.radar_echo_classification.src.utils._equidistant import maybe_equidistant
+from diagnose_nowcast.radar_echo_classification.src.utils._grid_utils import (
     _build_full_result,
     _build_level_result,
     _check_single_context,
@@ -35,7 +35,7 @@ from radar_echo_classification.src.utils._grid_utils import (
     _get_dx_dy,
     get_xy_in_meters,
 )
-from radar_echo_classification.src.utils._hydro_utils import (
+from diagnose_nowcast.radar_echo_classification.src.utils._hydro_utils import (
     _assign_to_class,
     _assign_to_class_scan,
     _compute_coeff_transform,
@@ -43,7 +43,7 @@ from radar_echo_classification.src.utils._hydro_utils import (
     _mass_centers_table,
     _standardize,
 )
-from radar_echo_classification.utils.base_plugin import BasePlugin
+from diagnose_nowcast.radar_echo_classification.utils.base_plugin import BasePlugin
 
 # conv_strat_raut 中 dx/dy 相对偏差（|dx/dy−1|）超过该值时视为各向异性：给出警告，并在真实经纬网格上重采样。
 _ASPECT_REL_TOL = 0.05

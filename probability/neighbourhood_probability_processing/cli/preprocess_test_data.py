@@ -48,19 +48,15 @@ from pyproj import CRS, Transformer
 from scipy.interpolate import griddata
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
-# 类别目录（probability）在 path 上，便于按包名导入本包；ancillary 供 utils / generate_ancillary。
-_CAT_DIR = PACKAGE_ROOT.parent
-_REPO = _CAT_DIR.parent
-_ANC = _REPO / "ancillary"
-for _p in (_CAT_DIR, _ANC):
-    if str(_p) not in sys.path:
-        sys.path.insert(0, str(_p))
-from utils.pkg_layout import ensure_packages, package_dir, repo_root  # noqa: E402
+# 仓库根在 path 上：类别为 PEP 420 命名空间（probability / ancillary）。
+_REPO = PACKAGE_ROOT.parent.parent
+if str(_REPO) not in sys.path:
+    sys.path.insert(0, str(_REPO))
+from ancillary.utils.pkg_layout import ensure_repo_root_on_path, package_dir, repo_root  # noqa: E402
 
 REPO_ROOT = repo_root()
-ensure_packages("generate_ancillary", add_src=False, add_root=False, add_category=True)
+ensure_repo_root_on_path(REPO_ROOT)
 ANCILLARY_PKG = package_dir("generate_ancillary")
-
 DATA_DIR = PACKAGE_ROOT / "test_data" / "official_test_nbhood"
 CLI_INPUT_DIR = DATA_DIR / "cli_input"
 
@@ -777,8 +773,8 @@ def _generate_zone_mask_and_weights(
     thresholds_dict: Dict[str, Any],
 ) -> Tuple[xr.DataArray, xr.DataArray]:
     """调用迁后插件生成六维地形带 mask / weights（带维 ``level``）。"""
-    from generate_ancillary.src.generate_ancillary import GenerateOrographyBandAncils
-    from generate_ancillary.src.generate_topographic_zone_weights import (
+    from ancillary.generate_ancillary.src.generate_ancillary import GenerateOrographyBandAncils
+    from ancillary.generate_ancillary.src.generate_topographic_zone_weights import (
         GenerateTopographicZoneWeights,
     )
 
@@ -985,7 +981,7 @@ def _write_projected_result_on_latlon(
 
 def preprocess_nbhood_latlon_refs() -> None:
     """对官方投影输入跑插件，结果重网格到 latlon/ 并写出对照场。"""
-    from neighbourhood_probability_processing.src.nbhood import (
+    from probability.neighbourhood_probability_processing.src.nbhood import (
         GeneratePercentilesFromANeighbourhood,
         NeighbourhoodProcessing,
     )
@@ -1040,7 +1036,7 @@ def preprocess_nbhood_latlon_refs() -> None:
 
 def preprocess_use_nbhood_latlon_refs() -> None:
     """use_nbhood：投影插件结果重网格到 latlon/ 对照场。"""
-    from neighbourhood_probability_processing.src.use_nbhood import ApplyNeighbourhoodProcessingWithAMask
+    from probability.neighbourhood_probability_processing.src.use_nbhood import ApplyNeighbourhoodProcessingWithAMask
 
     print("=== official_test_use_nbhood 投影结果→经纬对照场 ===")
     coord = "level"

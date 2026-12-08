@@ -2,8 +2,8 @@
 """分位数回归随机森林插件。训练和订正仍调用原有函数，不改模型公式。"""
 from __future__ import annotations
 
-from utils.base_plugin import BasePlugin
-from quantile_regression_random_forest.src.quantile_regression_random_forest import apply_qrf, train_qrf
+from ancillary.utils.base_plugin import BasePlugin
+from probability.quantile_regression_random_forest.src.quantile_regression_random_forest import apply_qrf, train_qrf
 
 
 class QuantileRegressionRandomForestPlugin(BasePlugin):

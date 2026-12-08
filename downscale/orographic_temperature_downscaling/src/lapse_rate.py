@@ -18,12 +18,12 @@ import xarray as xr
 
 import meteva_base as meb
 
-from orographic_temperature_downscaling.src.orographic_temperature_downscaling_util_plugin import (
+from downscale.orographic_temperature_downscaling.src.orographic_temperature_downscaling_util_plugin import (
     ELR,
     compute_lapse_rate_adjustment,
 )
-from orographic_temperature_downscaling.utils.base_plugin import BasePlugin, PostProcessingPlugin
-from orographic_temperature_downscaling.utils.utils import (
+from downscale.orographic_temperature_downscaling.utils.base_plugin import BasePlugin, PostProcessingPlugin
+from downscale.orographic_temperature_downscaling.utils.utils import (
     convert_units,
     rebuild_to_meb_griddata,
 )

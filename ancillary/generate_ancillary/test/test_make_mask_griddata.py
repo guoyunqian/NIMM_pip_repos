@@ -11,7 +11,7 @@ import xarray as xr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from generate_ancillary.src.utils._make_mask_griddata import (  # noqa: E402
+from ancillary.generate_ancillary.src.utils._make_mask_griddata import (  # noqa: E402
     make_mask_griddata,
 )
 

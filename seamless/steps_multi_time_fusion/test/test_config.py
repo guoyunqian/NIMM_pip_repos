@@ -6,9 +6,9 @@ import inspect
 
 import pytest
 
-from steps_multi_time_fusion.cli.steps_multi_time_fusion_cli import process
-from utils.merge_params import parse_kv_argv
-from steps_multi_time_fusion.utils.util_env import (
+from seamless.steps_multi_time_fusion.cli.steps_multi_time_fusion_cli import process
+from ancillary.utils.merge_params import parse_kv_argv
+from seamless.steps_multi_time_fusion.utils.util_env import (
     clear_ini_cache,
     resolve_blending,
     resolve_climatological_skill,

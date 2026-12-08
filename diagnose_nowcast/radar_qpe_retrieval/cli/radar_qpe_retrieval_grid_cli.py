@@ -2,15 +2,15 @@
 # -*- coding: utf-8 -*-
 """基数据 → 经纬网格附属 CLI（无质控；轻量读入，不依赖 cinrad）。
 
-在所属类别目录执行（或 ``python -m utils.nimm_cli``）（``cli=grid`` 选择本入口）::
+在所属类别目录执行（或 ``python -m ancillary.utils.nimm_cli``）（``cli=grid`` 选择本入口）::
 
-    python -m radar_qpe_retrieval cli=grid input_path=PATH output_dir=OUT
-    python -m radar_qpe_retrieval cli=grid input_path=PATH fields=REF,KDP radius=230 resolution=500,500 output_dir=OUT
-    python -m radar_qpe_retrieval cli=grid input_path=PATH output_dir=OUT volume=true
+    python -m diagnose_nowcast.radar_qpe_retrieval cli=grid input_path=PATH output_dir=OUT
+    python -m diagnose_nowcast.radar_qpe_retrieval cli=grid input_path=PATH fields=REF,KDP radius=230 resolution=500,500 output_dir=OUT
+    python -m diagnose_nowcast.radar_qpe_retrieval cli=grid input_path=PATH output_dir=OUT volume=true
 
 Python::
 
-    from radar_qpe_retrieval.cli.radar_qpe_retrieval_grid_cli import process
+    from diagnose_nowcast.radar_qpe_retrieval.cli.radar_qpe_retrieval_grid_cli import process
     process(input_path="PATH", output_dir="OUT")
 
 参数由 ``@merge_params(section="grid")`` 与 ``resource/conf.ini`` 的
@@ -37,7 +37,7 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 def _parse_fields(fields) -> Tuple[str, ...]:
@@ -87,8 +87,8 @@ def process(
     res = _parse_resolution(resolution)
     drange = None if radius is None else float(radius)
 
-    from radar_qpe_retrieval.src.radar_grid import RadarGridPlugin
-    from radar_qpe_retrieval.utils.grid_io import save_meteva_grid_to_netcdf
+    from diagnose_nowcast.radar_qpe_retrieval.src.radar_grid import RadarGridPlugin
+    from diagnose_nowcast.radar_qpe_retrieval.utils.grid_io import save_meteva_grid_to_netcdf
 
     plugin = RadarGridPlugin(
         fields=field_names,

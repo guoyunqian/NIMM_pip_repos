@@ -18,7 +18,7 @@ for _p in (_SRC_DIR, _ROOT_DIR):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from utils.base_plugin import BasePlugin
+from ancillary.utils.base_plugin import BasePlugin
 
 
 class TchWeightPlugin(BasePlugin):

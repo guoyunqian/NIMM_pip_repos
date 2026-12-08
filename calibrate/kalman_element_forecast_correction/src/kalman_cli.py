@@ -10,9 +10,9 @@ from typing import Iterable
 
 import numpy as np
 
-from kalman_element_forecast_correction.src.kalman_fix_plugin import KalmanFix
-from kalman_element_forecast_correction.src.kalman_me_plugin import KalmanME
-from kalman_element_forecast_correction.utils.grid_utils import check_for_meb_griddata, require_meteva_base
+from calibrate.kalman_element_forecast_correction.src.kalman_fix_plugin import KalmanFix
+from calibrate.kalman_element_forecast_correction.src.kalman_me_plugin import KalmanME
+from calibrate.kalman_element_forecast_correction.utils.grid_utils import check_for_meb_griddata, require_meteva_base
 
 
 @dataclass(frozen=True)

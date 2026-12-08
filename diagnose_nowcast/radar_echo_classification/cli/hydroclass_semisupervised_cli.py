@@ -39,8 +39,8 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
-from utils.conf_ini import overlay_none
+from ancillary.utils.merge_params import merge_params
+from ancillary.utils.conf_ini import overlay_none
 
 
 def _read_mass_centers(path: Optional[str]) -> np.ndarray | None:
@@ -156,7 +156,7 @@ def process(
     radar_freq = _over['radar_freq']
     result_key = _over['result_key']
     output_path = _over['output_path']
-    from radar_echo_classification.src.echo_class import HydroclassSemisupervisedPlugin
+    from diagnose_nowcast.radar_echo_classification.src.echo_class import HydroclassSemisupervisedPlugin
 
     refl = meb.read_griddata_from_nc(refl_path) if refl_path is not None else None
     zdr = meb.read_griddata_from_nc(zdr_path) if zdr_path is not None else None
@@ -190,7 +190,7 @@ def process(
     else:
         result = xr.Dataset(result_dict)
     if output_path is not None:
-        from radar_echo_classification.cli import save_echo_class_grid_to_netcdf
+        from diagnose_nowcast.radar_echo_classification.cli import save_echo_class_grid_to_netcdf
 
         save_echo_class_grid_to_netcdf(result, output_path)
     return result

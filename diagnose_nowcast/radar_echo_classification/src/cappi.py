@@ -23,12 +23,12 @@ from warnings import warn
 import numpy as np
 import xarray as xr
 
-from radar_echo_classification.src.utils._grid_utils import (
+from diagnose_nowcast.radar_echo_classification.src.utils._grid_utils import (
     _check_lonlat_range,
     _check_single_context,
     _unit_scale_to_meters,
 )
-from radar_echo_classification.utils.base_plugin import BasePlugin
+from diagnose_nowcast.radar_echo_classification.utils.base_plugin import BasePlugin
 
 
 class ElevationToCAPPIPlugin(BasePlugin):

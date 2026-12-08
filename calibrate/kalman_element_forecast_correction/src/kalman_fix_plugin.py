@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from kalman_element_forecast_correction.utils.base_plugin import BasePlugin
+from calibrate.kalman_element_forecast_correction.utils.base_plugin import BasePlugin
 
 
 class KalmanFix(BasePlugin):
@@ -19,7 +19,7 @@ class KalmanFix(BasePlugin):
         me_before = None,
     ):
         """Return the corrected forecast."""
-        from kalman_element_forecast_correction.utils.grid_utils import (
+        from calibrate.kalman_element_forecast_correction.utils.grid_utils import (
             check_for_meb_griddata,
             check_for_xy_coordinates,
             kalman_fix,

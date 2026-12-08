@@ -15,10 +15,10 @@ for _p in (_TEMP_DIR, _ROOT_DIR):
 
 import meteva_base as meb
 
-from generate_orographic_smoothing_coefficients.src.generate_orographic_smoothing_coefficients import (
+from ancillary.generate_orographic_smoothing_coefficients.src.generate_orographic_smoothing_coefficients import (
     OrographicSmoothingCoefficients,
 )
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 def paired_output_paths(output_path):

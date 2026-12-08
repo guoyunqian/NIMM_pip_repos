@@ -4,7 +4,7 @@ import importlib
 import sys
 
 from .neighbourhood_probability_processing_cli import process as primary
-from utils.merge_params import from_argv
+from ancillary.utils.merge_params import from_argv
 
 _COMMANDS = {
     'neighbourhood_probability_processing': 'neighbourhood_probability_processing_cli',

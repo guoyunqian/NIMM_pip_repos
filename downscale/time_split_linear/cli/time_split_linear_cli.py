@@ -5,7 +5,7 @@
 参数合并由 ``@merge_params`` 完成，优先级为：显性参数 > ``config=`` 指定的 ini >
 ``resource/conf.ini`` 的 ``[process]`` 非空项 > 签名默认值。函数体只做校验和调用。
 
-由 ``python -m time_split_linear`` 或 ``python -m cli`` 启动。
+由 ``python -m downscale.time_split_linear`` 或 ``python -m cli`` 启动。
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 @merge_params()
@@ -158,8 +158,8 @@ def process(
             read_fhs = list(fhs)
         is_ob = True
 
-    from time_split_linear.src.time_split_linear_plugin import TimeSplitLinearPlugin
-    from utils.grid_combine import read_multi_griddata
+    from downscale.time_split_linear.src.time_split_linear_plugin import TimeSplitLinearPlugin
+    from ancillary.utils.grid_combine import read_multi_griddata
 
     # input_fmt 必填：无条件读取；读不到就无法插值，直接报错
     fcst = read_multi_griddata(

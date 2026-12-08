@@ -2,6 +2,6 @@
 """``python -m cli [key=value ...]`` → 已装饰的 ``process``（合 conf.ini）。"""
 
 from .radar_qpe_retrieval_cli import process
-from utils.merge_params import from_argv
+from ancillary.utils.merge_params import from_argv
 
 from_argv(process)()

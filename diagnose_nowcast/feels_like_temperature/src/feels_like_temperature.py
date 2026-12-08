@@ -28,17 +28,17 @@ import xarray as xr
 
 import meteva_base as meb
 
-from feels_like_temperature.utils.base_plugin import BasePlugin
-from feels_like_temperature.utils.utils import (
+from diagnose_nowcast.feels_like_temperature.utils.base_plugin import BasePlugin
+from diagnose_nowcast.feels_like_temperature.utils.utils import (
     convert_units,
     rebuild_to_meb_griddata,
 )
-from feels_like_temperature.src.feels_like_temperature_util_plugin import (
+from diagnose_nowcast.feels_like_temperature.src.feels_like_temperature_util_plugin import (
     apparent_temperature as _calculate_apparent_temperature,
     feels_like_blend as _feels_like_temperature,
     wind_chill_celsius,
 )
-from feels_like_temperature.src.utils._feels_like import _prepare_meb_inputs
+from diagnose_nowcast.feels_like_temperature.src.utils._feels_like import _prepare_meb_inputs
 
 _MEB_VALID_VAL = (-np.inf, np.inf, np.nan)
 

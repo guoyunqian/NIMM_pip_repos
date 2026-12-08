@@ -25,12 +25,12 @@ import meteva_base as meb
 from pyproj import CRS, Transformer
 from scipy.ndimage import uniform_filter1d
 
-from orographic_precipitation_downscaling.utils.base_plugin import BasePlugin
-from orographic_precipitation_downscaling.utils.utils import (
+from downscale.orographic_precipitation_downscaling.utils.base_plugin import BasePlugin
+from downscale.orographic_precipitation_downscaling.utils.utils import (
     convert_units,
     rebuild_to_meb_griddata,
 )
-from orographic_precipitation_downscaling.src.utils._grid import (
+from downscale.orographic_precipitation_downscaling.src.utils._grid import (
     _convert_units,
     _coord_values_for_crs,
     _estimate_grid_spacing_meters,
@@ -44,11 +44,11 @@ from orographic_precipitation_downscaling.src.utils._grid import (
     _regrid_scalar_field,
     _sort_spatial_dataarray,
 )
-from orographic_precipitation_downscaling.src.utils._numerics import (
+from downscale.orographic_precipitation_downscaling.src.utils._numerics import (
     _regridded_adjacent_gradient,
     _square_neighbourhood_mean,
 )
-from orographic_precipitation_downscaling.src.utils._svp import calculate_svp_in_air
+from downscale.orographic_precipitation_downscaling.src.utils._svp import calculate_svp_in_air
 
 R_WATER_VAPOUR = 461.6  # 水汽气体常数，单位 J K-1 kg-1
 

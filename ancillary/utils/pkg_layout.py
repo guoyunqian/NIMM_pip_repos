@@ -1,23 +1,25 @@
 # -*- coding: utf-8 -*-
-"""按类别目录定位算法包（分类布局下的路径锚点）。
+"""按类别目录定位算法包（PEP 420 命名空间布局）。
 
 仓库布局::
 
-    <repo>/
+    <repo>/                 # 导入根（须在 sys.path 上）
       standardize/<pkg>/
       diagnose_nowcast/<pkg>/
       ...
-      ancillary/utils/   # 本文件
+      ancillary/utils/      # 本文件 → ``ancillary.utils.pkg_layout``
 
-``Path(__file__).parents[2]`` 为仓库根。跨类别引用请用本模块，
-不要再写 ``join(..., "..", "..", "<包名>")`` 这种扁平 ``00temp`` 假设。
+导入示例::
+
+    from downscale.orographic_temperature_downscaling.src.lapse_rate import LapseRate
+    from ancillary.utils.merge_params import merge_params
 """
 from __future__ import annotations
 
 import os
 import sys
 from pathlib import Path
-from typing import Iterable, List, Optional, Sequence, Union
+from typing import List, Optional, Sequence, Union
 
 CATEGORIES: Sequence[str] = (
     "standardize",
@@ -39,22 +41,43 @@ def repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+def ensure_repo_root_on_path(root: Optional[Path] = None) -> str:
+    """保证仓库根在 ``sys.path`` 最前（类别目录作为命名空间可见）。"""
+    root = root or repo_root()
+    s = str(root)
+    if s in sys.path:
+        sys.path.remove(s)
+    sys.path.insert(0, s)
+    return s
+
+
 def category_dirs(root: Optional[Path] = None) -> List[Path]:
     """返回仓库下存在的类别目录列表。"""
     root = root or repo_root()
     return [root / c for c in CATEGORIES if (root / c).is_dir()]
 
 
-def package_dir(name: str, root: Optional[Path] = None) -> Path:
-    """按包名查找 ``<类别>/<包名>`` 目录。"""
+def package_category(name: str, root: Optional[Path] = None) -> str:
+    """返回算法包所属类别名。"""
     root = root or repo_root()
     for c in CATEGORIES:
-        p = root / c / name
-        if p.is_dir():
-            return p
+        if (root / c / name).is_dir():
+            return c
     raise FileNotFoundError(
         "未在类别目录中找到包 %r（已查: %s）" % (name, ", ".join(CATEGORIES))
     )
+
+
+def package_dir(name: str, root: Optional[Path] = None) -> Path:
+    """按包名查找 ``<类别>/<包名>`` 目录。"""
+    root = root or repo_root()
+    cat = package_category(name, root=root)
+    return root / cat / name
+
+
+def dotted_package(name: str, root: Optional[Path] = None) -> str:
+    """返回 ``类别.包名`` 点分模块前缀。"""
+    return "%s.%s" % (package_category(name, root=root), name)
 
 
 def ensure_on_path(*paths: _PathLike) -> List[str]:
@@ -73,21 +96,15 @@ def ensure_on_path(*paths: _PathLike) -> List[str]:
 def ensure_packages(
     *names: str,
     add_src: bool = True,
-    add_root: bool = True,
-    add_category: bool = True,
+    add_root: bool = False,
+    add_category: bool = False,
 ) -> List[str]:
-    """把指定算法包挂到 ``sys.path``，供裸模块或 ``包名.src`` 导入。
+    """可选：为裸 ``src`` 模块名导入追加 ``<包>/src``。
 
-    Parameters
-    ----------
-    add_src:
-        追加 ``<包>/src``（支持 ``from interp_sg_plugin import ...``）。
-    add_root:
-        追加 ``<包>`` 根目录。
-    add_category:
-        追加所属类别目录（支持 ``from <包名>.src... import ...``）。
-        默认 True：被依赖包内部常按包名导入。
+    优先使用 ``from <类别>.<包>.src.<模块> import ...``；本函数仅作过渡。
+    默认会先 ``ensure_repo_root_on_path()``。
     """
+    ensure_repo_root_on_path()
     ensured: List[str] = []
     for name in names:
         root = package_dir(name)
@@ -103,5 +120,5 @@ def ensure_packages(
 
 
 def ensure_categories_on_path(root: Optional[Path] = None) -> List[str]:
-    """把九个类别目录都挂到 ``sys.path``（``nimm_cli`` / 统一调度用）。"""
-    return ensure_on_path(*category_dirs(root))
+    """已废弃：改为只保证仓库根。"""
+    return [ensure_repo_root_on_path(root)]

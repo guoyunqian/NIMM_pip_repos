@@ -7,10 +7,10 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from interpolation_grid_grid.src.interp_gg_landsea_plugin import InterpGgLandSea
+from standardize.interpolation_grid_grid.src.interp_gg_landsea_plugin import InterpGgLandSea
 from helpers import make_meb6d, to_compare_array
-from interpolation_grid_grid.src.utils.bilinear import basic_indexes
-from interpolation_grid_grid.src.utils.grid import (
+from standardize.interpolation_grid_grid.src.utils.bilinear import basic_indexes
+from standardize.interpolation_grid_grid.src.utils.grid import (
     calculate_input_grid_spacing,
     latlon_from_dataarray,
 )

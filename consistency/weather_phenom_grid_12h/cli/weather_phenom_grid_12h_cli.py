@@ -24,21 +24,21 @@ for _path in (str(_SRC), str(_ROOT)):
         sys.path.remove(_path)
     sys.path.insert(0, _path)
 
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
-_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+_PKG_PARENT = str(_Path(__file__).resolve().parents[3])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from weather_phenom_grid_12h.resource.data_schema import MAX_SEGMENTS
-from weather_phenom_grid_12h.src.processor import DEFAULT_OUTPUT_DIR, run_segment as _save_segment
-from weather_phenom_grid_12h.src.utils.data_loader import load_segment
-from weather_phenom_grid_12h.src.utils.output import print_stats
-from weather_phenom_grid_12h.src.weather_phenom_grid_12h_plugin import WeatherPhenomGrid12hPlugin
-from utils.merge_params import merge_params
-from utils.multipro_plugin import SimpleParallelTool
+from consistency.weather_phenom_grid_12h.resource.data_schema import MAX_SEGMENTS
+from consistency.weather_phenom_grid_12h.src.processor import DEFAULT_OUTPUT_DIR, run_segment as _save_segment
+from consistency.weather_phenom_grid_12h.src.utils.data_loader import load_segment
+from consistency.weather_phenom_grid_12h.src.utils.output import print_stats
+from consistency.weather_phenom_grid_12h.src.weather_phenom_grid_12h_plugin import WeatherPhenomGrid12hPlugin
+from ancillary.utils.merge_params import merge_params
+from ancillary.utils.multipro_plugin import SimpleParallelTool
 
 logger = logging.getLogger(__name__)
 

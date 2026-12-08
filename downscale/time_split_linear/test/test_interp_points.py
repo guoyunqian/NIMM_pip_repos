@@ -6,7 +6,7 @@ import meteva_base as meb
 import numpy as np
 import pytest
 
-from time_split_linear.src.time_split_linear_plugin import TimeSplitLinearPlugin
+from downscale.time_split_linear.src.time_split_linear_plugin import TimeSplitLinearPlugin
 
 
 def _lead_field(dtimes):

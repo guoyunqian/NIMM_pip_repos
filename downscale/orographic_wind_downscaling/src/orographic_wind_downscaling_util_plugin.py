@@ -11,7 +11,7 @@ from numpy import ndarray
 
 import meteva_base as meb
 
-from orographic_wind_downscaling.utils.base_plugin import BasePlugin
+from downscale.orographic_wind_downscaling.utils.base_plugin import BasePlugin
 
 # 真实缺测数据指示符
 RMDI = -32767.0

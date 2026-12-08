@@ -21,7 +21,7 @@ sys.path.insert(0, RAIN_SRC)
 sys.modules["utils"] = types.ModuleType("utils")
 sys.modules["utils"].__path__ = [os.path.join(RAIN_SRC, "utils")]
 from frequency_matching_rain24_plugin import Lagrangian  # noqa: E402
-from utils.cressman_extrap_reprocess import extrapolate_like_lagrangian  # noqa: E402
+from calibrate.frequency_matching_rain24.src.utils.cressman_extrap_reprocess import extrapolate_like_lagrangian  # noqa: E402
 
 import meteva.base as meb  # noqa: E402
 

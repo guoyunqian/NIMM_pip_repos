@@ -1,13 +1,7 @@
-# -*- coding: utf-8 -*-
-"""格点→站点插值工具。
-
-查找顺序：本目录 → ``ancillary/utils``（``cli_base`` / ``base_plugin`` 等）。
-"""
+"""Package-local utils namespace."""
 import os
 
 _here = os.path.dirname(os.path.abspath(__file__))
-_shared_utils = os.path.normpath(os.path.join(_here, "..", "..", "..", "ancillary", "utils"))
-
-__path__ = [_here]
-if os.path.isdir(_shared_utils) and _shared_utils not in __path__:
-    __path__.append(_shared_utils)
+_src_utils = os.path.normpath(os.path.join(_here, "..", "src", "utils"))
+if os.path.isdir(_src_utils) and _src_utils not in __path__:
+    __path__.append(_src_utils)

@@ -2,7 +2,7 @@
 """降水强度变换。
 
 ``@merge_params`` 挂在函数 ``process`` 上；业务经 ``DbTransPlugin`` 调度四个算法。
-由 ``python -m db_trans`` 或 ``python -m utils.nimm_cli db_trans`` 启动。
+由 ``python -m ancillary.db_trans`` 或 ``python -m ancillary.utils.nimm_cli db_trans`` 启动。
 """
 import os
 import sys
@@ -18,7 +18,7 @@ for _p in (_ROOT_DIR, _SRC_DIR):
 import numpy as np
 
 from db_trans_plugin import METHODS, DbTransPlugin
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 _METHODS = ("summary",) + METHODS
 

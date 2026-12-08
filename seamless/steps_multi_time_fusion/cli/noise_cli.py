@@ -8,14 +8,15 @@ import sys
 _CLI_DIR = os.path.dirname(os.path.abspath(__file__))
 _ROOT_DIR = os.path.dirname(_CLI_DIR)
 _PARENT = os.path.dirname(_ROOT_DIR)
-for _p in (_PARENT, _ROOT_DIR):
+_REPO_ROOT = os.path.dirname(_PARENT)
+for _p in (_REPO_ROOT, _ROOT_DIR):
     if _p in sys.path:
         sys.path.remove(_p)
     sys.path.insert(0, _p)
 
-from steps_multi_time_fusion.src.noise_plugin import StepsNoisePlugin
-from steps_multi_time_fusion.utils.util_env import resolve_noise
-from utils.merge_params import merge_params
+from seamless.steps_multi_time_fusion.src.noise_plugin import StepsNoisePlugin
+from seamless.steps_multi_time_fusion.utils.util_env import resolve_noise
+from ancillary.utils.merge_params import merge_params
 
 
 @merge_params(section="cli")

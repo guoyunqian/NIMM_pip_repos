@@ -7,7 +7,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from quantile_regression_random_forest.src.features import (
+from probability.quantile_regression_random_forest.src.features import (
     apply_transformation,
     check_transformation,
     drop_incomplete_rows,
@@ -15,8 +15,8 @@ from quantile_regression_random_forest.src.features import (
     reverse_transformation,
     sanitise_forecast_frame,
 )
-from quantile_regression_random_forest.src._quantile_forest import RandomForestQuantileRegressor
-from quantile_regression_random_forest.util.frames import (
+from probability.quantile_regression_random_forest.src._quantile_forest import RandomForestQuantileRegressor
+from probability.quantile_regression_random_forest.util.frames import (
     as_truth_frame,
     combine_forecasts,
     default_site_keys,

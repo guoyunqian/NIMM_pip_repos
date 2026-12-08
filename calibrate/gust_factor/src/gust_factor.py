@@ -30,7 +30,7 @@ import meteva_base as meb
 
 
 def _bootstrap_paths() -> None:
-    """保证包根与 ``src`` 在 ``sys.path`` 最前，便于 ``from utils...`` / 本模块直跑。"""
+    """保证包根与 ``src`` 在 ``sys.path`` 最前，便于 ``from ancillary.utils...`` / 本模块直跑。"""
     _src = Path(__file__).resolve().parent
     _root = _src.parent
     for p in (str(_root), str(_src)):
@@ -41,8 +41,8 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.base_plugin import BasePlugin
-# 带包名导入需要所属类别目录在 sys.path 上
+from ancillary.utils.base_plugin import BasePlugin
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
@@ -50,7 +50,7 @@ _PKG_PARENT = str(_Path(__file__).resolve().parents[2])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from gust_factor.src.gust_factor_util_plugin import gust_from_wind, least_squares, origin_scale, percent_values
+from calibrate.gust_factor.src.gust_factor_util_plugin import gust_from_wind, least_squares, origin_scale, percent_values
 
 
 # ---------------------------------------------------------------------------

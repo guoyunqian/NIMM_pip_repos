@@ -7,9 +7,9 @@ import pytest
 import meteva_base as meb
 
 from helpers import make_meb6d, to_compare_array
-from interpolation_grid_grid.src.interp_gg_conservative_plugin import InterpGgConservative
-from interpolation_grid_grid.src.interp_gg_plugin import InterpGg
-from interpolation_grid_grid.src.utils.area_weighted import (
+from standardize.interpolation_grid_grid.src.interp_gg_conservative_plugin import InterpGgConservative
+from standardize.interpolation_grid_grid.src.interp_gg_plugin import InterpGg
+from standardize.interpolation_grid_grid.src.utils.area_weighted import (
     apply_area_weighted,
     build_area_weighted_weights,
     contiguous_bounds_1d,

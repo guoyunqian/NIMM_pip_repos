@@ -8,14 +8,14 @@ import meteva_base as meb
 import numpy as np
 import xarray as xr
 
-from orographic_precipitation_downscaling.src.orographic_enhancement import (
+from downscale.orographic_precipitation_downscaling.src.orographic_enhancement import (
     OrographicEnhancement,
 )
-from orographic_precipitation_downscaling.src.redistribute_orographic_enhancement import (
+from downscale.orographic_precipitation_downscaling.src.redistribute_orographic_enhancement import (
     RedistributeOrographicEnhancement,
 )
-from orographic_precipitation_downscaling.src.utils._grid import _estimate_grid_spacing_meters
-from orographic_precipitation_downscaling.utils.base_plugin import BasePlugin
+from downscale.orographic_precipitation_downscaling.src.utils._grid import _estimate_grid_spacing_meters
+from downscale.orographic_precipitation_downscaling.utils.base_plugin import BasePlugin
 
 
 def _on_grid(field: xr.DataArray, grid, units: str) -> xr.DataArray:

@@ -12,8 +12,8 @@ import xarray as xr
 
 import inspect
 
-from orographic_wind_downscaling.cli.orographic_wind_downscaling_cli import process
-from orographic_wind_downscaling.src.wind_downscaling import RoughnessCorrection
+from downscale.orographic_wind_downscaling.cli.orographic_wind_downscaling_cli import process
+from downscale.orographic_wind_downscaling.src.wind_downscaling import RoughnessCorrection
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "test_data" / "wind_calculations_data"
 CLI_INPUT_DIR = DATA_DIR / "cli_input"

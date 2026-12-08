@@ -4,7 +4,7 @@ import importlib
 import sys
 
 from .probability_reliability_correction_cli import process as primary
-from utils.merge_params import parse_kv_argv
+from ancillary.utils.merge_params import parse_kv_argv
 
 _COMMANDS = {
     'apply': 'probability_reliability_correction_cli',

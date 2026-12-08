@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from interpolation_grid_grid.src.interp_gg_landsea_plugin import InterpGgLandSea
+from standardize.interpolation_grid_grid.src.interp_gg_landsea_plugin import InterpGgLandSea
 from helpers import make_meb6d, to_compare_array
 
 

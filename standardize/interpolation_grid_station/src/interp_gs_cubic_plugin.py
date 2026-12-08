@@ -13,8 +13,8 @@ import copy
 import meteva_base as meb
 import numpy as np
 
-from interpolation_grid_station.src.gs_helpers import reset_global_griddata, reset_lon_range
-from utils.base_plugin import PostProcessingPlugin
+from standardize.interpolation_grid_station.src.gs_helpers import reset_global_griddata, reset_lon_range
+from ancillary.utils.base_plugin import PostProcessingPlugin
 
 
 class InterpGsCubic(PostProcessingPlugin):

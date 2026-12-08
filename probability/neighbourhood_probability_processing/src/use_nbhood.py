@@ -12,12 +12,12 @@ import xarray as xr
 import meteva_base as meb
 from numpy import ndarray
 
-from neighbourhood_probability_processing.src.nbhood import NeighbourhoodProcessing
-from neighbourhood_probability_processing.src.utils._helpers import (
+from probability.neighbourhood_probability_processing.src.nbhood import NeighbourhoodProcessing
+from probability.neighbourhood_probability_processing.src.utils._helpers import (
     _extract_data_array,
     _slice_lead_times_for_reshaped_data,
 )
-from neighbourhood_probability_processing.utils.base_plugin import PostProcessingPlugin
+from probability.neighbourhood_probability_processing.utils.base_plugin import PostProcessingPlugin
 
 
 class ApplyNeighbourhoodProcessingWithAMask(PostProcessingPlugin):

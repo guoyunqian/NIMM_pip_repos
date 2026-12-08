@@ -2,7 +2,7 @@
 """
 数据容器与 I/O（``src/utils/types.py``）。
 
-经根目录 ``utils`` 包路径合并后导入：``from utils.types import GridData, ScatterData``。
+经根目录 ``utils`` 包路径合并后导入：``from calibrate.frequency_matching_rain01.src.utils.types import GridData, ScatterData``。
 
 约定
 ----

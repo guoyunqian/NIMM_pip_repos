@@ -1,15 +1,7 @@
-# -*- coding: utf-8 -*-
-"""格点→格点融合工具。
-
-查找顺序：本目录 → ``ancillary/utils``（cli_base 等）→ ``src/utils``（regrid 内核）。
-"""
+"""Package-local utils namespace."""
 import os
 
 _here = os.path.dirname(os.path.abspath(__file__))
-_shared_utils = os.path.normpath(os.path.join(_here, "..", "..", "..", "ancillary", "utils"))
 _src_utils = os.path.normpath(os.path.join(_here, "..", "src", "utils"))
-
-__path__ = [_here]
-for _p in (_shared_utils, _src_utils):
-    if os.path.isdir(_p) and _p not in __path__:
-        __path__.append(_p)
+if os.path.isdir(_src_utils) and _src_utils not in __path__:
+    __path__.append(_src_utils)

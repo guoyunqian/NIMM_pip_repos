@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 
 from cli.time_split_linear_cli import process
-import time_split_linear.src.time_split_linear_plugin as plugin_module
-import utils.grid_combine as grid_combine
+import downscale.time_split_linear.src.time_split_linear_plugin as plugin_module
+import ancillary.utils.grid_combine as grid_combine
 
 REQUIRED = dict(
     input_fh="0,6,3",

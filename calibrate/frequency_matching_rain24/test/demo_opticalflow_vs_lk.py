@@ -25,7 +25,7 @@ _REPO = _Path(__file__).resolve().parents[3]
 _ANC = _REPO / "ancillary"
 if str(_ANC) not in _sys.path:
     _sys.path.append(str(_ANC))
-from utils.pkg_layout import ensure_packages, package_dir, repo_root
+from ancillary.utils.pkg_layout import ensure_packages, package_dir, repo_root
 RAIN_SRC = os.path.normpath(os.path.join(HERE, "..", "src"))
 OF_ROOT = str(package_dir("optical_flow_nowcast"))
 
@@ -45,7 +45,7 @@ for k in list(sys.modules):
 sys.path.insert(0, str(repo_root() / "ancillary"))  # utils + db_trans
 sys.path.insert(0, OF_ROOT)
 # 命名空间 utils：共享 base_plugin
-import utils as _utils  # noqa: E402
+import ancillary.utils as _utils  # noqa: E402
 if hasattr(_utils, "__path__"):
     pass
 from src.lk_plugin import LK, forecast as lk_forecast  # noqa: E402

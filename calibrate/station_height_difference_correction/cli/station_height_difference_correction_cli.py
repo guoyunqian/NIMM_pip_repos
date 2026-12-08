@@ -10,14 +10,15 @@ from pathlib import Path
 _CLI_DIR = os.path.dirname(os.path.abspath(__file__))
 _ROOT_DIR = os.path.dirname(_CLI_DIR)
 _PARENT = os.path.dirname(_ROOT_DIR)
-for _p in (_PARENT, _ROOT_DIR):
+_REPO_ROOT = os.path.dirname(_PARENT)
+for _p in (_REPO_ROOT, _ROOT_DIR):
     if _p in sys.path:
         sys.path.remove(_p)
 sys.path.insert(0, _ROOT_DIR)
-if _PARENT not in sys.path:
-    sys.path.insert(1, _PARENT)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(1, _REPO_ROOT)
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 def _need(name, value):
@@ -51,7 +52,7 @@ def process(
     forecast_data_name = _need("forecast_data_name", forecast_data_name)
     from meteva_base import read_stadata_from_csv, write_stadata_to_csv
 
-    from station_height_difference_correction.src.dz_rescaling import EstimateDzRescaling
+    from calibrate.station_height_difference_correction.src.dz_rescaling import EstimateDzRescaling
 
     forecast = read_stadata_from_csv(str(forecast_path), drop_same_id=False)
     truth = read_stadata_from_csv(str(truth_path), drop_same_id=False)

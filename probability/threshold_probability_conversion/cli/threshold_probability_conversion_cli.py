@@ -41,7 +41,7 @@ _bootstrap_paths()
 import meteva_base as meb
 import xarray as xr
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 @merge_params(casters={"threshold_values": "float_list", "vicinity": "float_list", "collapse_coord": "str_list"})
@@ -87,7 +87,7 @@ def process(
     config :
         保留给调用方传入。本函数按已给出的参数执行。
     """
-    from threshold_probability_conversion.src.threshold import Threshold
+    from probability.threshold_probability_conversion.src.threshold import Threshold
 
     data = meb.read_griddata_from_nc(input_path)
     threshold_config = None

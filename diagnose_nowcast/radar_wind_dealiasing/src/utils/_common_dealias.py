@@ -10,7 +10,7 @@ import meteva_base as meb
 import numpy as np
 import xarray as xr
 
-from radar_wind_dealiasing.src.grid_gate_filter import GridGateFilter
+from diagnose_nowcast.radar_wind_dealiasing.src.grid_gate_filter import GridGateFilter
 
 
 def _normalize_optional_grid(

@@ -9,8 +9,8 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
-from weather_phenom_grid_12h.src.identifier import identify, DIA_WeatherPhenomIdentifier
-from weather_phenom_grid_12h.resource.weather_config import (
+from consistency.weather_phenom_grid_12h.src.identifier import identify, DIA_WeatherPhenomIdentifier
+from consistency.weather_phenom_grid_12h.resource.weather_config import (
     PTYPE_RAIN, PTYPE_SNOW, PTYPE_SLEET, PTYPE_FRZRAIN,
     WEATHER_INFLUENCE_LEVEL,
 )

@@ -10,7 +10,7 @@ import numpy as np
 import xarray as xr
 import meteva.base as meb
 from scipy.sparse.linalg import lsqr
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
@@ -18,13 +18,10 @@ _PKG_PARENT = str(_Path(__file__).resolve().parents[2])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from frequency_matching_rain24.src.utils.data_proc import creat_M3_grd
-from frequency_matching_rain24.src.interpolation import mesh_val
+from calibrate.frequency_matching_rain24.src.utils.data_proc import creat_M3_grd
+from calibrate.frequency_matching_rain24.src.interpolation import mesh_val
 
-from utils.pkg_layout import ensure_packages
-
-ensure_packages("interpolation_station_grid")
-from interp_sg_plugin import InterpSg  # noqa: E402
+from standardize.interpolation_station_grid.src.interp_sg_plugin import InterpSg  # noqa: E402
 
 class OpticalFlow:
 

@@ -21,15 +21,15 @@ for _p in (_SRC_DIR, _TEMP, _ROOT_DIR):
     if _p and os.path.isdir(_p) and _p not in sys.path:
         sys.path.insert(0, _p)
 
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
-_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+_PKG_PARENT = str(_Path(__file__).resolve().parents[3])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from frequency_matching_rain01.src.runner import (
+from calibrate.frequency_matching_rain01.src.runner import (
     FACT_LEVEL,
     FINAL_FACT_LEVEL,
     SIMILAR_LEVEL,
@@ -39,10 +39,10 @@ from frequency_matching_rain01.src.runner import (
     _process_cycle,
     _resolve_para,
 )
-from utils.merge_params import merge_params
-from frequency_matching_rain01.src.utils.log import Log
-from utils.multipro_plugin import SimpleParallelTool
-from frequency_matching_rain01.src.utils.string_process import date_replace
+from ancillary.utils.merge_params import merge_params
+from calibrate.frequency_matching_rain01.src.utils.log import Log
+from ancillary.utils.multipro_plugin import SimpleParallelTool
+from calibrate.frequency_matching_rain01.src.utils.string_process import date_replace
 
 
 def _abs_path(path):

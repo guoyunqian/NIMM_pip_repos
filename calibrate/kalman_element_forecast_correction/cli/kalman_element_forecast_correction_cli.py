@@ -17,12 +17,12 @@ for _path in (str(_ROOT), str(_PARENT)):
     if _path not in sys.path:
         sys.path.insert(0, _path)
 
-from kalman_element_forecast_correction.utils.util_env import (
+from calibrate.kalman_element_forecast_correction.utils.util_env import (
     resolve_kalman,
     resolve_module,
     resolve_trans,
 )
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 def _date_range(start_date: str, end_date: str) -> tuple[datetime, datetime]:
@@ -57,7 +57,7 @@ def process(
     """按 module 运行订正或源数据拷贝。"""
     name = resolve_module(module, config=config)
     if name == "trans":
-        from kalman_element_forecast_correction.src.data_transfer import (
+        from calibrate.kalman_element_forecast_correction.src.data_transfer import (
             DEFAULT_TRANSFER_CONFIG,
             TransferConfig,
             copy_process_data,
@@ -94,7 +94,7 @@ def process(
     start_time, end_time = _date_range(resolved["start_date"], resolved["end_date"])
     variables_list = [item.strip().upper() for item in resolved["variables"].split(",") if item.strip()]
     obs_end = datetime.strptime(resolved["obs_end_time"], "%Y%m%d%H") if resolved["obs_end_time"] else None
-    from kalman_element_forecast_correction.src.kalman_cli import run_variable
+    from calibrate.kalman_element_forecast_correction.src.kalman_cli import run_variable
 
     total_success = 0
     # run_variable 内调用 KalmanME 与 KalmanFix

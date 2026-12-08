@@ -39,8 +39,8 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
-from utils.conf_ini import overlay_none
+from ancillary.utils.merge_params import merge_params
+from ancillary.utils.conf_ini import overlay_none
 
 
 POLAR_VOLUME_DIMS = ("member", "level", "time", "dtime", "lat", "lon")
@@ -394,7 +394,7 @@ def process(
     except ImportError as exc:
         raise ImportError("Py-ART is required to read radar_path") from exc
 
-    from radar_wind_dealiasing.cli import _write_griddata_to_nc
+    from diagnose_nowcast.radar_wind_dealiasing.cli import _write_griddata_to_nc
 
     radar = pyart.io.read(radar_path)
     volume = pyart_radar_to_polar_volume(

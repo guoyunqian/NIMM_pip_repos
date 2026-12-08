@@ -41,13 +41,13 @@ def test_cli_help():
 
 
 def test_import_mait_3h_process():
-    from multi_rain_mait03_blending.src.mait_3h import process, RunProcess
+    from multi_blend.multi_rain_mait03_blending.src.mait_3h import process, RunProcess
     assert callable(process)
     assert RunProcess is not None
 
 
 def test_import_plugins():
-    from multi_rain_mait03_blending.src.mait_3_plugin import (
+    from multi_blend.multi_rain_mait03_blending.src.mait_3_plugin import (
         AnalysisTsWeightProcess,
         StationDataInterp2GridDataProcess,
         DataFlgProcess,

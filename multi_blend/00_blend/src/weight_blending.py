@@ -25,9 +25,9 @@ from util_plugin import power_weight
 
 from nimm import PostProcessingPlugin
 
-from utils.cube_checker import (
-    check_for_x_and_y_axes, 
-    spatial_coords_match
+from improver.utilities.cube_checker import (
+    check_for_x_and_y_axes,
+    spatial_coords_match,
 )
 
 from nimm.utils.set_up_cubes import construct_scalar_frt_coords

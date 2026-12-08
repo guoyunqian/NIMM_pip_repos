@@ -2,7 +2,7 @@
 """体感温度调度。
 
 ``@merge_params`` 挂在 ``process`` 上。读四场 nc，调用 ``FeelsLikeTemperature``，按需写盘。
-由 ``python -m feels_like_temperature``（在所属类别目录下）或 ``python -m utils.nimm_cli feels_like_temperature`` 启动。
+由 ``python -m diagnose_nowcast.feels_like_temperature``（在所属类别目录下）或 ``python -m ancillary.utils.nimm_cli feels_like_temperature`` 启动。
 """
 from __future__ import annotations
 
@@ -19,8 +19,8 @@ if _PARENT not in sys.path:
 
 import meteva_base as meb
 
-from feels_like_temperature.src.feels_like_temperature import FeelsLikeTemperature
-from utils.merge_params import merge_params
+from diagnose_nowcast.feels_like_temperature.src.feels_like_temperature import FeelsLikeTemperature
+from ancillary.utils.merge_params import merge_params
 
 
 @merge_params()

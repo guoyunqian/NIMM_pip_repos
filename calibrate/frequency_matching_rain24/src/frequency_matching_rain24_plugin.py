@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
@@ -14,8 +14,8 @@ _PKG_PARENT = str(_Path(__file__).resolve().parents[2])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from frequency_matching_rain24.src.interpolation import bilinear_interp, mesh_val
-from frequency_matching_rain24.src.utils.config import (
+from calibrate.frequency_matching_rain24.src.interpolation import bilinear_interp, mesh_val
+from calibrate.frequency_matching_rain24.src.utils.config import (
     fact_level,
     fact_level1,
     inter_dis,
@@ -24,7 +24,7 @@ from frequency_matching_rain24.src.utils.config import (
     smooth_num,
     sum_similar_threshold,
 )
-from frequency_matching_rain24.src.utils.data_proc import (
+from calibrate.frequency_matching_rain24.src.utils.data_proc import (
     MultiValFormNewGridData,
     StandardizeByMaxMin,
     clear_to_num_greater_than,
@@ -35,7 +35,7 @@ from frequency_matching_rain24.src.utils.data_proc import (
     smooth9,
     subtilize_grd,
 )
-from frequency_matching_rain24.src.utils.logger import logger
+from calibrate.frequency_matching_rain24.src.utils.logger import logger
 
 # 估 UV / 原版外推用本包 cal_optical_flow（与 optical_flow_nowcast 的
 # Lagrangian / OpticalFlow 数值一致），本包独立，不依赖 optical_flow_nowcast。
@@ -43,11 +43,8 @@ from frequency_matching_rain24.src.utils.logger import logger
 _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
-from utils.pkg_layout import ensure_packages
-
-ensure_packages("interpolation_station_grid")
-from frequency_matching_rain24.src.cal_optical_flow import Lagrangian, OpticalFlow  # noqa: E402
-from interp_sg_plugin import InterpSg  # noqa: E402
+from calibrate.frequency_matching_rain24.src.cal_optical_flow import Lagrangian, OpticalFlow  # noqa: E402
+from standardize.interpolation_station_grid.src.interp_sg_plugin import InterpSg  # noqa: E402
 del _HERE
 
 class FrequencyMatch:

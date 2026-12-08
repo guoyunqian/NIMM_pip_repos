@@ -22,16 +22,15 @@ _REPO = _Path(__file__).resolve().parents[3]
 _ANC = _REPO / "ancillary"
 if str(_ANC) not in _sys.path:
     _sys.path.append(str(_ANC))
-from utils.pkg_layout import ensure_packages, package_dir, repo_root
+from ancillary.utils.pkg_layout import package_dir, repo_root
 RAIN_SRC = os.path.normpath(os.path.join(HERE, "..", "src"))
 TEMP = str(repo_root())
-ensure_packages("interpolation_station_grid")
 sys.path[:0] = [RAIN_SRC, str(package_dir("interpolation_station_grid") / "src"), TEMP]
 sys.modules["utils"] = types.ModuleType("utils")
 sys.modules["utils"].__path__ = [os.path.join(RAIN_SRC, "utils"), str(repo_root() / "ancillary" / "utils")]
 
-from interp_sg_plugin import InterpSg
-from utils.data_proc import creat_M3_grd
+from standardize.interpolation_station_grid.src.interp_sg_plugin import InterpSg
+from calibrate.frequency_matching_rain24.src.utils.data_proc import creat_M3_grd
 import meteva.base as meb
 
 

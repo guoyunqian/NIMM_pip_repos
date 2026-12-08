@@ -578,7 +578,7 @@ def from_argv(process: Callable[..., Any], argv: Optional[Sequence[str]] = None)
 
     ``cli/__main__.py`` 用法::
 
-        from utils.merge_params import from_argv
+        from ancillary.utils.merge_params import from_argv
         from .xxx_cli import process
 
         from_argv(process)()

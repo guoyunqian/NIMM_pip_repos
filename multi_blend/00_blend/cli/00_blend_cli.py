@@ -18,7 +18,7 @@ for _p in (_TEMP_DIR, _ROOT_DIR, _SRC_DIR):
         sys.path.insert(0, _p)
 
 from util_plugin import power_weight
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 @merge_params(section="blend")

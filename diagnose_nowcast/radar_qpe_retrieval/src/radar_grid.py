@@ -17,9 +17,9 @@ from typing import Sequence
 import numpy as np
 import xarray as xr
 
-from radar_qpe_retrieval.src.utils.polar_grid import layers_to_meteva_volume, select_grid_level
-from radar_qpe_retrieval.src.utils.standard_data import StandardDataLite
-from radar_qpe_retrieval.utils.base_plugin import BasePlugin
+from diagnose_nowcast.radar_qpe_retrieval.src.utils.polar_grid import layers_to_meteva_volume, select_grid_level
+from diagnose_nowcast.radar_qpe_retrieval.src.utils.standard_data import StandardDataLite
+from diagnose_nowcast.radar_qpe_retrieval.utils.base_plugin import BasePlugin
 
 # 标准格式产品名 → (全称，写入网格 attrs["standard_name"]，单位)
 STANDARD_PRODUCT_META = {

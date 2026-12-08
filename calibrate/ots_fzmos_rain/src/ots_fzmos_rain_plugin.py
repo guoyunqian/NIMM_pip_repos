@@ -18,7 +18,7 @@ for _p in (_SRC_DIR, _ROOT_DIR):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
@@ -26,7 +26,7 @@ _PKG_PARENT = str(_Path(__file__).resolve().parents[2])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
-from ots_fzmos_rain.src.ots_fzmos_rain_util_plugin import (
+from calibrate.ots_fzmos_rain.src.ots_fzmos_rain_util_plugin import (
     LEAD_HOURS,
     build_interpolation_plan,
     calculate_lead_threshold,
@@ -34,8 +34,8 @@ from ots_fzmos_rain.src.ots_fzmos_rain_util_plugin import (
     correct_precipitation,
     inverse_distance_interpolate,
 )
-from utils.base_plugin import BasePlugin
-from utils.multipro_plugin import SimpleParallelTool
+from ancillary.utils.base_plugin import BasePlugin
+from ancillary.utils.multipro_plugin import SimpleParallelTool
 
 
 def _threshold_lead(

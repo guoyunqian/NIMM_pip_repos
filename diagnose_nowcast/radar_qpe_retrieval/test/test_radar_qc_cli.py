@@ -14,8 +14,8 @@ for p in (TEMP, ROOT):
     if s not in sys.path:
         sys.path.insert(0, s)
 
-from radar_qpe_retrieval.cli.radar_qpe_retrieval_qc_cli import process  # noqa: E402
-from radar_qpe_retrieval.test._data import RADAR_FILE as DATA, needs_radar  # noqa: E402
+from diagnose_nowcast.radar_qpe_retrieval.cli.radar_qpe_retrieval_qc_cli import process  # noqa: E402
+from diagnose_nowcast.radar_qpe_retrieval.test._data import RADAR_FILE as DATA, needs_radar  # noqa: E402
 
 
 

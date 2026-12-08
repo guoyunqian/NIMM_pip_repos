@@ -38,8 +38,8 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
-from utils.conf_ini import overlay_none
+from ancillary.utils.merge_params import merge_params
+from ancillary.utils.conf_ini import overlay_none
 
 
 @merge_params()
@@ -137,7 +137,7 @@ def process(
     level_m = _over['level_m']
     result_key = _over['result_key']
     output_path = _over['output_path']
-    from radar_echo_classification.src.echo_class import FeatureDetectionPlugin
+    from diagnose_nowcast.radar_echo_classification.src.echo_class import FeatureDetectionPlugin
 
     field_data = meb.read_griddata_from_nc(field_data_path)
     overest_field = meb.read_griddata_from_nc(overest_field_path) if overest_field_path is not None else None
@@ -180,7 +180,7 @@ def process(
     else:
         result = xr.Dataset(result_dict)
     if output_path is not None:
-        from radar_echo_classification.cli import save_echo_class_grid_to_netcdf
+        from diagnose_nowcast.radar_echo_classification.cli import save_echo_class_grid_to_netcdf
 
         save_echo_class_grid_to_netcdf(result, output_path)
     return result

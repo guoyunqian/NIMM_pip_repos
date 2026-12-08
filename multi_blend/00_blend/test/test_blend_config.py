@@ -6,7 +6,15 @@ import importlib.util
 import inspect
 from pathlib import Path
 
-from utils.util_env import clear_ini_cache, resolve_args
+# ``00_blend`` 非法标识符，不能 ``from multi_blend.00_blend...``
+_UTILS = Path(__file__).resolve().parents[1] / "utils"
+_spec = importlib.util.spec_from_file_location(
+    "_blend_util_env", _UTILS / "util_env.py"
+)
+_util_env = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_util_env)
+clear_ini_cache = _util_env.clear_ini_cache
+resolve_args = _util_env.resolve_args
 
 
 def _load_process():

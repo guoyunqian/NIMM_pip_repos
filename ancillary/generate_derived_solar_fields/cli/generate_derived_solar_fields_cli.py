@@ -15,10 +15,10 @@ for _p in (_TEMP_DIR, _ROOT_DIR):
 
 import meteva_base as meb
 
-from generate_derived_solar_fields.src.generate_derived_solar_fields import (
+from ancillary.generate_derived_solar_fields.src.generate_derived_solar_fields import (
     GenerateClearskySolarRadiation,
 )
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 def _as_datetime(value):

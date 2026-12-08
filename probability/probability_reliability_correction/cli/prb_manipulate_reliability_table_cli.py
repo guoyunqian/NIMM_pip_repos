@@ -38,7 +38,7 @@ _bootstrap_paths()
 import pandas as pd
 import xarray as xr
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
 @merge_params()
@@ -67,8 +67,8 @@ def process(
     list of xr.Dataset 或 pd.DataFrame
         网格按阈值拆开的表列表，或站点一张长表。
     """
-    from probability_reliability_correction.cli.io import read_reliability, write_result
-    from probability_reliability_correction.src.reliability_calibration import (
+    from probability.probability_reliability_correction.cli.io import read_reliability, write_result
+    from probability.probability_reliability_correction.src.reliability_calibration import (
         ManipulateReliabilityTable,
     )
 

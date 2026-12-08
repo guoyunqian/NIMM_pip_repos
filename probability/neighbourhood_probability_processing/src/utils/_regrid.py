@@ -286,7 +286,7 @@ def restore_geographic_output(
         return geographic
 
     if set(template.dims) == {"member", "level", "time", "dtime", "lat", "lon"}:
-        from neighbourhood_probability_processing.utils.utils import rebuild_to_meb_griddata
+        from probability.neighbourhood_probability_processing.utils.utils import rebuild_to_meb_griddata
 
         output_name = name if name is not None else template.name
         if output_name is None:

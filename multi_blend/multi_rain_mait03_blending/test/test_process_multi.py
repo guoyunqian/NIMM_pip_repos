@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from multi_rain_mait03_blending.src.mait_3h import process, process_single, process_multi
+from multi_blend.multi_rain_mait03_blending.src.mait_3h import process, process_single, process_multi
 
 
 def test_process_serial_dispatches_each_time_input(monkeypatch):

@@ -17,8 +17,8 @@ for _p in (_TEMP_DIR, _ROOT_DIR):
 
 import meteva_base as meb
 
-from generate_ancillary.src.generate_ancillary import CorrectLandSeaMask
-from utils.merge_params import merge_params
+from ancillary.generate_ancillary.src.generate_ancillary import CorrectLandSeaMask
+from ancillary.utils.merge_params import merge_params
 
 
 @merge_params()

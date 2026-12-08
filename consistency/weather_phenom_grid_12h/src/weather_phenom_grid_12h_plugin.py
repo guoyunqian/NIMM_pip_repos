@@ -11,7 +11,7 @@ _ROOT = os.path.dirname(_SRC)
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
-from utils.base_plugin import BasePlugin
+from ancillary.utils.base_plugin import BasePlugin
 
 from .encoder import DIA_WeatherPhenomEncoder
 from .identifier import DIA_WeatherPhenomIdentifier

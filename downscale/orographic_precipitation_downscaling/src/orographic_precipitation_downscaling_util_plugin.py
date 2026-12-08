@@ -10,17 +10,17 @@ from typing import Optional
 
 import xarray as xr
 
-from orographic_precipitation_downscaling.src.utils._apply import (
+from downscale.orographic_precipitation_downscaling.src.utils._apply import (
     _extract_scalar_time_value,
     _nearest_time_index,
     _threshold_in_units,
     _to_datetime64,
 )
-from orographic_precipitation_downscaling.src.utils._numerics import (
+from downscale.orographic_precipitation_downscaling.src.utils._numerics import (
     _regridded_adjacent_gradient,
     _square_neighbourhood_mean,
 )
-from orographic_precipitation_downscaling.src.utils._svp import calculate_svp_in_air
+from downscale.orographic_precipitation_downscaling.src.utils._svp import calculate_svp_in_air
 
 __all__ = [
     "_extract_scalar_time_value",
@@ -84,7 +84,7 @@ def build_cascade_stages(
     每次订正记下自己的降水格距和模式地形格距。
     ``zero_below`` 只赋给最粗一次。
     """
-    from orographic_precipitation_downscaling.src.redistribute_orographic_enhancement import (
+    from downscale.orographic_precipitation_downscaling.src.redistribute_orographic_enhancement import (
         RedistributeOrographicEnhancement,
     )
 

@@ -16,12 +16,12 @@ from __future__ import annotations
 
 from typing import Any, Optional, Sequence
 
-from utils.base_plugin import PostProcessingPlugin
+from ancillary.utils.base_plugin import PostProcessingPlugin
 
-from interpolation_station_grid.src.interp_sg_cressman_plugin import InterpSgCressman
-from interpolation_station_grid.src.interp_sg_gaussian_plugin import InterpSgGaussian
-from interpolation_station_grid.src.interp_sg_idw_plugin import InterpSgIdw
-from interpolation_station_grid.src.interp_sg_kriging import InterpSgKriging
+from standardize.interpolation_station_grid.src.interp_sg_cressman_plugin import InterpSgCressman
+from standardize.interpolation_station_grid.src.interp_sg_gaussian_plugin import InterpSgGaussian
+from standardize.interpolation_station_grid.src.interp_sg_idw_plugin import InterpSgIdw
+from standardize.interpolation_station_grid.src.interp_sg_kriging import InterpSgKriging
 
 _METHODS = ("idw", "gaussian", "kriging", "cressman")
 

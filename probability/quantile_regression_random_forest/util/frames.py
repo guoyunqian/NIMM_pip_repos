@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from quantile_regression_random_forest.util.meteva_data import ensure_grid, ensure_station, lead_units, validity_times
+from probability.quantile_regression_random_forest.util.meteva_data import ensure_grid, ensure_station, lead_units, validity_times
 
 HELPER_COLUMNS = {
     "forecast_reference_time",

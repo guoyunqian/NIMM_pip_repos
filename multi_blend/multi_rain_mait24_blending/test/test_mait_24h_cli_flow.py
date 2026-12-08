@@ -7,8 +7,8 @@ from unittest.mock import patch
 
 import pandas as pd
 
-import multi_rain_mait24_blending.src.mait_24h as mait_24h
-from multi_rain_mait24_blending.src.utils.util_context import RunContext
+import multi_blend.multi_rain_mait24_blending.src.mait_24h as mait_24h
+from multi_blend.multi_rain_mait24_blending.src.utils.util_context import RunContext
 
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -62,7 +62,7 @@ def test_setup_context_fails_on_bad_para(tmp_path):
 
 def test_init_run_log_isolates_by_time_input(tmp_path, monkeypatch):
     """主进程日志文件名应包含 time_input。"""
-    from utils import util_new
+    from ancillary.utils import util_new
 
     fake_base = os.path.join(str(tmp_path), "20250609.txt")
 
@@ -80,7 +80,7 @@ def test_init_run_log_isolates_by_time_input(tmp_path, monkeypatch):
 
 def test_init_run_log_child_adds_pid(tmp_path, monkeypatch):
     """子进程日志文件名应额外包含 pid。"""
-    from utils import util_new
+    from ancillary.utils import util_new
 
     fake_base = os.path.join(str(tmp_path), "20250609.txt")
     pid = os.getpid()

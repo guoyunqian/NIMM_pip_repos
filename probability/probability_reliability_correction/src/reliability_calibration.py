@@ -30,10 +30,10 @@ import xarray as xr
 import meteva_base as meb
 from numpy.ma.core import MaskedArray
 
-from probability_reliability_correction.src.utils import apply as apply_kernel
-from probability_reliability_correction.src.utils import construct as construct_kernel
-from probability_reliability_correction.src.utils import manipulate as manipulate_kernel
-from probability_reliability_correction.src.utils._reliability import (
+from probability.probability_reliability_correction.src.utils import apply as apply_kernel
+from probability.probability_reliability_correction.src.utils import construct as construct_kernel
+from probability.probability_reliability_correction.src.utils import manipulate as manipulate_kernel
+from probability.probability_reliability_correction.src.utils._reliability import (
     TABLE_ROW_NAMES,
     align_forecast_truth_meb,
     check_forecast_consistency_meb,
@@ -43,7 +43,7 @@ from probability_reliability_correction.src.utils._reliability import (
     table_frt_point,
     validate_reliability_table_meb,
 )
-from probability_reliability_correction.src.utils._station import (
+from probability.probability_reliability_correction.src.utils._station import (
     AGGREGATED_STATION_ID,
     RELIABILITY_LONG_COLUMNS,
     SPATIAL_KIND_AGGREGATED,
@@ -59,8 +59,8 @@ from probability_reliability_correction.src.utils._station import (
     value_column,
     reliability_long_table_from_array,
 )
-from probability_reliability_correction.utils.base_plugin import BasePlugin, PostProcessingPlugin
-from probability_reliability_correction.utils.utils import rebuild_to_meb_griddata
+from probability.probability_reliability_correction.utils.base_plugin import BasePlugin, PostProcessingPlugin
+from probability.probability_reliability_correction.utils.utils import rebuild_to_meb_griddata
 
 
 class ConstructReliabilityCalibrationTables(BasePlugin):

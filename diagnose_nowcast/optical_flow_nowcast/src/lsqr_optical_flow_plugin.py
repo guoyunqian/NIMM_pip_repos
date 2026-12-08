@@ -22,11 +22,8 @@ from scipy.sparse.linalg import lsqr
 from .base_plugin import PostProcessingPlugin
 
 
-from utils.pkg_layout import ensure_packages
-
-ensure_packages("interpolation_station_grid", "interpolation_grid_grid")
-from interp_gg_linear_plugin import InterpGgLinear  # noqa: E402
-from interp_sg_plugin import InterpSg  # noqa: E402
+from standardize.interpolation_grid_grid.src.interp_gg_linear_plugin import InterpGgLinear  # noqa: E402
+from standardize.interpolation_station_grid.src.interp_sg_plugin import InterpSg  # noqa: E402
 
 
 def mesh_val(grd, inter_extend):

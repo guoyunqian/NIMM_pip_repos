@@ -14,10 +14,10 @@ import xarray as xr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from threshold_probability_conversion.src.threshold import Threshold
-from threshold_probability_conversion.src.utils._regrid import prepare_geographic_input
-from threshold_probability_conversion.src.utils._comparison_operator import comparison_operator_dict
-from threshold_probability_conversion.src.utils._rescale import rescale
+from probability.threshold_probability_conversion.src.threshold import Threshold
+from probability.threshold_probability_conversion.src.utils._regrid import prepare_geographic_input
+from probability.threshold_probability_conversion.src.utils._comparison_operator import comparison_operator_dict
+from probability.threshold_probability_conversion.src.utils._rescale import rescale
 
 TEST_DATA = Path(__file__).resolve().parents[1] / "test_data"
 MEB_INPUT = TEST_DATA / "basic" / "cli_inputs" / "input_meb.nc"

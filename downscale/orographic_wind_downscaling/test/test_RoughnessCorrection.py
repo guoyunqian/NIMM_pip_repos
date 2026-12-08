@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import meteva_base as meb
 
-from orographic_wind_downscaling.src.wind_downscaling import RoughnessCorrection
+from downscale.orographic_wind_downscaling.src.wind_downscaling import RoughnessCorrection
 
 
 def create_dummy_data(n_lat=3, n_lon=4, n_levels=5):

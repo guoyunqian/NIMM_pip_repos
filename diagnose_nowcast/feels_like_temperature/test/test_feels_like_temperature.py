@@ -10,13 +10,13 @@ import pandas as pd
 import pytest
 import xarray as xr
 
-from feels_like_temperature.src.feels_like_temperature import (
+from diagnose_nowcast.feels_like_temperature.src.feels_like_temperature import (
     CalculateWindChill,
     _calculate_apparent_temperature,
     _feels_like_temperature,
     calculate_feels_like_temperature,
 )
-from feels_like_temperature.src.utils._feels_like import (
+from diagnose_nowcast.feels_like_temperature.src.utils._feels_like import (
     _calculate_svp_in_air,
     _svp_pure_water_goff_gratch,
 )

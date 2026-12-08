@@ -16,13 +16,13 @@ from pyproj import CRS, Transformer
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from generate_derived_solar_fields.src.generate_derived_solar_fields import (
+from ancillary.generate_derived_solar_fields.src.generate_derived_solar_fields import (
     CLEARSKY_SOLAR_RADIATION_CF_NAME,
     SOLAR_TIME_CF_NAME,
     GenerateClearskySolarRadiation,
     GenerateSolarTime,
 )
-from generate_derived_solar_fields.src.utils.solar import (
+from ancillary.generate_derived_solar_fields.src.utils.solar import (
     calc_solar_time,
     get_day_of_year,
     get_hour_of_day,

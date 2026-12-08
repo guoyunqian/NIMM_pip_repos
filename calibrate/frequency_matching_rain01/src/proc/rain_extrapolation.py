@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from frequency_matching_rain01.src.utils.types import GridData
+from calibrate.frequency_matching_rain01.src.utils.types import GridData
 
 
 class RainExtrapolation:

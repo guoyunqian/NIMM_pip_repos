@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from interpolation_station_grid.src.interp_sg_kriging import InterpSgKriging
+from standardize.interpolation_station_grid.src.interp_sg_kriging import InterpSgKriging
 
 
 def test_variogram_spherical_limits() -> None:

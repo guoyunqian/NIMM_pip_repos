@@ -10,7 +10,7 @@ import pytest
 _ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_ROOT))
 
-from utils.util_env import clear_ini_cache, resolve_args
+from diagnose_nowcast.optical_flow_nowcast.utils.util_env import clear_ini_cache, resolve_args
 
 
 def setup_module() -> None:

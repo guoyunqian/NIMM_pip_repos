@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """格点→站点插值 CLI：``method`` 选择 linear、nearest、cubic。
 
-命令行（在所属类别目录执行（或 ``python -m utils.nimm_cli``））::
+命令行（在所属类别目录执行（或 ``python -m ancillary.utils.nimm_cli``））::
 
-    python -m interpolation_grid_station method=linear grid=a.nc sta=sta.csv
-    python -m utils.nimm_cli interpolation_grid_station method=nearest grid=a.nc sta=sta.csv used_coords=xy
+    python -m standardize.interpolation_grid_station method=linear grid=a.nc sta=sta.csv
+    python -m ancillary.utils.nimm_cli interpolation_grid_station method=nearest grid=a.nc sta=sta.csv used_coords=xy
 
 或在本包目录执行::
 
@@ -31,14 +31,14 @@ def _bootstrap_paths() -> None:
 
 _bootstrap_paths()
 
-from utils.merge_params import merge_params
+from ancillary.utils.merge_params import merge_params
 
 
-# 带包名导入需要所属类别目录在 sys.path 上
+# 带包名导入需要仓库根在 sys.path 上（类别为命名空间）
 import sys as _sys
 from pathlib import Path as _Path
 
-_PKG_PARENT = str(_Path(__file__).resolve().parents[2])
+_PKG_PARENT = str(_Path(__file__).resolve().parents[3])
 if _PKG_PARENT not in _sys.path:
     _sys.path.append(_PKG_PARENT)
 
@@ -95,7 +95,7 @@ def process(
     """合参后校验 → 按 ``method`` 调用插值插件 → 可选写出站点。"""
     _ = config  # 仅由 @merge_params 消费，用于切换输入配置 ini
 
-    from interpolation_grid_station.src.interp_gs_plugin import InterpGs
+    from standardize.interpolation_grid_station.src.interp_gs_plugin import InterpGs
 
     method_name = InterpGs._normalize_method(method)
 
