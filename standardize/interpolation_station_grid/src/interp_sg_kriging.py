@@ -20,6 +20,8 @@
 3. 变异函数 γ(h) 描述「距离越远、相关性越弱」，可选球状 / 指数 / 高斯模型。
 4. ``sill``（基台）、``range_``（变程）未给出时按当前站点样本自动估计；
    ``nugget``（块金）表示零距离处的不连续方差。
+5. 网格逐点求解在可用时走 Numba 并行内核（方程与奇异退化同纯 Python）；
+   无 Numba 时回退逐点 ``_krige_point``，产品场 ``float32`` 口径一致。
 """
 from __future__ import annotations
 
@@ -34,6 +36,125 @@ from scipy.spatial import cKDTree
 from scipy.spatial.distance import cdist
 
 from utils.base_plugin import PostProcessingPlugin
+
+try:
+    from numba import njit, prange
+
+    _HAS_NUMBA = True
+except Exception:  # pragma: no cover - 无 numba 时回退纯 Python
+    _HAS_NUMBA = False
+
+
+def _model_to_id(model: str) -> int:
+    if model == "spherical":
+        return 0
+    if model == "exponential":
+        return 1
+    return 2
+
+
+if _HAS_NUMBA:
+
+    @njit(cache=True)
+    def _gamma_one(h: float, model_id: int, sill: float, range_: float, nugget: float) -> float:
+        if h <= 0.0:
+            return nugget
+        if range_ <= 0.0:
+            return sill
+        if model_id == 0:  # spherical
+            if h <= range_:
+                hr = h / range_
+                return nugget + (sill - nugget) * (1.5 * hr - 0.5 * hr * hr * hr)
+            return sill
+        if model_id == 1:  # exponential
+            return nugget + (sill - nugget) * (1.0 - np.exp(-3.0 * h / range_))
+        hr = h / range_
+        return nugget + (sill - nugget) * (1.0 - np.exp(-3.0 * hr * hr))
+
+    @njit(cache=True)
+    def _dist3(a: np.ndarray, b: np.ndarray) -> float:
+        dx = a[0] - b[0]
+        dy = a[1] - b[1]
+        dz = a[2] - b[2]
+        return np.sqrt(dx * dx + dy * dy + dz * dz)
+
+    @njit(cache=True)
+    def _krige_one_numba(
+        xyz_neigh: np.ndarray,
+        values: np.ndarray,
+        xyz_target: np.ndarray,
+        sill: float,
+        range_: float,
+        nugget: float,
+        model_id: int,
+    ) -> float:
+        n = values.shape[0]
+        if n == 0:
+            return 0.0
+        if n == 1:
+            return values[0]
+
+        a = np.ones((n + 1, n + 1), dtype=np.float64)
+        rhs = np.empty(n + 1, dtype=np.float64)
+        d0 = np.empty(n, dtype=np.float64)
+        for i in range(n):
+            d0[i] = _dist3(xyz_neigh[i], xyz_target)
+            rhs[i] = _gamma_one(d0[i], model_id, sill, range_, nugget)
+            for j in range(n):
+                if i == j:
+                    a[i, j] = _gamma_one(0.0, model_id, sill, range_, nugget) + 1e-10
+                else:
+                    a[i, j] = _gamma_one(
+                        _dist3(xyz_neigh[i], xyz_neigh[j]), model_id, sill, range_, nugget
+                    )
+        a[n, n] = 0.0
+        rhs[n] = 1.0
+        try:
+            lam = np.linalg.solve(a, rhs)
+            s = 0.0
+            for i in range(n):
+                s += lam[i] * values[i]
+            return s
+        except Exception:
+            wsum = 0.0
+            s = 0.0
+            for i in range(n):
+                w = 1.0 / (d0[i] + 1e-6) ** 2
+                wsum += w
+                s += w * values[i]
+            return s / wsum
+
+    @njit(cache=True, parallel=True)
+    def _krige_grid_numba(
+        xyz_sta: np.ndarray,
+        values: np.ndarray,
+        xyz_grid: np.ndarray,
+        inds: np.ndarray,
+        sill: float,
+        range_: float,
+        nugget: float,
+        model_id: int,
+    ) -> np.ndarray:
+        n_grid = xyz_grid.shape[0]
+        k = inds.shape[1]
+        out = np.empty(n_grid, dtype=np.float64)
+        for i in prange(n_grid):
+            xyz_n = np.empty((k, 3), dtype=np.float64)
+            vals = np.empty(k, dtype=np.float64)
+            for t in range(k):
+                idx = inds[i, t]
+                xyz_n[t, 0] = xyz_sta[idx, 0]
+                xyz_n[t, 1] = xyz_sta[idx, 1]
+                xyz_n[t, 2] = xyz_sta[idx, 2]
+                vals[t] = values[idx]
+            out[i] = _krige_one_numba(
+                xyz_n, vals, xyz_grid[i], sill, range_, nugget, model_id
+            )
+        return out
+else:  # pragma: no cover
+
+    def _krige_grid_numba(*args, **kwargs):
+        raise RuntimeError("numba unavailable")
 
 
 def _ensure_interpolation_grid_grid_on_path() -> None:
@@ -247,14 +368,30 @@ class InterpSgKriging(PostProcessingPlugin):
         k = min(self.nearNum, n_sta)
         _, inds = cKDTree(xyz_sta).query(xyz_grid, k=k)
         if k == 1:
-            inds = np.asarray(inds, dtype=np.intp).reshape(-1, 1)
+            inds = np.asarray(inds, dtype=np.int64).reshape(-1, 1)
         else:
-            inds = np.asarray(inds, dtype=np.intp)
+            inds = np.asarray(inds, dtype=np.int64)
 
-        out = np.empty(n_grid, dtype=np.float64)
-        for i in range(n_grid):
-            idx = inds[i]
-            out[i] = self._krige_point(xyz_sta[idx], values[idx], xyz_grid[i], sill, range_)
+        # 性能路径：Numba 并行逐点求解；数学与 ``_krige_point`` 一致（同方程、同退化）。
+        # 无 numba 时回退纯 Python，保证结果口径不变。
+        if _HAS_NUMBA:
+            out = _krige_grid_numba(
+                xyz_sta,
+                values,
+                xyz_grid,
+                inds,
+                sill,
+                range_,
+                self.nugget,
+                _model_to_id(self.model),
+            )
+        else:  # pragma: no cover
+            out = np.empty(n_grid, dtype=np.float64)
+            for i in range(n_grid):
+                idx = inds[i]
+                out[i] = self._krige_point(
+                    xyz_sta[idx], values[idx], xyz_grid[i], sill, range_
+                )
         return out.astype(np.float32)
 
     def process(self, sta, grid=None, background=None):

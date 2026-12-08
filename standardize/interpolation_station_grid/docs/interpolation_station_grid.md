@@ -112,7 +112,7 @@ result = InterpSg(
 1. 按 `member` / `level` / `time` / `dtime` 切片分别插值后拼接。  
 2. 站点经纬度转到球面笛卡尔坐标后用 KDTree 找近邻（距离为千米，与 `lon_lat_to_cartesian` 的 `R=ER` 输出一致）。  
 3. 有 `background` 时：用 `InterpGgLinear` 对齐到目标网格（Cressman `reprocess=True` 直接在背景场上运算）。IDW / Gaussian / Cressman / Kriging 均支持 `reprocess`；Kriging 无远点硬截断，`False`/`True` 均可从背景取网格，但 `False` 不用背景场值。  
-4. 依赖：`meteva_base`、`numpy`、`scipy`、`interpolation_grid_grid.InterpGgLinear`、`utils.base_plugin`。
+4. 依赖：`meteva_base`、`numpy`、`scipy`、`interpolation_grid_grid.InterpGgLinear`、`utils.base_plugin`；克里金网格求解可选 `numba`（有则并行加速，无则回退纯 Python，结果口径一致）。
 
 ---
 

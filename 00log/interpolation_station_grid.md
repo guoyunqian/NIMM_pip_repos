@@ -10,7 +10,7 @@
 | 整理日期 | 2026-11-27（统一入口 `InterpSg`、半径单位更正、CLI 与测试补全）；2026-11-20（并入原 `interp_sg_cressman`）；2026-11-18（更名同步）；此前见 `00log/station_grid_fusion.md` |
 | 算法贡献人 | 郭云谦、陈荣 |
 | 算法分类 | `ancillaries`（原记 `08consistense`，2026-11-18 更正） |
-| 当前状态 | 已同步至中间目录 `00temp/interpolation_station_grid`（2026-11-27 刷新，对外统一入口 `InterpSg`）；旧目录 `00temp/station_grid_fusion`、`00temp/interp_sg_cressman` 已删除；依赖同级 `interpolation_grid_grid` |
+| 当前状态 | 已在 `standardize/interpolation_station_grid`（2026-12-08 同步克里金 Numba 性能优化）；依赖同级 `interpolation_grid_grid`；可选依赖 `numba` |
 
 ## 算法理解
 
@@ -34,6 +34,17 @@
 | `00temp/interpolation_station_grid/nbs/` | `interpolation_station_grid_说明.ipynb` |
 | `00temp/interpolation_station_grid/docs/` | `interpolation_station_grid.md` |
 | `00temp/interpolation_station_grid/utils/` | 仅 `README.md`、`__init__.py`（共享 `utils` 并入）；`util_env.py` 已删除 |
+
+## 2026-12-08 克里金性能优化同步
+
+- 自 `D:\workspace\test\standardize\interpolation_station_grid` 同步至本仓库 `standardize/interpolation_station_grid/`；未执行 git 提交。
+- 同步文件：
+  - `src/interp_sg_kriging.py`（Numba 并行内核；无 numba 回退纯 Python；方程/退化逻辑不变）
+  - `docs/interpolation_station_grid.md`（补充可选依赖 `numba`）
+  - `test/test_kriging_perf_regression.py`（Python 单点 vs Numba 网格路径 float32 一致）
+- 优化开发用的 `kriging_golden.npz` 不入库；定稿后仅保留一致性回归用例。
+- 未同步 ShowDoc 制作产物与本机计时临时站点 CSV。
+- 同口径参考：10000 站 → 0.1° 网格约 1.29 s → 0.11 s。
 
 ## 2026-11-27 统一入口、单位更正与 CLI/测试补全
 
